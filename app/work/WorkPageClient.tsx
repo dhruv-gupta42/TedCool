@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import WorkGrid from '@/app/components/portfolio/WorkGrid';
 import ContactCTA from '@/app/components/sections/ContactCTA';
+import Quote from '@/app/components/sections/Quote';
 
 export default function WorkPageClient() {
   const heroRef = useRef<HTMLElement>(null);
@@ -59,8 +60,9 @@ export default function WorkPageClient() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Contact & Quote (Constant across all pages) */}
       <ContactCTA />
+      <Quote />
     </>
   );
 }

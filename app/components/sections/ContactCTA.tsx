@@ -49,7 +49,7 @@ export default function ContactCTA({ headline, description, videos = SHOWCASE_VI
           description ||
           "We partner with bold brands and visionary creators to produce culture-defining campaigns across social, talent, and cinematic video. Reach out and let's make noise."
         }
-        socialProof="Direct collaboration with Creative Directors • Responses within 2 hours"
+        //socialProof="Direct collaboration with Creative Directors • Responses within 2 hours"
         images={SHOWCASE_IMAGES}
         imageAlts={SHOWCASE_ALTS}
         videos={videos}

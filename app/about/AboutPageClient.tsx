@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { gsap, ScrollTrigger, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import { aboutContent } from '@/app/data/siteContent';
 import ContactCTA from '@/app/components/sections/ContactCTA';
+import Quote from '@/app/components/sections/Quote';
 import { Camera, Film, Flame, Users, Handshake, Clapperboard, LucideIcon } from 'lucide-react';
 
 interface ServiceIconMeta {
@@ -520,18 +521,9 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* 7. CONTACT SECTION (With the custom Contact line) */}
-      <ContactCTA
-        headline={
-          <>
-            GOT A BRIEF?<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-rose-500 to-red-600">
-              WE&apos;RE LISTENING.
-            </span>
-          </>
-        }
-        description={aboutContent.contact.contactLine}
-      />
+      {/* 7. CONTACT & QUOTE SECTIONS (Constant across all pages) */}
+      <ContactCTA />
+      <Quote />
     </>
   );
 }

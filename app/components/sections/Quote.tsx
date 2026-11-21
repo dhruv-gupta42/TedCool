@@ -51,10 +51,13 @@ export default function Quote() {
     <section
       ref={sectionRef}
       id="quote"
-      className="hero relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2]"
-      style={{ isolation: 'isolate' }}
+      className="relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2]"
+      style={{
+        isolation: 'isolate',
+        background: 'linear-gradient(180deg, #520505 0%, #680404 12%, #850000 28%, #a00000 48%, #850000 68%, #4a0000 84%, #180000 94%, #080808 100%)',
+      }}
     >
-      {/* High-frequency film grain overlay — makes the red tactile and analog */}
+      {/* High-frequency film grain overlay — masked at top for seamless fade from Contact */}
       <div
         className="absolute inset-0 pointer-events-none z-[1]"
         style={{
@@ -63,11 +66,13 @@ export default function Quote() {
           backgroundSize: '160px 160px',
           mixBlendMode: 'overlay',
           opacity: 0.55,
+          maskImage: 'linear-gradient(to bottom, transparent 0%, black 250px)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 250px)',
         }}
         aria-hidden="true"
       />
 
-      {/* Medium-frequency paper/print stipple texture — makes the red feel filled */}
+      {/* Medium-frequency paper/print stipple texture — masked at top for seamless fade from Contact */}
       <div
         className="absolute inset-0 pointer-events-none z-[1]"
         style={{
@@ -76,16 +81,20 @@ export default function Quote() {
           backgroundSize: '220px 220px',
           mixBlendMode: 'soft-light',
           opacity: 0.35,
+          maskImage: 'linear-gradient(to bottom, transparent 0%, black 250px)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 250px)',
         }}
         aria-hidden="true"
       />
 
-      {/* Atmospheric depth & glowing center vignette */}
+      {/* Atmospheric depth & glowing center vignette — masked at top to prevent dark seam */}
       <div
         className="absolute inset-0 pointer-events-none z-[1]"
         style={{
           background: 'radial-gradient(ellipse at 50% 36%, rgba(255, 80, 80, 0.25) 0%, rgba(190, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.35) 100%)',
           mixBlendMode: 'multiply',
+          maskImage: 'linear-gradient(to bottom, transparent 0%, black 250px)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 250px)',
         }}
         aria-hidden="true"
       />

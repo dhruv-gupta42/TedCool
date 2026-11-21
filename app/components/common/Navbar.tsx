@@ -71,15 +71,13 @@ export default function Navbar() {
 
   const handleContactClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (pathname === '/') {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
       const lenis = (window as any).__lenis;
       if (lenis) {
         lenis.scrollTo('#contact', { duration: 1.4 });
       } else {
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-          contactSection.scrollIntoView({ behavior: 'smooth' });
-        }
+        contactSection.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
       router.push('/#contact');

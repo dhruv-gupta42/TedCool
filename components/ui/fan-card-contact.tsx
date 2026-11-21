@@ -5,6 +5,8 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { gsap, ScrollTrigger } from '@/app/lib/animations/gsapConfig'
 import { cn } from '@/lib/utils'
 import { Cta, type CtaProps } from '@/components/ui/hero-10-utils/cta'
+import { WhatsAppIcon } from '@/app/components/common/SocialIcons'
+import { Mail, ArrowUpRight } from 'lucide-react'
 
 // Built-in text balancer for clean line wraps
 function Balancer({ children }: { children: React.ReactNode }) {
@@ -32,6 +34,7 @@ export interface Hero10Props {
   animation?: 'none' | 'subtle'
   primaryCTA: CtaProps
   secondaryCTA?: CtaProps
+  ctaMode?: 'pills' | 'icons'
   variant?: 'standard' | 'compact'
   className?: string
 }
@@ -422,6 +425,7 @@ export function FanCardContact({
   animation = 'subtle',
   primaryCTA,
   secondaryCTA,
+  ctaMode = 'icons',
   variant = 'standard',
   className,
 }: Readonly<FanCardContactProps>) {
@@ -475,14 +479,48 @@ export function FanCardContact({
   )
 
   const ctasElement = (primaryCTA?.ctaEnabled || secondaryCTA?.ctaEnabled) && (
-    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
-      {primaryCTA?.ctaEnabled && <Cta cta={primaryCTA} />}
-      {secondaryCTA?.ctaEnabled && (
-        <Cta
-          cta={{ ...secondaryCTA, variant: secondaryCTA.variant ?? 'outline' }}
-        />
-      )}
-    </div>
+    ctaMode === 'pills' ? (
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+        {primaryCTA?.ctaEnabled && <Cta cta={primaryCTA} />}
+        {secondaryCTA?.ctaEnabled && (
+          <Cta
+            cta={{ ...secondaryCTA, variant: secondaryCTA.variant ?? 'outline' }}
+          />
+        )}
+      </div>
+    ) : (
+      <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2">
+        {primaryCTA?.ctaEnabled && (
+          <a
+            href={primaryCTA.href}
+            target={primaryCTA.target ?? '_blank'}
+            rel={primaryCTA.rel ?? 'noopener noreferrer'}
+            aria-label="Chat on WhatsApp"
+            className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#25D366] text-white hover:bg-[#25D366] hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(37,211,102,0.45)] cursor-pointer select-none"
+          >
+            <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#25D366] group-hover:text-white transition-colors duration-300 shrink-0" />
+            <span className="font-heading font-bold text-sm sm:text-base tracking-wide uppercase">
+              WhatsApp
+            </span>
+            <ArrowUpRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0" />
+          </a>
+        )}
+
+        {secondaryCTA?.ctaEnabled && (
+          <a
+            href={secondaryCTA.href}
+            aria-label="Send Direct Email"
+            className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/[0.04] border border-white/15 hover:border-brand text-white hover:bg-brand hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(200,0,0,0.55)] cursor-pointer select-none"
+          >
+            <Mail className="w-6 h-6 sm:w-7 sm:h-7 text-brand group-hover:text-white transition-colors duration-300 shrink-0" />
+            <span className="font-heading font-bold text-sm sm:text-base tracking-wide uppercase">
+              Email
+            </span>
+            <ArrowUpRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0" />
+          </a>
+        )}
+      </div>
+    )
   )
 
   const socialProofElement = socialProof && (
@@ -497,16 +535,28 @@ export function FanCardContact({
   ) : null
 
   return (
-    <section className={cn('bg-[#080808] relative isolate w-full overflow-hidden text-text-primary border-t border-white/10', className)}>
+    <section
+      className={cn('relative isolate w-full overflow-hidden text-text-primary border-t border-white/10', className)}
+      style={{
+        background: 'linear-gradient(180deg, #080808 0%, #080808 25%, #140303 48%, #260404 68%, #3c0404 84%, #520505 100%)',
+      }}
+    >
       {/* Ambient background crimson glow */}
       <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-brand/[0.08] rounded-full blur-[200px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/4 w-[500px] h-[400px] bg-brand/[0.05] rounded-full blur-[180px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand/[0.15] rounded-full blur-[180px]" />
 
-      {/* Editorial Corner Crop Marks */}
+      {/* Smooth bottom fade into Quote section */}
+      <div
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-48 z-[2]"
+        style={{
+          background: 'linear-gradient(to bottom, transparent, #520505)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Editorial Top Corner Crop Marks */}
       <span className="absolute top-6 left-6 text-xs font-mono text-white/20 leading-none pointer-events-none">+</span>
       <span className="absolute top-6 right-6 text-xs font-mono text-white/20 leading-none pointer-events-none">+</span>
-      <span className="absolute bottom-6 left-6 text-xs font-mono text-white/20 leading-none pointer-events-none">+</span>
-      <span className="absolute bottom-6 right-6 text-xs font-mono text-white/20 leading-none pointer-events-none">+</span>
 
       <motion.div
         className={cn(
