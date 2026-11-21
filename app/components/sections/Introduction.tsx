@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { gsap, ScrollTrigger, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
+import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import { introContent } from '@/app/data/siteContent';
 import {
   SpotifyLogo,
@@ -95,6 +95,7 @@ export default function Introduction() {
     if (!section) return;
 
     const ctx = gsap.context(() => {
+      // Entrance animation for Introduction section content
       const elements = section.querySelectorAll('.intro-animate');
 
       gsap.fromTo(
@@ -121,7 +122,8 @@ export default function Introduction() {
   return (
     <section
       ref={sectionRef}
-      className="min-h-screen py-16 md:py-24 px-6 md:px-12 flex flex-col justify-between relative overflow-hidden bg-background"
+      id="introduction"
+      className="min-h-screen py-16 md:py-24 px-6 md:px-12 flex flex-col justify-between relative overflow-hidden bg-transparent"
     >
       {/* Ambient background glow */}
       <div className="absolute top-1/4 left-1/4 w-[750px] h-[550px] bg-brand/[0.04] blur-[170px] pointer-events-none" />
@@ -132,7 +134,7 @@ export default function Introduction() {
         <div>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-start">
             <div className="md:col-span-7">
-              <h2 className="intro-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-text-primary leading-[1.06] tracking-tight">
+              <h2 className="intro-animate intro-heading-dark text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold leading-[1.06] tracking-tight" style={{ color: '#0a0a0a' }}>
                 {introContent.headline.split(' ').map((word, i) => (
                   <span
                     key={i}
@@ -145,7 +147,7 @@ export default function Introduction() {
             </div>
 
             <div className="md:col-span-5 flex flex-col justify-between h-full">
-              <p className="intro-animate text-base md:text-xl text-text-secondary leading-relaxed font-normal mb-6">
+              <p className="intro-animate intro-text-muted text-base md:text-xl leading-relaxed font-normal mb-6" style={{ color: '#525252' }}>
                 {introContent.description}
               </p>
 
@@ -153,7 +155,12 @@ export default function Introduction() {
                 {['Social Marketing', 'Influencer Campaigns', 'Talent Representation', 'Cinematic Video'].map((item) => (
                   <span
                     key={item}
-                    className="px-3.5 py-1 rounded-full text-xs font-heading uppercase tracking-wider bg-white/[0.03] border border-white/10 text-text-secondary"
+                    className="intro-badge px-3.5 py-1 rounded-full text-xs font-heading uppercase tracking-wider font-medium border"
+                    style={{
+                      backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                      borderColor: 'rgba(0, 0, 0, 0.1)',
+                      color: '#404040',
+                    }}
                   >
                     {item}
                   </span>
@@ -165,11 +172,11 @@ export default function Introduction() {
 
         {/* MIDDLE: Divider */}
         <div className="intro-animate flex items-center gap-6 my-1">
-          <div className="h-[1px] flex-1 bg-border" />
-          <span className="text-xs uppercase tracking-[0.4em] text-text-muted font-heading">
+          <div className="intro-divider h-[1px] flex-1" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }} />
+          <span className="intro-text-muted text-xs uppercase tracking-[0.4em] font-heading" style={{ color: '#737373' }}>
             Proven Track Record // Trusted Partners
           </span>
-          <div className="h-[1px] flex-1 bg-border" />
+          <div className="intro-divider h-[1px] flex-1" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }} />
         </div>
 
         {/* BOTTOM: Proven Track Record with Infinite Brand Loop (Matching Inspiration) */}
@@ -178,7 +185,7 @@ export default function Introduction() {
             {/* Left side: Heading + Metrics */}
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                <h3 className="text-3xl sm:text-5xl md:text-6xl font-heading font-bold text-text-primary tracking-tight leading-[1.04] mb-8">
+                <h3 className="intro-heading-dark text-3xl sm:text-5xl md:text-6xl font-heading font-bold tracking-tight leading-[1.04] mb-8" style={{ color: '#0a0a0a' }}>
                   Trusted by<br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-rose-500 to-red-600">
                     Industry Leaders.
@@ -192,10 +199,10 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
                     — IMPRESSIONS
                   </span>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-1">
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     250M+
                   </div>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
                     Organic audience reach
                   </p>
                 </div>
@@ -204,10 +211,10 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
                     — CAMPAIGNS
                   </span>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-1">
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     120+
                   </div>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
                     And counting
                   </p>
                 </div>
@@ -216,10 +223,10 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
                     — TALENT ROSTER
                   </span>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-1">
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     45+
                   </div>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
                     Exclusive digital creators
                   </p>
                 </div>
@@ -228,10 +235,10 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
                     — IMPACT SCORE
                   </span>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-1">
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     4.9★
                   </div>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
                     Client satisfaction average
                   </p>
                 </div>
@@ -239,10 +246,18 @@ export default function Introduction() {
             </div>
 
             {/* Right side: Infinite Looping Brand Marquee (2 Vertical Columns with Logos) */}
-            <div className="lg:col-span-6 relative h-[360px] sm:h-[400px] md:h-[440px] overflow-hidden rounded-xl bg-surface/40 border border-white/5 p-4 sm:p-6">
-              {/* Top & Bottom gradient fade masks for smooth infinite illusion */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-background via-background/80 to-transparent z-10" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background via-background/80 to-transparent z-10" />
+            <div
+              className="intro-brand-box lg:col-span-6 relative h-[360px] sm:h-[400px] md:h-[440px] overflow-hidden rounded-xl border p-4 sm:p-6"
+              style={{
+                backgroundColor: 'rgba(245, 245, 245, 0.8)',
+                borderColor: 'rgba(229, 229, 229, 0.8)',
+              }}
+            >
+              {/* Top & Bottom gradient fade masks — white crossfades to dark via GPU opacity */}
+              <div className="intro-mask-white pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white via-white/80 to-transparent z-10" />
+              <div className="intro-mask-white pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
+              <div className="intro-mask-dark pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#080808] via-[#080808]/80 to-transparent z-10 opacity-0" />
+              <div className="intro-mask-dark pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-transparent z-10 opacity-0" />
 
               <div className="grid grid-cols-2 gap-3 sm:gap-4 h-full overflow-hidden">
                 {/* Column 1: Infinite Scroll Top to Bottom */}
@@ -250,7 +265,7 @@ export default function Introduction() {
                   {[...col1Brands, ...col1Brands].map((brand, i) => (
                     <div
                       key={`col1-${i}`}
-                      className="h-16 sm:h-20 px-4 rounded-lg bg-surface-elevated/70 border border-white/10 hover:border-brand/40 flex items-center justify-center gap-2.5 text-text-primary hover:text-white transition-all duration-300 group cursor-default shadow-sm select-none"
+                      className="intro-brand-card h-16 sm:h-20 px-4 rounded-lg bg-white border border-neutral-200/90 hover:border-brand/40 flex items-center justify-center gap-2.5 text-neutral-900 transition-all duration-300 group cursor-default shadow-sm select-none [&_svg.text-white]:text-neutral-900"
                     >
                       {brand.logo ? (
                         <div className="flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
@@ -263,7 +278,7 @@ export default function Introduction() {
                               {brand.icon}
                             </span>
                           )}
-                          <span className={`${brand.style} text-text-secondary group-hover:text-white transition-colors`}>
+                          <span className={`${brand.style} text-neutral-700 group-hover:text-neutral-950 transition-colors`}>
                             {brand.name}
                           </span>
                         </>
@@ -277,7 +292,7 @@ export default function Introduction() {
                   {[...col2Brands, ...col2Brands].map((brand, i) => (
                     <div
                       key={`col2-${i}`}
-                      className="h-16 sm:h-20 px-4 rounded-lg bg-surface-elevated/70 border border-white/10 hover:border-brand/40 flex items-center justify-center gap-2.5 text-text-primary hover:text-white transition-all duration-300 group cursor-default shadow-sm select-none"
+                      className="intro-brand-card h-16 sm:h-20 px-4 rounded-lg bg-white border border-neutral-200/90 hover:border-brand/40 flex items-center justify-center gap-2.5 text-neutral-900 transition-all duration-300 group cursor-default shadow-sm select-none [&_svg.text-white]:text-neutral-900"
                     >
                       {brand.logo ? (
                         <div className="flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
@@ -290,7 +305,7 @@ export default function Introduction() {
                               {brand.icon}
                             </span>
                           )}
-                          <span className={`${brand.style} text-text-secondary group-hover:text-white transition-colors`}>
+                          <span className={`${brand.style} text-neutral-700 group-hover:text-neutral-950 transition-colors`}>
                             {brand.name}
                           </span>
                         </>

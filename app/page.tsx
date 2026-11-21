@@ -6,14 +6,17 @@ import Testimonials from '@/app/components/sections/Testimonials';
 import Quote from '@/app/components/sections/Quote';
 import ContactCTA from '@/app/components/sections/ContactCTA';
 import ServicesScrollHandler from '@/app/components/common/ServicesScrollHandler';
+import ThemeTransitionContainer from '@/app/components/sections/ThemeTransitionContainer';
 
 export default function Home() {
   return (
     <>
       <ServicesScrollHandler />
       <Hero />
-      <Introduction />
-      <SelectedWork />
+      <ThemeTransitionContainer>
+        <Introduction />
+        <SelectedWork />
+      </ThemeTransitionContainer>
       <Services />
       <Testimonials />
       <ContactCTA />

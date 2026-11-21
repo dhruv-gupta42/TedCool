@@ -1,10 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import TedcoolPreloader from '@/app/components/ui/tedcool-preloader';
 
 export default function Preloader() {
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!done) {
+      document.body.style.overflow = 'hidden';
+      window.scrollTo(0, 0);
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [done]);
 
   if (done) return null;
 
@@ -25,6 +35,8 @@ export default function Preloader() {
         }}
         height="100vh"
         onComplete={() => {
+          document.body.style.overflow = '';
+          window.scrollTo(0, 0);
           window.dispatchEvent(new Event('tedcool:preloader-complete'));
           setDone(true);
         }}

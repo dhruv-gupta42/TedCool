@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import WorkCarousel from '@/app/components/ui/work-carousel';
 import type { Slide } from '@/app/components/ui/work-carousel';
 import { getFeaturedProjects } from '@/app/data/projects';
@@ -37,28 +38,43 @@ function buildSlides(): Slide[] {
 }
 
 export default function SelectedWork() {
+  const sectionRef = useRef<HTMLElement>(null);
   const slides = buildSlides();
 
   return (
-    <section className="relative">
+    <section
+      ref={sectionRef}
+      className="relative bg-transparent"
+      id="selected-work"
+    >
       {/* Section header */}
       <div className="absolute top-0 left-0 right-0 z-10 px-6 md:px-12 lg:px-16 pt-8 md:pt-12">
         <div className="w-full max-w-[1700px] mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-              <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-mono">
+              <span
+                id="selected-work-subtitle"
+                className="text-xs uppercase tracking-[0.3em] font-mono"
+                style={{ color: '#737373' }}
+              >
                 Featured Projects
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-text-primary tracking-tight">
+            <h2
+              id="selected-work-title"
+              className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight"
+              style={{ color: '#0a0a0a' }}
+            >
               SELECTED WORK
             </h2>
           </div>
 
           <Link
+            id="selected-work-link"
             href="/work"
-            className="group flex items-center gap-2 text-xs md:text-sm font-heading uppercase tracking-[0.2em] text-text-primary hover:text-brand transition-colors duration-300"
+            className="group flex items-center gap-2 text-xs md:text-sm font-heading uppercase tracking-[0.2em] hover:text-brand transition-colors duration-300"
+            style={{ color: '#0a0a0a' }}
           >
             <span>View All Work</span>
             <ArrowUpRight className="w-4 h-4 text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -75,7 +91,7 @@ export default function SelectedWork() {
         swing={1}
         autoplay={5000}
         string="#C80000"
-        background="#080808"
+        background="transparent"
         ink="#F5F5F5"
         ariaLabel="Selected work carousel"
       />

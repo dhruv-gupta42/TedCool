@@ -8,6 +8,12 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // 1. Force manual scroll restoration to always start cleanly from the top
+    if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+    }
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) return;
@@ -20,6 +26,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     });
 
     lenisRef.current = lenis;
+    (window as any).__lenis = lenis;
+
+    // Reset scroll to 0 immediately
+    lenis.scrollTo(0, { immediate: true });
+    window.scrollTo(0, 0);
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -29,10 +40,28 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     gsap.ticker.lagSmoothing(0);
 
+    // When the preloader finishes, reset to top and refresh ScrollTrigger
+    const handlePreloaderComplete = () => {
+      lenis.scrollTo(0, { immediate: true });
+      window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+    };
+
+    // Before unload, reset scroll so browser doesn't cache lower offsets
+    const handleBeforeUnload = () => {
+      window.scrollTo(0, 0);
+    };
+
+    window.addEventListener('tedcool:preloader-complete', handlePreloaderComplete);
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
     return () => {
+      window.removeEventListener('tedcool:preloader-complete', handlePreloaderComplete);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
       lenis.destroy();
       gsap.ticker.remove(lenis.raf as any);
       lenisRef.current = null;
+      (window as any).__lenis = null;
     };
   }, []);
 

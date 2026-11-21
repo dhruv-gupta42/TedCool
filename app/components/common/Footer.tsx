@@ -82,6 +82,7 @@ const TEDCOOL_CREW: CrewMember[] = [
 export default function Footer() {
   return (
     <SketchFooter
+      className="!bg-transparent relative z-10"
       wordmark="TEDCOOL"
       brand={siteConfig.name}
       blurb={siteConfig.description}

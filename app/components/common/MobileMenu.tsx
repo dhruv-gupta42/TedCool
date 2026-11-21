@@ -9,6 +9,7 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   onServicesClick: (e: React.MouseEvent) => void;
+  onContactClick?: (e: React.MouseEvent) => void;
   pathname: string;
 }
 

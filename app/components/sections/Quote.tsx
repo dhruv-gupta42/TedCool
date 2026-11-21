@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { gsap, ScrollTrigger, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
-import { Sparkles } from 'lucide-react';
+import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 
 export default function Quote() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -51,42 +50,79 @@ export default function Quote() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen py-16 md:py-20 px-6 md:px-12 overflow-hidden bg-surface/30 border-y border-white/5 flex flex-col items-center justify-center w-full"
+      id="quote"
+      className="hero relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2]"
+      style={{ isolation: 'isolate' }}
     >
-      {/* Background ambient lighting */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] rounded-full bg-brand/[0.05] blur-[180px]" />
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
+      {/* High-frequency film grain overlay — makes the red tactile and analog */}
+      <div
+        className="absolute inset-0 pointer-events-none z-[1]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fineGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fineGrain)'/%3E%3C/svg%3E")`,
+          backgroundRepeat: 'repeat',
+          backgroundSize: '160px 160px',
+          mixBlendMode: 'overlay',
+          opacity: 0.55,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Medium-frequency paper/print stipple texture — makes the red feel filled */}
+      <div
+        className="absolute inset-0 pointer-events-none z-[1]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.6' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E")`,
+          backgroundRepeat: 'repeat',
+          backgroundSize: '220px 220px',
+          mixBlendMode: 'soft-light',
+          opacity: 0.35,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Atmospheric depth & glowing center vignette */}
+      <div
+        className="absolute inset-0 pointer-events-none z-[1]"
+        style={{
+          background: 'radial-gradient(ellipse at 50% 36%, rgba(255, 80, 80, 0.25) 0%, rgba(190, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.35) 100%)',
+          mixBlendMode: 'multiply',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Exact animated waving pixelated dither ink mass from Hero — dipping smoothly into footer */}
+      <div className="absolute inset-0 translate-y-[26%] pointer-events-none z-[2]">
+        <div className="blob blob--ink" aria-hidden="true"><i /></div>
       </div>
 
+      {/* Quote content centered at z-10 */}
       <div
         className="relative w-full max-w-[1600px] mx-auto my-auto flex flex-col items-center justify-center text-center z-10"
         style={{ marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
       >
         {/* Decorative quote mark */}
-        <div className="quote-animate mb-8 inline-flex items-center justify-center">
-          <span className="text-8xl md:text-[140px] font-heading font-black text-brand/30 leading-none select-none">
+        <div className="quote-animate mb-6 md:mb-8 inline-flex items-center justify-center">
+          <span className="text-8xl md:text-[140px] font-heading font-black text-white/30 leading-none select-none">
             &ldquo;
           </span>
         </div>
 
         {/* Big quote statement */}
         <blockquote
-          className="quote-animate text-3xl md:text-5xl lg:text-6xl font-heading font-bold text-text-primary leading-[1.16] tracking-tight max-w-5xl mx-auto mb-14 text-center"
+          className="quote-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white leading-[1.14] tracking-tight max-w-5xl mx-auto mb-12 md:mb-14 text-center select-none"
           style={{ marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
         >
           GREAT BRANDS DON&apos;T JUST SPEAK TO AUDIENCES —<br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-rose-500 to-red-600">
+          <span className="text-white drop-shadow-[0_4px_35px_rgba(0,0,0,0.5)]">
             THEY SHAPE CULTURE AND MOVE HEARTS.
           </span>
         </blockquote>
 
         {/* Attribution with decorative line */}
         <div className="quote-animate flex items-center justify-center gap-4">
-          <div className="quote-line h-8 w-[2px] bg-brand origin-top" />
-          <span className="text-sm md:text-base uppercase tracking-[0.35em] text-text-secondary font-heading font-semibold">
-            Tedcool Media <span className="text-brand">✦</span> Brand Philosophy
+          <div className="quote-line h-8 w-[2px] bg-white origin-top" />
+          <span className="text-xs sm:text-sm md:text-base uppercase tracking-[0.35em] text-white/90 font-heading font-semibold drop-shadow-sm">
+            Tedcool Media <span className="text-white/60">✦</span> Brand Philosophy
           </span>
         </div>
       </div>

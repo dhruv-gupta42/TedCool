@@ -54,6 +54,16 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+                window.scrollTo(0, 0);
+              }
+            `,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -62,6 +72,29 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
+        {/* Grainy red / black hero gradient SVG filters */}
+        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="dither-ink" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves={1} seed={4} result="t"/>
+              <feColorMatrix in="t"  type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.6" result="t1"/>
+              <feColorMatrix in="t1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0.2" result="t2"/>
+              <feComposite in="SourceGraphic" in2="t2" operator="arithmetic" k1="0" k2="2.4" k3="-2.4" k4="0.5" result="m"/>
+              <feFlood floodColor="#080808" result="c"/>
+              <feComposite in="c" in2="m" operator="in"/>
+            </filter>
+
+            <filter id="dither-hot" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={9} result="t"/>
+              <feColorMatrix in="t"  type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.6" result="t1"/>
+              <feColorMatrix in="t1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0.2" result="t2"/>
+              <feComposite in="SourceGraphic" in2="t2" operator="arithmetic" k1="0" k2="2.5" k3="-2.5" k4="0.5" result="m"/>
+              <feFlood floodColor="#FF0000" result="c"/>
+              <feComposite in="c" in2="m" operator="in"/>
+            </filter>
+          </defs>
+        </svg>
+
         <Preloader />
         <SwirlTransition>
           <CursorSpotlight />

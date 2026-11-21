@@ -1,102 +1,226 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { gsap, EASE } from '@/app/lib/animations/gsapConfig';
+import { gsap, ScrollTrigger } from '@/app/lib/animations/gsapConfig';
+import HeroWordmark from '@/app/components/ui/HeroWordmark';
+import { ImageArc } from '@/components/ui/tweenly-image-arc';
+import { heroArcImages } from '@/app/data/heroArcImages';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const expandSvgRef = useRef<SVGSVGElement>(null);
+  const expandRectRef = useRef<SVGRectElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      // Staggered reveal of each line from below
-      gsap.fromTo(
-        section.querySelectorAll('.hero-line'),
-        { y: 120, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.2,
-          stagger: 0.15,
-          ease: EASE.expo,
-          delay: 0.3,
+      const connectEl = document.getElementById('navbar-connect-center');
+      const baseEl = document.getElementById('hero-connect-base');
+
+      // Helper to compute exact pixel distance between navbar center and hero base pill center
+      const getExactInitialY = () => {
+        if (!baseEl || !section) {
+          const isMobile = window.innerWidth < 768;
+          return window.innerHeight - (isMobile ? 61 : 77) - (isMobile ? 40 : 44);
         }
+
+        const baseRect = baseEl.getBoundingClientRect();
+        const heroRect = section.getBoundingClientRect();
+        // Base center relative to hero section top (completely scroll-independent)
+        const baseCenterFromHeroTop = (baseRect.top - heroRect.top) + baseRect.height / 2;
+
+        const nav = document.querySelector('nav');
+        let navCenterY = 44;
+        if (nav) {
+          const navRect = nav.getBoundingClientRect();
+          navCenterY = navRect.top + navRect.height / 2;
+        }
+
+        return baseCenterFromHeroTop - navCenterY;
+      };
+
+      // Lock initial position of connect button immediately
+      if (connectEl) {
+        const initialY = getExactInitialY();
+        gsap.set(connectEl, { y: initialY });
+      }
+
+      // Smooth fade-in for connect button and base pill without vertical movement (locking position)
+      if (baseEl && connectEl) {
+        gsap.fromTo(
+          [baseEl, connectEl],
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: 0.6,
+            delay: 0.2,
+            ease: 'power2.out',
+          }
+        );
+      }
+
+      // Scroll indicator fade-in with slight vertical drift
+      const indicator = section.querySelector('.scroll-indicator');
+      if (indicator) {
+        gsap.fromTo(
+          indicator,
+          { opacity: 0, y: 15 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            delay: 0.3,
+            ease: 'power2.out',
+          }
+        );
+      }
+
+      // Pinned Scroll-Driven White Fullscreen Expansion
+      const expandTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=100%',
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      // 1. Scroll indicator fades out
+      expandTl.to(
+        section.querySelector('.scroll-indicator'),
+        { opacity: 0, duration: 0.15, ease: 'power1.out' },
+        0
       );
 
-      // Fade in the scroll indicator
-      gsap.fromTo(
-        section.querySelector('.scroll-indicator'),
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 1,
-          delay: 1.5,
-          ease: 'power2.out',
-        }
+      // 2. Drop-shadow fades out smoothly as white blooms across screen
+      expandTl.to(
+        expandSvgRef.current,
+        { filter: 'drop-shadow(0 0px 0px rgba(0,0,0,0))', duration: 0.2, ease: 'power1.out' },
+        0
       );
+
+      // 3. Expand the SVG rect into a fullscreen white surface engulfing the viewport
+      expandTl.fromTo(
+        expandRectRef.current,
+        {
+          x: 0,
+          y: 0,
+          width: 156,
+          height: 42,
+          rx: 21,
+        },
+        {
+          x: -1600,
+          y: -1600,
+          width: 3356,
+          height: 3242,
+          rx: 1600,
+          ease: 'power2.inOut',
+          duration: 1,
+        },
+        0
+      );
+
+      // 4. Synchronously glide the "Connect Us" nav text from bottom base into the top navbar
+      if (connectEl) {
+        expandTl.fromTo(
+          connectEl,
+          { y: () => getExactInitialY() },
+          { y: 0, ease: 'power2.inOut', duration: 1 },
+          0
+        );
+      }
     }, section);
 
-    return () => ctx.revert();
+    const handlePreloaderComplete = () => {
+      const connectEl = document.getElementById('navbar-connect-center');
+      const baseEl = document.getElementById('hero-connect-base');
+      const section = sectionRef.current;
+      if (connectEl && baseEl && section && window.scrollY < 20) {
+        const baseRect = baseEl.getBoundingClientRect();
+        const heroRect = section.getBoundingClientRect();
+        const baseCenterFromHeroTop = (baseRect.top - heroRect.top) + baseRect.height / 2;
+        const nav = document.querySelector('nav');
+        const navCenterY = nav ? (nav.getBoundingClientRect().top + nav.getBoundingClientRect().height / 2) : 44;
+        gsap.set(connectEl, { y: baseCenterFromHeroTop - navCenterY });
+      }
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('tedcool:preloader-complete', handlePreloaderComplete);
+
+    return () => {
+      window.removeEventListener('tedcool:preloader-complete', handlePreloaderComplete);
+      ctx.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen min-h-[600px] flex flex-col justify-end overflow-hidden"
+      id="hero"
+      className="hero relative w-full h-screen min-h-[520px] flex flex-col justify-end overflow-hidden"
+      style={{ isolation: 'isolate' }}
     >
-      {/* Background — video placeholder (dark cinematic atmosphere) */}
-      <div className="absolute inset-0 z-0">
-        {/* When video is ready, replace this div with a <video> element */}
-        <div className="absolute inset-0 bg-background" />
-
-        {/* Atmospheric ambient glow to keep it cinematic, not flat */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-brand/[0.06] blur-[200px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[400px] rounded-full bg-brand/[0.04] blur-[180px] pointer-events-none" />
-        <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-white/[0.015] blur-[150px] pointer-events-none" />
-
-        {/* Subtle grid texture */}
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-            backgroundSize: '80px 80px',
-          }}
+      {/* Massive 100% edge-to-edge Melon Studio style capital SVG wordmark — z-index: 1 */}
+      <div className="absolute top-[72px] md:top-[84px] left-0 right-0 w-full h-[32vh] sm:h-[42vh] md:h-[48vh] z-1 pointer-events-none select-none overflow-hidden">
+        <HeroWordmark
+          className="w-full h-full drop-shadow-[0_0_60px_rgba(255,20,20,0.35)]"
+          preserveAspectRatio="none"
         />
-
-        {/* Bottom gradient so text is always readable over any future video */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       </div>
 
-      {/* Headline — pinned to bottom-left, massive cinematic typography */}
-      <div className="relative z-10 px-6 md:px-12 pb-12 md:pb-16 lg:pb-20">
-        <div className="w-full max-w-[1600px] mx-auto">
-          {/* Main headline — swapped Google Fonts pairing */}
-          <h1 className="tracking-tight leading-[0.95]">
-            <span className="hero-line block overflow-hidden pb-1">
-              <span
-                className="block font-bbh uppercase text-[clamp(2.35rem,5.75vw,5.85rem)] font-bold text-text-primary tracking-tight leading-[0.95]"
-                style={{ fontFamily: "'BBH Bogle', sans-serif" }}
-              >
-                we create what moves the
-              </span>
-            </span>
-            <span className="hero-line block overflow-hidden pb-2">
-              <span
-                className="block font-momo text-[clamp(2.75rem,7.5vw,7.25rem)] font-normal text-transparent bg-clip-text bg-gradient-to-r from-brand via-rose-500 to-red-600 tracking-normal leading-[1.1]"
-                style={{ fontFamily: "'Momo Signature', cursive, sans-serif" }}
-              >
-                World.
-              </span>
-            </span>
-          </h1>
-        </div>
+      {/* Pixelated red / black animated waving ink mass — z-index: 2 */}
+      <div className="blob blob--ink" aria-hidden="true"><i /></div>
+
+      {/* Hero Image Arc Semicircle Bridge — Flowing cleanly below TEDCOOL — z-index: 5 */}
+      <div className="absolute inset-0 w-full h-full z-[5] pointer-events-none overflow-hidden">
+        <ImageArc
+          images={heroArcImages}
+          mode="auto"
+          duration={60}
+          apexYRatio={0.54}
+          aspectRatio="3 / 4"
+          gap={26}
+          rounded={14}
+          pauseOnHover={true}
+          fadeEdges={true}
+          className="w-full h-full"
+        />
+      </div>
+
+      {/* Expanding SVG White Canvas Base — blooms outward on scroll */}
+      <div
+        id="hero-connect-base"
+        className="absolute bottom-10 md:bottom-14 left-1/2 -translate-x-1/2 z-[20] pointer-events-none flex items-center justify-center w-[156px] h-[42px]"
+      >
+        <svg
+          ref={expandSvgRef}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 overflow-visible"
+          style={{
+            width: 156,
+            height: 42,
+            filter: 'drop-shadow(0 8px 25px rgba(0,0,0,0.6))',
+          }}
+          aria-hidden="true"
+        >
+          <rect
+            ref={expandRectRef}
+            x="0"
+            y="0"
+            width="156"
+            height="42"
+            rx="21"
+            fill="#FFFFFF"
+          />
+        </svg>
       </div>
 
       {/* Scroll indicator — bottom right */}
-      <div className="scroll-indicator absolute bottom-6 md:bottom-10 right-6 md:right-12 z-10 flex flex-col items-center gap-2 opacity-0">
+      <div className="hero-bottom-element scroll-indicator absolute bottom-6 md:bottom-10 right-6 md:right-12 z-[20] flex flex-col items-center gap-2">
         <span className="text-[10px] uppercase tracking-[0.3em] text-text-muted font-heading rotate-90 origin-center translate-x-3 mb-6">
           Scroll
         </span>
