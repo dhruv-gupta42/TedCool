@@ -23,7 +23,7 @@ export default function Button({
   className = '',
 }: ButtonProps) {
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 font-heading font-medium uppercase tracking-wider transition-all duration-300 group';
+    'inline-flex items-center justify-center gap-2 font-body font-medium uppercase tracking-wider transition-all duration-300 group';
 
   const variants = {
     primary: 'bg-brand hover:bg-brand-light text-white',

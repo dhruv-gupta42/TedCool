@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Inter } from 'next/font/google';
+import { Space_Grotesk, Syne, Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/app/components/common/Navbar';
 import Footer from '@/app/components/common/Footer';
@@ -8,6 +8,13 @@ import CursorSpotlight from '@/app/components/common/CursorSpotlight';
 import Preloader from '@/app/components/common/Preloader';
 import SwirlTransition from '@/app/components/common/SwirlTransition';
 
+const syne = Syne({
+  weight: ['600', '700'],
+  variable: '--font-syne',
+  subsets: ['latin'],
+  display: 'swap',
+});
+
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
   subsets: ['latin'],
@@ -15,6 +22,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const inter = Inter({
+  weight: ['400', '500'],
   variable: '--font-inter',
   subsets: ['latin'],
   display: 'swap',
@@ -51,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
+      className={`${syne.variable} ${inter.variable} ${spaceGrotesk.variable} antialiased`}
     >
       <head>
         <script

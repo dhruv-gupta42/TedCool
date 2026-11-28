@@ -38,7 +38,7 @@ export default function Ticker({
         {/* Quadrupled for seamless infinite loop */}
         {[...items, ...items, ...items, ...items].map((item, idx) => (
           <div key={idx} className="flex items-center mx-6">
-            <span className="text-sm md:text-base font-heading font-bold uppercase tracking-[0.25em] text-text-primary/90 hover:text-brand transition-colors">
+            <span className="text-sm md:text-base font-heading font-semibold uppercase tracking-[0.25em] text-text-primary/90 hover:text-brand transition-colors">
               {item}
             </span>
             <span className="ml-6 text-brand text-xs">✦</span>

@@ -55,7 +55,7 @@ export default function SelectedWork() {
               <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
               <span
                 id="selected-work-subtitle"
-                className="text-xs uppercase tracking-[0.3em] font-mono"
+                className="text-xs uppercase tracking-[0.3em] font-body font-medium"
                 style={{ color: '#737373' }}
               >
                 Featured Projects
@@ -63,7 +63,7 @@ export default function SelectedWork() {
             </div>
             <h2
               id="selected-work-title"
-              className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight"
+              className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold tracking-tight"
               style={{ color: '#0a0a0a' }}
             >
               SELECTED WORK
@@ -73,7 +73,7 @@ export default function SelectedWork() {
           <Link
             id="selected-work-link"
             href="/work"
-            className="group flex items-center gap-2 text-xs md:text-sm font-heading uppercase tracking-[0.2em] hover:text-brand transition-colors duration-300"
+            className="group flex items-center gap-2 text-xs md:text-sm font-body font-medium uppercase tracking-[0.2em] hover:text-brand transition-colors duration-300"
             style={{ color: '#0a0a0a' }}
           >
             <span>View All Work</span>

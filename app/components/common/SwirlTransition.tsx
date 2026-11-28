@@ -394,7 +394,7 @@ export default function SwirlTransition({
           {/* "CREATIVE AGENCY" text directly underneath */}
           <div
             ref={agencyTextRef}
-            className="mt-3 sm:mt-4 text-xs md:text-sm tracking-[0.45em] text-white/90 uppercase font-mono font-medium text-center"
+            className="mt-3 sm:mt-4 text-xs md:text-sm tracking-[0.45em] text-white/90 uppercase font-body font-medium text-center"
             style={{ transformOrigin: '50% 100%' }}
           >
             Creative Agency

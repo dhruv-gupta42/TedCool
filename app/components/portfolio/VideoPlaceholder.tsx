@@ -24,10 +24,10 @@ export default function VideoPlaceholder({
         <div className="w-16 h-16 md:w-20 md:h-20 border-2 border-brand/40 rounded-full flex items-center justify-center mb-6 group-hover:border-brand transition-colors duration-500">
           <Play className="w-6 h-6 md:w-8 md:h-8 text-brand/60 ml-1" />
         </div>
-        <span className="text-xs uppercase tracking-[0.3em] text-text-muted mb-2 font-heading">
+        <span className="text-xs uppercase tracking-[0.3em] text-text-muted mb-2 font-body font-medium">
           {category}
         </span>
-        <span className="text-sm text-text-secondary text-center">
+        <span className="text-sm font-body font-normal text-text-secondary text-center">
           Project Video Coming Soon
         </span>
       </div>

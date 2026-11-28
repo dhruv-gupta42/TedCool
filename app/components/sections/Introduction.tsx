@@ -54,13 +54,13 @@ const col1Brands: BrandEntry[] = [
   { name: 'NIKE', logo: <NikeLogo /> },
   { name: 'APPLE', logo: <AppleLogo /> },
   { name: 'YOUTUBE', logo: <YouTubeLogo /> },
-  { name: "L'ORÉAL", style: 'font-heading tracking-[0.25em] text-sm font-black text-yellow-300/80' },
-  { name: 'MAYBELLINE', style: 'font-heading tracking-[0.2em] text-xs font-black' },
-  { name: 'PLUM', icon: '✦', style: 'font-heading tracking-widest text-base font-bold text-purple-400/90' },
-  { name: 'BEARDO', style: 'font-heading tracking-[0.3em] text-xs font-black' },
-  { name: 'THE DERMA CO.', style: 'font-heading tracking-wider text-xs font-bold' },
-  { name: 'KFC', style: 'font-heading tracking-[0.3em] text-base font-black text-red-400/90' },
-  { name: 'DISNEY+', style: 'font-heading tracking-[0.2em] text-sm font-black text-blue-400/90' },
+  { name: "L'ORÉAL", style: 'font-heading tracking-[0.25em] text-sm font-bold text-yellow-300/80' },
+  { name: 'MAYBELLINE', style: 'font-heading tracking-[0.2em] text-xs font-bold' },
+  { name: 'PLUM', icon: '✦', style: 'font-heading tracking-widest text-base font-semibold text-purple-400/90' },
+  { name: 'BEARDO', style: 'font-heading tracking-[0.3em] text-xs font-bold' },
+  { name: 'THE DERMA CO.', style: 'font-heading tracking-wider text-xs font-semibold' },
+  { name: 'KFC', style: 'font-heading tracking-[0.3em] text-base font-bold text-red-400/90' },
+  { name: 'DISNEY+', style: 'font-heading tracking-[0.2em] text-sm font-bold text-blue-400/90' },
 ];
 
 // Column 2 Brands (Right Column — moves bottom to top)
@@ -77,14 +77,14 @@ const col2Brands: BrandEntry[] = [
   { name: "LEVI'S", logo: <LevisLogo /> },
   { name: 'GOOGLE', logo: <GoogleLogo /> },
   { name: 'PLAYSTATION', logo: <PlayStationLogo /> },
-  { name: 'ASIAN PAINTS', style: 'font-heading tracking-wider text-xs font-black text-rose-400/90' },
-  { name: 'NYKAA', style: 'font-heading tracking-[0.25em] text-sm font-black text-pink-400/90' },
+  { name: 'ASIAN PAINTS', style: 'font-heading tracking-wider text-xs font-bold text-rose-400/90' },
+  { name: 'NYKAA', style: 'font-heading tracking-[0.25em] text-sm font-bold text-pink-400/90' },
   { name: 'Cadbury', style: 'font-serif italic tracking-wide text-base font-bold text-purple-400/90' },
-  { name: 'MAMA EARTH', style: 'font-heading tracking-wider text-xs font-bold text-emerald-400/90' },
-  { name: 'ZEPTO', icon: '⚡', style: 'font-heading tracking-wider text-sm font-black text-rose-400/90' },
-  { name: 'BLINKIT', style: 'font-heading tracking-wider text-sm font-black text-yellow-400/90' },
-  { name: 'BURGER KING', icon: '👑', style: 'font-heading tracking-wider text-xs font-black text-amber-400/90' },
-  { name: 'SAMSUNG', style: 'font-heading tracking-[0.2em] text-sm font-black' },
+  { name: 'MAMA EARTH', style: 'font-heading tracking-wider text-xs font-semibold text-emerald-400/90' },
+  { name: 'ZEPTO', icon: '⚡', style: 'font-heading tracking-wider text-sm font-bold text-rose-400/90' },
+  { name: 'BLINKIT', style: 'font-heading tracking-wider text-sm font-bold text-yellow-400/90' },
+  { name: 'BURGER KING', icon: '👑', style: 'font-heading tracking-wider text-xs font-bold text-amber-400/90' },
+  { name: 'SAMSUNG', style: 'font-heading tracking-[0.2em] text-sm font-bold' },
 ];
 
 export default function Introduction() {
@@ -147,7 +147,7 @@ export default function Introduction() {
             </div>
 
             <div className="md:col-span-5 flex flex-col justify-between h-full">
-              <p className="intro-animate intro-text-muted text-base md:text-xl leading-relaxed font-normal mb-6" style={{ color: '#525252' }}>
+              <p className="intro-animate intro-text-muted text-base md:text-xl leading-relaxed font-body font-normal mb-6" style={{ color: '#525252' }}>
                 {introContent.description}
               </p>
 
@@ -155,7 +155,7 @@ export default function Introduction() {
                 {['Social Marketing', 'Influencer Campaigns', 'Talent Representation', 'Cinematic Video'].map((item) => (
                   <span
                     key={item}
-                    className="intro-badge px-3.5 py-1 rounded-full text-xs font-heading uppercase tracking-wider font-medium border"
+                    className="intro-badge px-3.5 py-1 rounded-full text-xs font-body uppercase tracking-wider font-medium border"
                     style={{
                       backgroundColor: 'rgba(0, 0, 0, 0.04)',
                       borderColor: 'rgba(0, 0, 0, 0.1)',
@@ -173,7 +173,7 @@ export default function Introduction() {
         {/* MIDDLE: Divider */}
         <div className="intro-animate flex items-center gap-6 my-1">
           <div className="intro-divider h-[1px] flex-1" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }} />
-          <span className="intro-text-muted text-xs uppercase tracking-[0.4em] font-heading" style={{ color: '#737373' }}>
+          <span className="intro-text-muted text-xs uppercase tracking-[0.4em] font-body font-medium" style={{ color: '#737373' }}>
             Proven Track Record // Trusted Partners
           </span>
           <div className="intro-divider h-[1px] flex-1" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }} />
@@ -196,49 +196,49 @@ export default function Introduction() {
               {/* 4 Stats Grid (Matching the inspiration screenshot structure) */}
               <div className="grid grid-cols-2 gap-6 sm:gap-8 pt-2">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
+                  <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — IMPRESSIONS
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
                     250M+
                   </div>
-                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
+                  <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
                     Organic audience reach
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
+                  <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — CAMPAIGNS
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
                     120+
                   </div>
-                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
+                  <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
                     And counting
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
+                  <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — TALENT ROSTER
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
                     45+
                   </div>
-                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
+                  <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
                     Exclusive digital creators
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-brand font-heading font-semibold block mb-1">
+                  <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — IMPACT SCORE
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
                     4.9★
                   </div>
-                  <p className="intro-text-muted text-xs sm:text-sm leading-relaxed" style={{ color: '#525252' }}>
+                  <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
                     Client satisfaction average
                   </p>
                 </div>

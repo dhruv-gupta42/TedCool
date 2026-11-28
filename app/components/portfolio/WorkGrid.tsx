@@ -76,20 +76,20 @@ function WorkSection({
         </div>
         <div className="work-animate mt-6 flex flex-col md:flex-row md:items-start md:justify-between gap-4">
           <div>
-            <h3 className="text-xl md:text-2xl font-heading font-bold text-text-primary">
+            <h3 className="text-xl md:text-2xl font-heading font-semibold text-text-primary">
               {project.title}
             </h3>
-            <span className="text-sm text-text-secondary mt-1 block">
+            <span className="text-sm font-body font-normal text-text-secondary mt-1 block">
               {project.category}
             </span>
           </div>
           <div className="flex items-center gap-4">
             {project.year && (
-              <span className="text-sm text-text-muted font-heading">{project.year}</span>
+              <span className="text-sm text-text-muted font-body font-medium">{project.year}</span>
             )}
           </div>
         </div>
-        <p className="work-animate text-text-secondary text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
+        <p className="work-animate text-text-secondary text-sm md:text-base font-body font-normal mt-3 max-w-2xl leading-relaxed">
           {project.description}
         </p>
       </div>
@@ -113,13 +113,13 @@ function WorkSection({
       </div>
       <div className={isReversed ? 'md:order-1' : ''}>
         <div className="work-animate">
-          <h3 className="text-xl md:text-3xl font-heading font-bold text-text-primary mb-3">
+          <h3 className="text-xl md:text-3xl font-heading font-semibold text-text-primary mb-3">
             {project.title}
           </h3>
-          <span className="text-sm text-text-muted mb-4 block">
+          <span className="text-sm font-body font-medium text-text-muted mb-4 block">
             {project.category} {project.year && `— ${project.year}`}
           </span>
-          <p className="text-text-secondary text-sm md:text-base leading-relaxed">
+          <p className="text-text-secondary text-sm md:text-base font-body font-normal leading-relaxed">
             {project.description}
           </p>
         </div>

@@ -22,7 +22,7 @@ export function Cta({ cta, className }: { cta: CtaProps; className?: string }) {
 
   const isOutline = cta.variant === 'outline';
   const baseStyles =
-    'group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-xs sm:text-sm font-mono uppercase tracking-widest font-bold transition-all duration-300 cursor-pointer select-none';
+    'group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-xs sm:text-sm font-body uppercase tracking-widest font-medium transition-all duration-300 cursor-pointer select-none';
 
   const variantStyles = isOutline
     ? 'bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/20 hover:border-white/40 backdrop-blur-md'

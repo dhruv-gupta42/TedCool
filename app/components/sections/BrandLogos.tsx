@@ -67,8 +67,8 @@ export const PlayStationLogo = () => (
 );
 
 export const OnePlusLogo = ({ className = "text-base" }: { className?: string }) => (
-  <div className={`flex items-center gap-2 font-heading font-black text-white ${className}`}>
-    <div className="w-6 h-6 rounded-sm bg-[#EB0028] text-white flex items-center justify-center text-xs font-black">
+  <div className={`flex items-center gap-2 font-heading font-bold text-white ${className}`}>
+    <div className="w-6 h-6 rounded-sm bg-[#EB0028] text-white flex items-center justify-center text-xs font-bold">
       1
     </div>
     <span className="tracking-wider">ONEPLUS</span>
@@ -76,7 +76,7 @@ export const OnePlusLogo = ({ className = "text-base" }: { className?: string })
 );
 
 export const BoAtLogo = ({ className = "text-base" }: { className?: string }) => (
-  <div className={`flex items-center gap-2 font-heading font-black text-white tracking-wider ${className}`}>
+  <div className={`flex items-center gap-2 font-heading font-bold text-white tracking-wider ${className}`}>
     <svg viewBox="0 0 24 24" className="w-6 h-6 fill-[#E50000]">
       <path d="M12 2L4 15h16L12 2zm0 4.5l4.5 7.5h-9L12 6.5zM2 18l3 4h14l3-4H2z" />
     </svg>
@@ -85,8 +85,8 @@ export const BoAtLogo = ({ className = "text-base" }: { className?: string }) =>
 );
 
 export const SwiggyLogo = () => (
-  <div className="flex items-center gap-2 font-heading font-black text-white text-base">
-    <div className="w-6 h-6 rounded-full bg-[#FC8019] flex items-center justify-center text-white text-xs font-black">
+  <div className="flex items-center gap-2 font-heading font-bold text-white text-base">
+    <div className="w-6 h-6 rounded-full bg-[#FC8019] flex items-center justify-center text-white text-xs font-bold">
       S
     </div>
     <span className="tracking-wide">SWIGGY</span>
@@ -94,27 +94,27 @@ export const SwiggyLogo = () => (
 );
 
 export const ZomatoLogo = () => (
-  <div className="font-heading italic font-black text-[#CB202D] text-lg tracking-wider">
+  <div className="font-heading italic font-bold text-[#CB202D] text-lg tracking-wider">
     zomato
   </div>
 );
 
 export const RedBullLogo = ({ className = "text-sm" }: { className?: string }) => (
-  <div className={`flex items-center gap-2.5 font-heading font-black text-white tracking-widest ${className}`}>
+  <div className={`flex items-center gap-2.5 font-heading font-bold text-white tracking-widest ${className}`}>
     <span className="w-3 h-3 rounded-full bg-[#ED1C24] inline-block shadow-[0_0_8px_#ED1C24]" />
     <span>RED BULL</span>
   </div>
 );
 
 export const PepsiLogo = () => (
-  <div className="flex items-center gap-2 font-heading font-black text-white text-base tracking-wider">
+  <div className="flex items-center gap-2 font-heading font-bold text-white text-base tracking-wider">
     <div className="w-5 h-5 rounded-full bg-gradient-to-b from-[#004B93] via-white to-[#E32934] border border-white/20" />
     <span>PEPSI</span>
   </div>
 );
 
 export const TataLogo = () => (
-  <div className="flex items-center gap-2 font-heading font-black text-white text-sm tracking-[0.25em]">
+  <div className="flex items-center gap-2 font-heading font-bold text-white text-sm tracking-[0.25em]">
     <div className="w-5 h-5 rounded-full border border-blue-400/80 flex items-center justify-center text-[10px] text-blue-400">
       T
     </div>
@@ -123,7 +123,7 @@ export const TataLogo = () => (
 );
 
 export const CredLogo = () => (
-  <div className="flex items-center gap-1.5 font-heading font-black text-white text-sm tracking-[0.3em]">
+  <div className="flex items-center gap-1.5 font-heading font-bold text-white text-sm tracking-[0.3em]">
     <div className="w-4 h-4 rounded-sm border border-white flex items-center justify-center text-[9px]">
       ✦
     </div>
@@ -132,20 +132,20 @@ export const CredLogo = () => (
 );
 
 export const LevisLogo = () => (
-  <div className="px-2.5 py-0.5 rounded-sm bg-[#C41230] text-white font-serif font-black text-xs tracking-wider">
+  <div className="px-2.5 py-0.5 rounded-sm bg-[#C41230] text-white font-serif font-bold text-xs tracking-wider">
     Levi&apos;s
   </div>
 );
 
 export const IkeaLogo = () => (
-  <div className="px-2.5 py-1 rounded-sm bg-[#0051BA] text-[#FFDA1A] font-heading font-black text-xs tracking-widest border border-[#FFDA1A]/40">
+  <div className="px-2.5 py-1 rounded-sm bg-[#0051BA] text-[#FFDA1A] font-heading font-bold text-xs tracking-widest border border-[#FFDA1A]/40">
     IKEA
   </div>
 );
 
 export const JioHotstarLogo = () => (
-  <div className="flex items-center gap-1.5 font-heading font-bold text-white text-sm tracking-wide">
-    <span className="text-brand font-black text-base">✦</span>
+  <div className="flex items-center gap-1.5 font-heading font-semibold text-white text-sm tracking-wide">
+    <span className="text-brand font-bold text-base">✦</span>
     <span>JioHotstar</span>
   </div>
 );
@@ -157,7 +157,7 @@ export const PondsLogo = () => (
 );
 
 export const DotAndKeyLogo = () => (
-  <div className="font-heading font-black text-xs tracking-[0.2em] text-white">
+  <div className="font-heading font-bold text-xs tracking-[0.2em] text-white">
     DOT <span className="text-brand">&amp;</span> KEY
   </div>
 );
@@ -170,7 +170,7 @@ export const WishCareLogo = () => (
 );
 
 export const LiquidIVLogo = () => (
-  <div className="flex items-center gap-1.5 font-heading font-black text-xs tracking-[0.15em] text-white">
+  <div className="flex items-center gap-1.5 font-heading font-bold text-xs tracking-[0.15em] text-white">
     <span className="w-3.5 h-3.5 rounded-sm border border-cyan-400 flex items-center justify-center text-[8px] text-cyan-400">
       ⬡
     </span>
@@ -179,8 +179,8 @@ export const LiquidIVLogo = () => (
 );
 
 export const UrbanCompanyLogo = () => (
-  <div className="flex items-center gap-1.5 font-heading font-bold text-white text-xs tracking-wider">
-    <div className="w-4 h-4 rounded-sm bg-white text-black flex items-center justify-center text-[9px] font-black">
+  <div className="flex items-center gap-1.5 font-heading font-semibold text-white text-xs tracking-wider">
+    <div className="w-4 h-4 rounded-sm bg-white text-black flex items-center justify-center text-[9px] font-bold">
       uc
     </div>
     <span>Urban Company</span>

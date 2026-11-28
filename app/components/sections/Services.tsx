@@ -125,11 +125,11 @@ export default function Services() {
         <div className="w-full max-w-[1600px] mx-auto">
           <div className="flex items-center gap-2 mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-            <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-mono">
+            <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-body font-medium">
               CAPABILITIES &amp; EXECUTION
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-text-primary tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-text-primary tracking-tight">
             What we offer
           </h2>
         </div>
@@ -185,7 +185,7 @@ export default function Services() {
                         {/* LEFT: Description + Bullets + Tags (Cols 1-7) */}
                         <div className="lg:col-span-7 flex flex-col justify-between">
                           <div>
-                            <p className="text-base md:text-lg lg:text-xl text-text-secondary leading-relaxed mb-6 md:mb-8 font-normal">
+                            <p className="text-base md:text-lg lg:text-xl text-text-secondary leading-relaxed mb-6 md:mb-8 font-body font-normal">
                               {service.description}
                             </p>
 
@@ -193,10 +193,10 @@ export default function Services() {
                             <div className="flex flex-col gap-3 md:gap-3.5 mb-6 md:mb-8">
                               {service.bullets.map((bullet, bIdx) => (
                                 <div key={bIdx} className="flex items-start gap-3">
-                                  <span className="text-brand font-bold text-base mt-0.5 select-none leading-none">
+                                  <span className="text-brand font-body font-medium text-base mt-0.5 select-none leading-none">
                                     ↳
                                   </span>
-                                  <span className="text-sm md:text-base text-text-primary leading-relaxed font-sans">
+                                  <span className="text-sm md:text-base text-text-primary leading-relaxed font-body font-normal">
                                     {bullet}
                                   </span>
                                 </div>
@@ -209,7 +209,7 @@ export default function Services() {
                             {service.capabilities.map((cap) => (
                               <span
                                 key={cap}
-                                className="text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-text-secondary font-heading"
+                                className="text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-text-secondary font-body font-medium"
                               >
                                 {cap}
                               </span>
@@ -222,10 +222,10 @@ export default function Services() {
                           <div className="bg-black/80 border border-white/10 rounded-xl p-6 md:p-8 shadow-2xl flex flex-col justify-between min-h-[280px] md:min-h-[340px]">
                             {/* Card Header */}
                             <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                              <span className="text-xs uppercase tracking-wider text-text-primary font-heading font-semibold">
+                              <span className="text-xs uppercase tracking-wider text-text-primary font-body font-medium">
                                 Brand &amp; Creator Network
                               </span>
-                              <span className="text-[10px] uppercase tracking-widest text-text-muted font-heading">
+                              <span className="text-[10px] uppercase tracking-widest text-text-muted font-body font-normal">
                                 Verified
                               </span>
                             </div>
@@ -237,7 +237,7 @@ export default function Services() {
                                   key={bIndex}
                                   className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 hover:border-brand/40 rounded-md p-3 md:p-3.5 flex items-center justify-center text-center transition-all duration-300 group"
                                 >
-                                  <span className="font-heading font-black tracking-wider text-xs text-text-primary group-hover:text-brand transition-colors">
+                                  <span className="font-heading font-semibold tracking-wider text-xs text-text-primary group-hover:text-brand transition-colors">
                                     {brand}
                                   </span>
                                 </div>
@@ -246,8 +246,8 @@ export default function Services() {
 
                             {/* Card Bottom: Metric Highlight */}
                             <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                              <span className="text-text-muted font-heading">Performance Benchmark</span>
-                              <span className="font-heading font-bold text-brand">
+                              <span className="text-text-muted font-body font-normal">Performance Benchmark</span>
+                              <span className="font-body font-medium text-brand">
                                 {service.metric} • {service.metricLabel}
                               </span>
                             </div>

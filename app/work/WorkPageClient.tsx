@@ -37,13 +37,13 @@ export default function WorkPageClient() {
       {/* Hero */}
       <section ref={heroRef} className="pt-36 md:pt-48 pb-16 md:pb-20 px-6 md:px-12">
         <div className="w-full max-w-[1600px] mx-auto">
-          <span className="work-hero-animate block text-xs uppercase tracking-[0.4em] text-brand mb-4 font-heading">
+          <span className="work-hero-animate block text-xs uppercase tracking-[0.4em] text-brand mb-4 font-body font-medium">
             Our Portfolio
           </span>
-          <h1 className="work-hero-animate text-display font-heading text-text-primary mb-6">
+          <h1 className="work-hero-animate text-display font-heading font-bold text-text-primary mb-6">
             SELECTED WORK
           </h1>
-          <p className="work-hero-animate text-body-lg text-text-secondary max-w-xl">
+          <p className="work-hero-animate text-body-lg font-body font-normal text-text-secondary max-w-xl">
             A curated collection of our finest projects. Each piece represents our commitment to
             creative excellence and strategic thinking.
           </p>

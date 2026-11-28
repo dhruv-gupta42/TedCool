@@ -396,7 +396,7 @@ export default function LiquidGlassServiceHeader({
         <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
           {/* Service Index Number */}
           <span
-            className={`font-mono text-xs sm:text-sm font-semibold tracking-widest transition-colors duration-300 ${
+            className={`font-body text-xs sm:text-sm font-medium tracking-widest transition-colors duration-300 ${
               isExpanded ? 'text-brand' : 'text-text-muted group-hover:text-text-secondary'
             }`}
           >
@@ -404,7 +404,7 @@ export default function LiquidGlassServiceHeader({
           </span>
 
           {/* Service Title */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-white tracking-tight transition-transform duration-300 group-hover:translate-x-1">
+          <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-heading font-semibold text-white tracking-tight transition-transform duration-300 group-hover:translate-x-1">
             {title}
           </h3>
         </div>
@@ -413,7 +413,7 @@ export default function LiquidGlassServiceHeader({
         <div className="flex items-center gap-2.5 sm:gap-4">
           {/* Glass Status Pill */}
           <div
-            className={`transition-all duration-300 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border text-[11px] sm:text-xs uppercase font-mono tracking-wider flex items-center gap-2 ${
+            className={`transition-all duration-300 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border text-[11px] sm:text-xs uppercase font-body font-medium tracking-wider flex items-center gap-2 ${
               isExpanded
                 ? 'border-brand/40 bg-brand/10 text-brand shadow-[0_0_12px_rgba(229,9,20,0.3)]'
                 : 'border-white/10 bg-white/[0.03] text-white/60 group-hover:text-white/80 group-hover:border-white/20'
@@ -439,7 +439,7 @@ export default function LiquidGlassServiceHeader({
             }`}
           >
             <span
-              className="text-base sm:text-lg font-bold inline-block transition-transform duration-300"
+              className="text-base sm:text-lg font-medium inline-block transition-transform duration-300"
               style={{
                 transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)',
               }}

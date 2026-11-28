@@ -1,67 +1,70 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { gsap, ScrollTrigger } from '@/app/lib/animations/gsapConfig';
-import HeroWordmark from '@/app/components/ui/HeroWordmark';
-import { ImageArc } from '@/components/ui/tweenly-image-arc';
-import { heroArcImages } from '@/app/data/heroArcImages';
+import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
+import { ArrowRight } from 'lucide-react';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const expandSvgRef = useRef<SVGSVGElement>(null);
-  const expandRectRef = useRef<SVGRectElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const ctaCardRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const taglineRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      const connectEl = document.getElementById('navbar-connect-center');
-      const baseEl = document.getElementById('hero-connect-base');
-
-      // Helper to compute exact pixel distance between navbar center and hero base pill center
-      const getExactInitialY = () => {
-        if (!baseEl || !section) {
-          const isMobile = window.innerWidth < 768;
-          return window.innerHeight - (isMobile ? 61 : 77) - (isMobile ? 40 : 44);
-        }
-
-        const baseRect = baseEl.getBoundingClientRect();
-        const heroRect = section.getBoundingClientRect();
-        // Base center relative to hero section top (completely scroll-independent)
-        const baseCenterFromHeroTop = (baseRect.top - heroRect.top) + baseRect.height / 2;
-
-        const nav = document.querySelector('nav');
-        let navCenterY = 44;
-        if (nav) {
-          const navRect = nav.getBoundingClientRect();
-          navCenterY = navRect.top + navRect.height / 2;
-        }
-
-        return baseCenterFromHeroTop - navCenterY;
-      };
-
-      // Lock initial position of connect button immediately
-      if (connectEl) {
-        const initialY = getExactInitialY();
-        gsap.set(connectEl, { y: initialY });
-      }
-
-      // Smooth fade-in for connect button and base pill without vertical movement (locking position)
-      if (baseEl && connectEl) {
+      // Headline words stagger in from below
+      const words = section.querySelectorAll('.hero-word');
+      if (words.length > 0) {
         gsap.fromTo(
-          [baseEl, connectEl],
-          { opacity: 0 },
+          words,
+          { y: 120, opacity: 0, rotateX: 12 },
           {
+            y: 0,
             opacity: 1,
-            duration: 0.6,
-            delay: 0.2,
-            ease: 'power2.out',
+            rotateX: 0,
+            duration: 1.2,
+            stagger: 0.08,
+            ease: 'power4.out',
+            delay: 0.3,
           }
         );
       }
 
-      // Scroll indicator fade-in with slight vertical drift
+      // Tagline fades in
+      if (taglineRef.current) {
+        gsap.fromTo(
+          taglineRef.current,
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: DURATION.normal,
+            ease: EASE.smooth,
+            delay: 0.7,
+          }
+        );
+      }
+
+      // CTA card slides in from the right
+      if (ctaCardRef.current) {
+        gsap.fromTo(
+          ctaCardRef.current,
+          { x: 60, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: DURATION.normal,
+            ease: EASE.smooth,
+            delay: 0.9,
+          }
+        );
+      }
+
+      // Scroll indicator
       const indicator = section.querySelector('.scroll-indicator');
       if (indicator) {
         gsap.fromTo(
@@ -71,160 +74,134 @@ export default function Hero() {
             opacity: 1,
             y: 0,
             duration: 0.8,
-            delay: 0.3,
+            delay: 1.2,
             ease: 'power2.out',
           }
         );
       }
-
-      // Pinned Scroll-Driven White Fullscreen Expansion
-      const expandTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=100%',
-          pin: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      // 1. Scroll indicator fades out
-      expandTl.to(
-        section.querySelector('.scroll-indicator'),
-        { opacity: 0, duration: 0.15, ease: 'power1.out' },
-        0
-      );
-
-      // 2. Drop-shadow fades out smoothly as white blooms across screen
-      expandTl.to(
-        expandSvgRef.current,
-        { filter: 'drop-shadow(0 0px 0px rgba(0,0,0,0))', duration: 0.2, ease: 'power1.out' },
-        0
-      );
-
-      // 3. Expand the SVG rect into a fullscreen white surface engulfing the viewport
-      expandTl.fromTo(
-        expandRectRef.current,
-        {
-          x: 0,
-          y: 0,
-          width: 156,
-          height: 42,
-          rx: 21,
-        },
-        {
-          x: -1600,
-          y: -1600,
-          width: 3356,
-          height: 3242,
-          rx: 1600,
-          ease: 'power2.inOut',
-          duration: 1,
-        },
-        0
-      );
-
-      // 4. Synchronously glide the "Connect Us" nav text from bottom base into the top navbar
-      if (connectEl) {
-        expandTl.fromTo(
-          connectEl,
-          { y: () => getExactInitialY() },
-          { y: 0, ease: 'power2.inOut', duration: 1 },
-          0
-        );
-      }
     }, section);
 
-    const handlePreloaderComplete = () => {
-      const connectEl = document.getElementById('navbar-connect-center');
-      const baseEl = document.getElementById('hero-connect-base');
-      const section = sectionRef.current;
-      if (connectEl && baseEl && section && window.scrollY < 20) {
-        const baseRect = baseEl.getBoundingClientRect();
-        const heroRect = section.getBoundingClientRect();
-        const baseCenterFromHeroTop = (baseRect.top - heroRect.top) + baseRect.height / 2;
-        const nav = document.querySelector('nav');
-        const navCenterY = nav ? (nav.getBoundingClientRect().top + nav.getBoundingClientRect().height / 2) : 44;
-        gsap.set(connectEl, { y: baseCenterFromHeroTop - navCenterY });
-      }
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener('tedcool:preloader-complete', handlePreloaderComplete);
-
-    return () => {
-      window.removeEventListener('tedcool:preloader-complete', handlePreloaderComplete);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="hero"
-      className="hero relative w-full h-screen min-h-[520px] flex flex-col justify-end overflow-hidden"
+      className="relative w-full h-screen min-h-[600px] flex flex-col justify-end overflow-hidden"
       style={{ isolation: 'isolate' }}
     >
-      {/* Massive 100% edge-to-edge Melon Studio style capital SVG wordmark — z-index: 1 */}
-      <div className="absolute top-[72px] md:top-[84px] left-0 right-0 w-full h-[32vh] sm:h-[42vh] md:h-[48vh] z-1 pointer-events-none select-none overflow-hidden">
-        <HeroWordmark
-          className="w-full h-full drop-shadow-[0_0_60px_rgba(255,20,20,0.35)]"
-          preserveAspectRatio="none"
-        />
-      </div>
-
-      {/* Pixelated red / black animated waving ink mass — z-index: 2 */}
-      <div className="blob blob--ink" aria-hidden="true"><i /></div>
-
-      {/* Hero Image Arc Semicircle Bridge — Flowing cleanly below TEDCOOL — z-index: 5 */}
-      <div className="absolute inset-0 w-full h-full z-[5] pointer-events-none overflow-hidden">
-        <ImageArc
-          images={heroArcImages}
-          mode="auto"
-          duration={60}
-          apexYRatio={0.54}
-          aspectRatio="3 / 4"
-          gap={26}
-          rounded={14}
-          pauseOnHover={true}
-          fadeEdges={true}
-          className="w-full h-full"
-        />
-      </div>
-
-      {/* Expanding SVG White Canvas Base — blooms outward on scroll */}
-      <div
-        id="hero-connect-base"
-        className="absolute bottom-10 md:bottom-14 left-1/2 -translate-x-1/2 z-[20] pointer-events-none flex items-center justify-center w-[156px] h-[42px]"
-      >
-        <svg
-          ref={expandSvgRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 overflow-visible"
+      {/* Background — video placeholder (solid dark + subtle gradient for now) */}
+      <div className="absolute inset-0 z-0">
+        {/* When you have a video, replace this div with:
+            <video src="/videos/hero-reel.mp4" autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
+        */}
+        <div
+          className="absolute inset-0 w-full h-full"
           style={{
-            width: 156,
-            height: 42,
-            filter: 'drop-shadow(0 8px 25px rgba(0,0,0,0.6))',
+            background: 'linear-gradient(135deg, #0a0a0a 0%, #1a0505 30%, #120808 60%, #080808 100%)',
           }}
-          aria-hidden="true"
-        >
-          <rect
-            ref={expandRectRef}
-            x="0"
-            y="0"
-            width="156"
-            height="42"
-            rx="21"
-            fill="#FFFFFF"
-          />
-        </svg>
+        />
+        {/* Subtle ambient red glow — cinematic warmth */}
+        <div
+          className="absolute bottom-0 left-0 w-[70%] h-[60%] pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at 20% 90%, rgba(200, 0, 0, 0.12) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute top-0 right-0 w-[50%] h-[50%] pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at 80% 10%, rgba(200, 0, 0, 0.06) 0%, transparent 60%)',
+          }}
+        />
       </div>
 
-      {/* Scroll indicator — bottom right */}
-      <div className="hero-bottom-element scroll-indicator absolute bottom-6 md:bottom-10 right-6 md:right-12 z-[20] flex flex-col items-center gap-2">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-text-muted font-heading rotate-90 origin-center translate-x-3 mb-6">
-          Scroll
-        </span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-brand to-transparent" />
+      {/* Dark overlay gradient — ensures text legibility over any future video */}
+      <div
+        ref={overlayRef}
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background: 'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.05) 70%, rgba(0,0,0,0.2) 100%)',
+        }}
+      />
+
+      {/* Content layer */}
+      <div className="relative z-[10] w-full h-full flex flex-col justify-end px-6 md:px-12 lg:px-16 pb-10 md:pb-14 lg:pb-16">
+        <div className="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-8">
+
+          {/* Left: Headline — bottom-left anchored */}
+          <div className="flex-1 min-w-0 w-full md:max-w-[64%]">
+            <h1
+              ref={headlineRef}
+              className="text-white leading-[1.04] tracking-[-0.02em] select-none"
+              style={{
+                fontSize: 'clamp(2rem, 3.8vw, 3.85rem)',
+                perspective: '800px',
+                maxWidth: '18ch',
+              }}
+            >
+              {[
+                { text: 'we', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'create', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'what', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'moves', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'the', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'World', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
+              ].map((item, i) => (
+                <span
+                  key={item.text + i}
+                  className={`hero-word inline-block mr-[0.28em] last:mr-0 ${item.fontClass}`}
+                  style={{ transformOrigin: '0% 100%' }}
+                >
+                  {item.text}
+                </span>
+              ))}
+            </h1>
+          </div>
+
+          {/* Right: CTA card — small featured card, bottom-right */}
+          <div
+            ref={ctaCardRef}
+            className="flex-shrink-0 w-full md:w-auto md:max-w-[340px]"
+          >
+            {/* Tagline — subtle, above the CTA */}
+            <p
+              ref={taglineRef}
+              className="mb-4 text-xs md:text-sm text-white/40 font-body font-medium tracking-[0.15em] uppercase"
+            >
+              Social · Influencer · Talent · Video
+            </p>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                  const lenis = (window as unknown as { __lenis?: { scrollTo: (target: string, opts?: { duration?: number }) => void } }).__lenis;
+                  if (lenis) {
+                    lenis.scrollTo('#contact', { duration: 1.4 });
+                  } else {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }
+              }}
+              className="group flex items-center gap-4 bg-brand hover:bg-brand-light transition-colors duration-300 p-4 md:p-5 cursor-pointer select-none"
+            >
+              <div className="flex-1 min-w-0">
+                <p className="text-white font-heading font-semibold text-sm md:text-base leading-snug tracking-wide">
+                  Open for new projects & commissions
+                </p>
+                <span className="inline-block mt-1.5 text-xs md:text-sm text-white/80 font-body font-medium tracking-wider uppercase">
+                  Get in touch
+                </span>
+              </div>
+              <div className="flex-shrink-0 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center bg-white/15 group-hover:bg-white/25 transition-colors duration-300">
+                <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-0.5 transition-transform duration-300" />
+              </div>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

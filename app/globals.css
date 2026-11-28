@@ -1,6 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Momo+Signature&display=swap');
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'BBH Bogle';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/bbhbogle/v1/GFDoWA58rVDJf-fOV9ALqw.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Momo Signature';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/momosignature/v2/RrQJbop99C51b06IDAuFoM0yCqco.ttf') format('truetype');
+}
+
 .font-momo {
   font-family: 'Momo Signature', cursive, sans-serif !important;
 }
@@ -23,8 +39,14 @@
   --color-text-muted: #666666;
   --color-border: rgba(255, 255, 255, 0.14);
   --color-border-subtle: rgba(255, 255, 255, 0.07);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-syne);
   --font-body: var(--font-inter);
+  --font-sans: var(--font-inter);
+}
+
+/* Preserve Quote section typography untouched from Quote through Footer */
+#quote .font-heading {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 :root {

@@ -41,14 +41,11 @@ export default function Navbar() {
     return () => ctx.revert();
   }, []);
 
-  // Ensure "Connect Us" is placed in navbar on non-home pages
+  // Ensure "Connect Us" is always visible in navbar position
   useEffect(() => {
     const el = connectCenterRef.current;
     if (!el) return;
-
-    if (pathname !== '/') {
-      gsap.set(el, { y: 0, opacity: 1 });
-    }
+    gsap.set(el, { y: 0, opacity: 1 });
   }, [pathname]);
 
   const handleServicesClick = (e: React.MouseEvent) => {
@@ -129,7 +126,7 @@ export default function Navbar() {
               ref={connectButtonRef}
               type="button"
               onClick={handleContactClick}
-              className="text-xs uppercase tracking-[0.25em] text-white hover:text-white/80 transition-colors duration-300 font-heading font-medium cursor-pointer select-none"
+              className="text-xs uppercase tracking-[0.25em] text-white hover:text-white/80 transition-colors duration-300 font-body font-medium cursor-pointer select-none"
               aria-label="Connect with us"
             >
               <span>Connect Us</span>
@@ -144,7 +141,7 @@ export default function Navbar() {
               <button
                 key={link.label}
                 onClick={handleServicesClick}
-                className="text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white transition-colors duration-300 font-heading font-medium cursor-pointer"
+                className="text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white transition-colors duration-300 font-body font-medium cursor-pointer"
               >
                 {link.label}
               </button>
@@ -152,8 +149,8 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-xs uppercase tracking-[0.25em] transition-colors duration-300 font-heading font-medium ${pathname === link.href
-                  ? 'text-white font-bold'
+                className={`text-xs uppercase tracking-[0.25em] transition-colors duration-300 font-body font-medium ${pathname === link.href
+                  ? 'text-white'
                   : 'text-white/80 hover:text-white'
                   }`}
               >

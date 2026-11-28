@@ -100,7 +100,7 @@ export default function MobileMenu({ isOpen, onClose, onServicesClick, pathname 
         )}
 
         <div className="mt-10 flex flex-col items-center gap-3 w-full max-w-xs">
-          <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-heading mb-1">
+          <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-body font-medium mb-1">
             Connect Us
           </span>
           <a
@@ -108,14 +108,14 @@ export default function MobileMenu({ isOpen, onClose, onServicesClick, pathname 
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="menu-contact w-full py-3 px-6 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-white flex items-center justify-center gap-2 text-sm font-heading font-medium tracking-wider uppercase hover:bg-[#25D366] transition-colors"
+            className="menu-contact w-full py-3 px-6 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-white flex items-center justify-center gap-2 text-sm font-body font-medium tracking-wider uppercase hover:bg-[#25D366] transition-colors"
           >
             Chat on WhatsApp
           </a>
           <a
             href={getEmailUrl('Project Enquiry')}
             onClick={onClose}
-            className="menu-contact w-full py-3 px-6 rounded-full bg-white/5 border border-white/10 text-text-secondary flex items-center justify-center gap-2 text-sm font-heading font-medium tracking-wider uppercase hover:border-brand hover:text-brand transition-colors"
+            className="menu-contact w-full py-3 px-6 rounded-full bg-white/5 border border-white/10 text-text-secondary flex items-center justify-center gap-2 text-sm font-body font-medium tracking-wider uppercase hover:border-brand hover:text-brand transition-colors"
           >
             Email Us
           </a>

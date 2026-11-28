@@ -179,35 +179,35 @@ export default function AboutPageClient() {
 
         <div className="w-full max-w-[1600px] mx-auto">
           <div className="flex items-center gap-3 mb-6 about-hero-animate">
-            <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-mono">
+            <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-body font-medium">
               EST. 2017 // 9 YEARS IN
             </span>
           </div>
 
-          <h1 className="about-hero-animate text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-heading font-black text-text-primary tracking-tight leading-[0.92] mb-8">
+          <h1 className="about-hero-animate text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-bold text-text-primary tracking-tight leading-[0.94] mb-8">
             WE ARE <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-text-primary via-white to-text-secondary">
               TEDCOOL MEDIA
             </span>
           </h1>
 
-          <p className="about-hero-animate text-2xl sm:text-3xl md:text-4xl font-heading font-medium text-text-primary tracking-tight max-w-4xl leading-tight mb-8">
+          <p className="about-hero-animate text-2xl sm:text-3xl md:text-4xl font-heading font-semibold text-text-primary tracking-tight max-w-4xl leading-tight mb-8">
             {aboutContent.hero.hook}
           </p>
 
           {/* About Us Highlight Line */}
           <div className="about-hero-animate my-10 p-6 md:p-8 bg-surface-elevated/40 border-l-2 border-brand border-y border-r border-white/5 rounded-r-sm max-w-4xl">
-            <p className="text-lg md:text-2xl font-heading italic text-text-primary leading-relaxed">
+            <p className="text-lg md:text-2xl font-heading font-semibold text-text-primary leading-relaxed">
               &ldquo;{aboutContent.hero.aboutUsLine}&rdquo;
             </p>
           </div>
 
           <div className="about-hero-animate grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pt-6 border-t border-white/10 max-w-5xl">
-            <p className="text-lg md:text-xl text-text-secondary leading-relaxed">
+            <p className="text-lg md:text-xl font-body font-normal text-text-secondary leading-relaxed">
               {aboutContent.hero.introLead}
             </p>
             <div>
-              <p className="text-base md:text-lg text-text-secondary leading-relaxed mb-4">
+              <p className="text-base md:text-lg font-body font-normal text-text-secondary leading-relaxed mb-4">
                 {aboutContent.hero.introStory}
               </p>
               <p className="text-base md:text-lg text-brand font-heading font-semibold tracking-wide">
@@ -230,7 +230,7 @@ export default function AboutPageClient() {
               Strategy &amp; Creativity Together. Making Things Happen.
             </h2>
 
-            <div className="narrative-animate space-y-5 text-base md:text-lg text-text-secondary leading-relaxed pt-2">
+            <div className="narrative-animate space-y-5 text-base md:text-lg font-body font-normal text-text-secondary leading-relaxed pt-2">
               {aboutContent.narrative.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -243,7 +243,7 @@ export default function AboutPageClient() {
                 <p className="text-xl md:text-2xl font-heading font-semibold text-text-primary leading-snug mb-3">
                   &ldquo;{aboutContent.narrative.punchline}&rdquo;
                 </p>
-                <span className="text-xs uppercase tracking-[0.3em] text-brand font-mono font-medium block">
+                <span className="text-xs uppercase tracking-[0.3em] text-brand font-body font-medium block">
                   — {aboutContent.narrative.signoff}
                 </span>
               </div>
@@ -256,7 +256,7 @@ export default function AboutPageClient() {
               {/* Backdrop layout */}
               <div className="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-950 flex flex-col justify-between p-8">
                 {/* Top Corner Meta */}
-                <div className="flex items-center justify-between text-xs font-mono text-text-muted tracking-wider">
+                <div className="flex items-center justify-between text-xs font-body font-medium text-text-muted tracking-wider">
                   <span>01 / ARCHIVE</span>
                   <span className="text-brand">EST. 2017</span>
                 </div>
@@ -266,25 +266,25 @@ export default function AboutPageClient() {
                   <div className="w-16 h-16 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center text-brand mb-4 group-hover:scale-110 group-hover:border-brand/40 transition-all duration-500">
                     <Camera className="w-7 h-7" />
                   </div>
-                  <span className="text-sm uppercase tracking-[0.25em] font-heading font-bold text-text-primary mb-2">
+                  <span className="text-sm uppercase tracking-[0.25em] font-heading font-semibold text-text-primary mb-2">
                     Visual Storytelling
                   </span>
-                  <p className="text-xs text-text-muted max-w-[240px] leading-relaxed">
+                  <p className="text-xs font-body font-normal text-text-muted max-w-[240px] leading-relaxed">
                     Image Slot 01 • Studio Culture &amp; Creative Direction
                   </p>
                 </div>
 
                 {/* Bottom Frame Details */}
-                <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-mono text-text-secondary">
+                <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-body font-medium text-text-secondary">
                   <span>TEDCOOL MEDIA</span>
-                  <span className="text-text-muted">4:5 RATIO</span>
+                  <span className="text-text-muted font-normal">4:5 RATIO</span>
                 </div>
               </div>
 
               {/* Ambient hover glow */}
               <div className="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             </div>
-            <p className="text-xs text-text-muted font-mono tracking-wider mt-3 text-right">
+            <p className="text-xs text-text-muted font-body font-normal tracking-wider mt-3 text-right">
               Image: Studio &amp; Culture (4:5)
             </p>
           </div>
@@ -301,10 +301,10 @@ export default function AboutPageClient() {
         <div className="w-full max-w-[1600px] mx-auto">
           {/* Section Header */}
           <div className="max-w-4xl mb-16 md:mb-20">
-            <h2 className="diff-animate text-4xl sm:text-5xl md:text-7xl font-heading font-black text-text-primary tracking-tight leading-[1.0] mb-6">
+            <h2 className="diff-animate text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-text-primary tracking-tight leading-[1.04] mb-6">
               {aboutContent.difference.headline}
             </h2>
-            <p className="diff-animate text-xl md:text-2xl text-text-secondary font-heading italic max-w-3xl leading-relaxed">
+            <p className="diff-animate text-xl md:text-2xl text-text-secondary font-body font-normal max-w-3xl leading-relaxed">
               &ldquo;{aboutContent.difference.whyTedcoolLine}&rdquo;
             </p>
           </div>
@@ -317,23 +317,23 @@ export default function AboutPageClient() {
                 className="diff-animate p-8 md:p-10 bg-surface/60 hover:bg-surface border border-white/10 hover:border-brand/40 rounded-sm transition-all duration-500 flex flex-col justify-between group relative overflow-hidden min-h-[260px]"
               >
                 {/* Background Number Accent */}
-                <div className="absolute -top-4 -right-2 text-7xl font-heading font-black text-white/[0.03] group-hover:text-brand/[0.06] transition-colors pointer-events-none select-none">
+                <div className="absolute -top-4 -right-2 text-7xl font-heading font-bold text-white/[0.03] group-hover:text-brand/[0.06] transition-colors pointer-events-none select-none">
                   {point.number}
                 </div>
 
                 <div>
                   <div className="flex items-center gap-3 mb-6">
-                    <span className="text-xs font-mono font-bold text-brand tracking-widest">
+                    <span className="text-xs font-body font-medium text-brand tracking-widest">
                       {point.number}
                     </span>
                     <span className="w-8 h-[1px] bg-border-subtle group-hover:bg-brand/40 transition-colors" />
                   </div>
-                  <h3 className="text-xl md:text-2xl font-heading font-bold text-text-primary tracking-tight mb-4 group-hover:text-white transition-colors">
+                  <h3 className="text-xl md:text-2xl font-heading font-semibold text-text-primary tracking-tight mb-4 group-hover:text-white transition-colors">
                     {point.title}
                   </h3>
                 </div>
 
-                <p className="text-base text-text-secondary leading-relaxed relative z-10">
+                <p className="text-base font-body font-normal text-text-secondary leading-relaxed relative z-10">
                   {point.description}
                 </p>
 
@@ -353,10 +353,10 @@ export default function AboutPageClient() {
         <div className="w-full max-w-[1600px] mx-auto">
           {/* Section Heading */}
           <div className="max-w-4xl mb-16">
-            <h2 className="work-animate text-3xl sm:text-4xl md:text-6xl font-heading font-black text-text-primary tracking-tight leading-tight mb-4">
+            <h2 className="work-animate text-3xl sm:text-4xl md:text-6xl font-heading font-bold text-text-primary tracking-tight leading-tight mb-4">
               {aboutContent.howWeWork.headline}
             </h2>
-            <p className="work-animate text-xl md:text-2xl text-text-secondary font-heading italic">
+            <p className="work-animate text-xl md:text-2xl text-text-secondary font-body font-normal">
               &ldquo;{aboutContent.howWeWork.howWeWorkLine}&rdquo;
             </p>
           </div>
@@ -369,7 +369,7 @@ export default function AboutPageClient() {
                 {/* Backdrop layout */}
                 <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-black to-zinc-900 flex flex-col justify-between p-8">
                   {/* Top Corner Meta */}
-                  <div className="flex items-center justify-between text-xs font-mono text-text-muted tracking-wider">
+                  <div className="flex items-center justify-between text-xs font-body font-medium text-text-muted tracking-wider">
                     <span>02 / PRODUCTION</span>
                     <span className="text-brand">CRAFT</span>
                   </div>
@@ -379,25 +379,25 @@ export default function AboutPageClient() {
                     <div className="w-16 h-16 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center text-brand mb-4 group-hover:scale-110 group-hover:border-brand/40 transition-all duration-500">
                       <Film className="w-7 h-7" />
                     </div>
-                    <span className="text-sm uppercase tracking-[0.25em] font-heading font-bold text-text-primary mb-2">
+                    <span className="text-sm uppercase tracking-[0.25em] font-heading font-semibold text-text-primary mb-2">
                       Creative Execution
                     </span>
-                    <p className="text-xs text-text-muted max-w-[240px] leading-relaxed">
+                    <p className="text-xs font-body font-normal text-text-muted max-w-[240px] leading-relaxed">
                       Image Slot 02 • Production, Sets &amp; Campaign Execution
                     </p>
                   </div>
 
                   {/* Bottom Frame Details */}
-                  <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-mono text-text-secondary">
+                  <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-body font-medium text-text-secondary">
                     <span>THE WORK IN MOTION</span>
-                    <span className="text-text-muted">4:5 RATIO</span>
+                    <span className="text-text-muted font-normal">4:5 RATIO</span>
                   </div>
                 </div>
 
                 {/* Ambient hover glow */}
                 <div className="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               </div>
-              <p className="text-xs text-text-muted font-mono tracking-wider mt-3">
+              <p className="text-xs text-text-muted font-body font-normal tracking-wider mt-3">
                 Image: Production &amp; Execution (4:5)
               </p>
             </div>
@@ -410,14 +410,14 @@ export default function AboutPageClient() {
                   className="work-animate p-8 bg-surface/50 hover:bg-surface border border-white/10 hover:border-brand/30 rounded-sm transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-4 mb-3">
-                    <span className="text-xs font-mono font-bold text-brand tracking-widest">
+                    <span className="text-xs font-body font-medium text-brand tracking-widest">
                       {step.number}
                     </span>
-                    <h3 className="text-2xl font-heading font-bold text-text-primary group-hover:text-brand transition-colors">
+                    <h3 className="text-2xl font-heading font-semibold text-text-primary group-hover:text-brand transition-colors">
                       {step.title}
                     </h3>
                   </div>
-                  <p className="text-base md:text-lg text-text-secondary leading-relaxed pl-8">
+                  <p className="text-base md:text-lg font-body font-normal text-text-secondary leading-relaxed pl-8">
                     {step.description}
                   </p>
                 </div>
@@ -435,11 +435,11 @@ export default function AboutPageClient() {
         <div className="w-full max-w-[1600px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-white/10">
             <div>
-              <h2 className="cap-animate text-4xl sm:text-5xl md:text-6xl font-heading font-black text-text-primary tracking-tight">
+              <h2 className="cap-animate text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-text-primary tracking-tight">
                 {aboutContent.services.headline}
               </h2>
             </div>
-            <p className="cap-animate text-lg md:text-xl text-text-secondary font-heading italic max-w-md">
+            <p className="cap-animate text-lg md:text-xl text-text-secondary font-body font-normal max-w-md">
               &ldquo;{aboutContent.services.servicesLine}&rdquo;
             </p>
           </div>
@@ -471,12 +471,12 @@ export default function AboutPageClient() {
                       </div>
                     </div>
 
-                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-text-primary mb-3 group-hover:text-white transition-colors">
+                    <h3 className="text-2xl md:text-3xl font-heading font-semibold text-text-primary mb-3 group-hover:text-white transition-colors">
                       {item.title}
                     </h3>
                   </div>
 
-                  <p className="text-base text-text-secondary leading-relaxed mt-4">
+                  <p className="text-base font-body font-normal text-text-secondary leading-relaxed mt-4">
                     {item.description}
                   </p>
                 </div>
@@ -499,7 +499,7 @@ export default function AboutPageClient() {
             {aboutContent.centralThought.mantra.map((line, idx) => (
               <h2
                 key={line}
-                className={`manifesto-animate text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight leading-[1.0] ${
+                className={`manifesto-animate text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight leading-[1.04] ${
                   idx === 2
                     ? 'text-transparent bg-clip-text bg-gradient-to-r from-brand via-rose-500 to-red-600'
                     : 'text-text-primary'
@@ -511,10 +511,10 @@ export default function AboutPageClient() {
           </div>
 
           <div className="manifesto-animate max-w-2xl mx-auto pt-6 border-t border-white/10">
-            <h3 className="text-2xl md:text-3xl font-heading font-bold text-text-primary tracking-wide mb-3">
+            <h3 className="text-2xl md:text-3xl font-heading font-semibold text-text-primary tracking-wide mb-3">
               {aboutContent.centralThought.brandName}
             </h3>
-            <p className="text-lg md:text-xl text-text-secondary leading-relaxed font-heading">
+            <p className="text-lg md:text-xl text-text-secondary leading-relaxed font-body font-normal">
               {aboutContent.centralThought.closing}
             </p>
           </div>

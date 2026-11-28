@@ -77,8 +77,8 @@ const DEFAULT_PALETTE: PreloaderPalette = {
   glow: "#FFFFFF",
 }
 
-const SERIF_STACK = 'var(--font-space-grotesk), "Inter", -apple-system, sans-serif'
-const MONO_STACK = '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
+const SERIF_STACK = 'var(--font-inter), -apple-system, sans-serif'
+const MONO_STACK = 'var(--font-inter), -apple-system, sans-serif'
 
 // #region geometry
 // Pure geometry & typography layout helpers.

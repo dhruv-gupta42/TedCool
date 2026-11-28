@@ -37,21 +37,21 @@ function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-brand/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Minimalist Editorial Corner Crop Marks */}
-          <span className="absolute top-2 left-2 text-[10px] font-mono text-white/30 leading-none">
+          <span className="absolute top-2 left-2 text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
-          <span className="absolute top-2 right-2 text-[10px] font-mono text-white/30 leading-none">
+          <span className="absolute top-2 right-2 text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
-          <span className="absolute bottom-2 left-2 text-[10px] font-mono text-white/30 leading-none">
+          <span className="absolute bottom-2 left-2 text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
-          <span className="absolute bottom-2 right-2 text-[10px] font-mono text-white/30 leading-none">
+          <span className="absolute bottom-2 right-2 text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
 
           {/* Top Metadata */}
-          <div className="relative z-10 flex items-center justify-between text-[9px] sm:text-[10px] font-mono tracking-[0.25em] text-white/50 uppercase border-b border-white/10 pb-2">
+          <div className="relative z-10 flex items-center justify-between text-[9px] sm:text-[10px] font-body font-medium tracking-[0.25em] text-white/50 uppercase border-b border-white/10 pb-2">
             <span>STUDIO // ARCHIVE</span>
             <span>
               0{index + 1} / 0{total}
@@ -67,21 +67,21 @@ function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps
               </div>
 
               {/* Large Editorial Monogram */}
-              <span className="absolute font-heading font-black text-3xl sm:text-4xl md:text-5xl text-white/90 tracking-widest">
+              <span className="absolute font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-white/90 tracking-widest">
                 {initials}
               </span>
             </div>
 
-            <span className="mt-3 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">
+            <span className="mt-3 text-[10px] font-body font-normal uppercase tracking-[0.2em] text-neutral-400">
               {testimonial.service}
             </span>
           </div>
 
           {/* Bottom Metadata */}
-          <div className="relative z-10 pt-2 border-t border-white/10 flex items-end justify-between text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">
+          <div className="relative z-10 pt-2 border-t border-white/10 flex items-end justify-between text-[9px] sm:text-[10px] font-body uppercase tracking-[0.2em] text-neutral-400">
             <div>
-              <div className="text-white/80 font-bold">{testimonial.company}</div>
-              <div className="text-white/40 text-[8px] mt-0.5">PORTRAIT // 4:5</div>
+              <div className="text-white/80 font-medium">{testimonial.company}</div>
+              <div className="text-white/40 font-normal text-[8px] mt-0.5">PORTRAIT // 4:5</div>
             </div>
             <div className="w-4 h-[2px] bg-brand" />
           </div>
@@ -234,7 +234,7 @@ export default function Testimonials() {
           <div className="flex flex-row items-end justify-start gap-4 sm:gap-6 md:gap-8 lg:gap-10 pb-2 sm:pb-3 overflow-visible">
             {/* Left Headline: WHAT */}
             <div className="flex-shrink-0">
-              <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
                 WHAT
               </h2>
             </div>
@@ -256,7 +256,7 @@ export default function Testimonials() {
 
             {/* Right Headline: THEY SAY pushed to far right */}
             <div className="ml-auto flex-shrink-0 text-right">
-              <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
                 THEY SAY
               </h2>
             </div>
@@ -269,22 +269,22 @@ export default function Testimonials() {
         {/* ==================================================================== */}
         {/* 2. TESTIMONIAL CONTENT ROW (BELOW DIVIDER)                            */}
         {/* Left: CLIENT VOICES label (with portrait hanging beside it)           */}
-        {/* Right: Monospaced uppercase quote, author info, active brand tag      */}
+        {/* Right: Editorial Inter quote, author info, active brand tag          */}
         {/* ==================================================================== */}
         <div className="editorial-entrance pt-20 sm:pt-26 md:pt-6 lg:pt-8 pb-4 md:pb-6 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
           {/* Left Column: Under WHAT (Col 1-5) */}
           <div className="md:col-span-5 lg:col-span-5 flex flex-row md:flex-col items-center md:items-start justify-between gap-4">
             <div>
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-400 font-medium">
+              <span className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-400 font-medium">
                 CLIENT VOICES
               </span>
-              <div className="hidden md:block mt-2 text-[11px] font-mono text-neutral-500 tracking-widest">
+              <div className="hidden md:block mt-2 text-[11px] font-body font-normal text-neutral-500 tracking-widest">
                 PARTNER // 0{activeIndex + 1}
               </div>
             </div>
 
             {/* Counter indicator */}
-            <div className="md:hidden font-mono text-xs text-neutral-500 tracking-widest">
+            <div className="md:hidden font-body font-normal text-xs text-neutral-500 tracking-widest">
               [ 0{activeIndex + 1} / 0{total} ]
             </div>
           </div>
@@ -293,30 +293,30 @@ export default function Testimonials() {
           <div className="md:col-span-7 lg:col-span-7 md:pl-8 lg:pl-6 flex flex-col justify-between min-h-[140px] md:min-h-[160px]">
             {/* Dynamic Quote and Author Info Container */}
             <div ref={quoteContainerRef} aria-live="polite">
-              {/* Active Testimonial Quotation (Editorial Grotesk / Monospace Uppercase) */}
-              <blockquote className="font-mono text-sm sm:text-base md:text-sm lg:text-base xl:text-lg text-neutral-200 tracking-wide uppercase leading-relaxed max-w-3xl">
+              {/* Active Testimonial Quotation */}
+              <blockquote className="font-body font-medium text-sm sm:text-base md:text-sm lg:text-base xl:text-lg text-neutral-200 tracking-wide uppercase leading-relaxed max-w-3xl">
                 &ldquo;{activeTestimonial.quote}&rdquo;
               </blockquote>
 
               {/* Client Info Metadata */}
               <div className="mt-4 sm:mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/10">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm font-mono tracking-wider">
-                  <span className="text-white font-bold tracking-wide">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm font-body tracking-wider">
+                  <span className="text-white font-medium tracking-wide">
                     {activeTestimonial.author}
                   </span>
                   <span className="text-neutral-500 hidden sm:inline">•</span>
-                  <span className="text-neutral-400">
+                  <span className="text-neutral-400 font-normal">
                     {activeTestimonial.role},{' '}
-                    <span className="text-brand font-semibold">{activeTestimonial.company}</span>
+                    <span className="text-brand font-medium">{activeTestimonial.company}</span>
                   </span>
                 </div>
 
                 {/* Status Indicator & Counter */}
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 hidden sm:inline">
+                  <span className="font-body font-medium text-[11px] uppercase tracking-widest text-neutral-400 hidden sm:inline">
                     SELECT BRAND BELOW
                   </span>
-                  <span className="px-2.5 py-1 bg-white/[0.04] border border-white/10 rounded-sm font-mono text-xs text-white/90 font-bold tracking-widest">
+                  <span className="px-2.5 py-1 bg-white/[0.04] border border-white/10 rounded-sm font-body text-xs text-white/90 font-medium tracking-widest">
                     0{activeIndex + 1} / 0{total}
                   </span>
                 </div>
@@ -330,8 +330,8 @@ export default function Testimonials() {
         {/* Compact, positioned immediately under the quote for 1-screen UX      */}
         {/* ==================================================================== */}
         <div className="editorial-entrance mt-2 md:mt-4 pt-4 md:pt-6 border-t border-white/10">
-          {/* Subtle Mono Header with instructions */}
-          <div className="flex items-center justify-between text-[11px] font-mono tracking-[0.25em] text-neutral-400 uppercase mb-4 sm:mb-5">
+          {/* Subtle Header with instructions */}
+          <div className="flex items-center justify-between text-[11px] font-body font-medium tracking-[0.25em] text-neutral-400 uppercase mb-4 sm:mb-5">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
               <span>CLICK A BRAND TO VIEW THEIR STORY</span>
