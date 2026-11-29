@@ -26,7 +26,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     });
 
     lenisRef.current = lenis;
-    (window as any).__lenis = lenis;
+    (window as unknown as { __lenis?: Lenis | null }).__lenis = lenis;
 
     // Reset scroll to 0 immediately
     lenis.scrollTo(0, { immediate: true });
@@ -34,9 +34,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const onTick = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
+
+    gsap.ticker.add(onTick);
 
     gsap.ticker.lagSmoothing(0);
 
@@ -59,9 +61,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       window.removeEventListener('tedcool:preloader-complete', handlePreloaderComplete);
       window.removeEventListener('beforeunload', handleBeforeUnload);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf as any);
+      gsap.ticker.remove(onTick);
       lenisRef.current = null;
-      (window as any).__lenis = null;
+      (window as unknown as { __lenis?: Lenis | null }).__lenis = null;
     };
   }, []);
 

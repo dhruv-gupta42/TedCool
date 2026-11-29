@@ -68,8 +68,8 @@ export interface TedcoolPreloaderProps {
 export type AmourSunrisePreloaderProps = TedcoolPreloaderProps
 
 const DEFAULT_PALETTE: PreloaderPalette = {
-  paper: "#080808",
-  ink: "#F5F5F5",
+  paper: "#E50914",
+  ink: "#FFFFFF",
   sun: "#E50914",
   core: "#800000",
   glow: "#FFFFFF",
@@ -220,15 +220,13 @@ const AMR_CSS = `
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 80% 70% at 50% 42%, transparent 50%, rgba(229, 9, 20, 0.08) 100%);
+  background: transparent;
 }
 
 /* ---- tedcool media logo ---- */
 .amr-logo-stage {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -245,7 +243,7 @@ const AMR_CSS = `
   will-change: transform;
 }
 .amr-root[data-phase="bloom"] .amr-logo-bloom {
-  animation: amr-logo-pop 0.75s cubic-bezier(0.3, 1.5, 0.4, 1) forwards;
+  animation: amr-logo-pop 0.42s cubic-bezier(0.3, 1.5, 0.4, 1) forwards;
 }
 .amr-logo-inner {
   position: relative;
@@ -262,14 +260,12 @@ const AMR_CSS = `
   -webkit-user-drag: none;
 }
 .amr-logo-ghost {
-  opacity: 0.14;
-  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.35));
+  opacity: 0.24;
 }
 .amr-logo-fill {
   position: absolute;
   inset: 0;
   clip-path: inset(0 100% 0 0);
-  filter: drop-shadow(0 8px 28px rgba(229, 9, 20, 0.18));
   will-change: clip-path, opacity;
 }
 
@@ -355,21 +351,19 @@ const AMR_CSS = `
 
 type Phase = "load" | "bloom" | "lift" | "set" | "done"
 
-const BLOOM_MS = 750
-const SET_MS = 1200
-const INTRO_MS = 900
+const BLOOM_MS = 380
+const SET_MS = 900
+const INTRO_MS = 500
 
 export default function TedcoolPreloader({
   children,
   loop = false,
   progress,
-  durationMs = 4200,
+  durationMs = 1500,
   logoSrc = "/images/tedcool-logo-white.png",
   logoAlt = "Tedcool Media",
-  caption = "we create what moves the world",
   palette,
   sway = 1,
-  counter = true,
   fontFamily = SERIF_STACK,
   height = "100svh",
   onComplete,
@@ -380,13 +374,7 @@ export default function TedcoolPreloader({
   const [cycle, setCycle] = React.useState(0)
   const [size, setSize] = React.useState({ w: 1280, h: 800 })
 
-  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
   const rootRef = React.useRef<HTMLDivElement>(null)
-  const gradRef = React.useRef<SVGRadialGradientElement>(null)
-  const sunScaleRef = React.useRef<SVGGElement>(null)
-  const sunCircleRef = React.useRef<SVGCircleElement>(null)
-  const gradCircleRef = React.useRef<SVGCircleElement>(null)
-  const countPathRef = React.useRef<SVGPathElement>(null)
   const logoWrapRef = React.useRef<HTMLDivElement>(null)
   const logoInnerRef = React.useRef<HTMLDivElement>(null)
   const logoFillRef = React.useRef<HTMLImageElement>(null)
@@ -402,17 +390,14 @@ export default function TedcoolPreloader({
   const H = size.h
 
   const layout = React.useMemo(() => computeSunGeometry(W, H), [W, H])
-  const layoutRef = React.useRef(layout)
   const R = layout.R
 
   React.useEffect(() => {
     progressRef.current = progress
     onCompleteRef.current = onComplete
-    layoutRef.current = layout
-  }, [progress, onComplete, layout])
+  }, [progress, onComplete])
 
-  const sunTop = Math.max(120, layout.cy - R)
-  const logoWidth = Math.round(Math.min(W * 0.64, Math.max(200, sunTop * 1.35), 420))
+  const logoWidth = Math.round(Math.min(W * 0.72, 520))
 
   // ---- size off the box ------------------------------------------------------------
   React.useEffect(() => {
@@ -451,10 +436,9 @@ export default function TedcoolPreloader({
     paint(shownRef.current)
   }, [layout, paint])
 
-  // ---- load and set: drive logo reveal and sun rise from progress -------------------
+  // ---- load and set: drive logo reveal from progress -------------------
   React.useEffect(() => {
     if (phase !== "load" && phase !== "set") return
-    const root = rootRef.current
     let raf = 0
     let shown = phase === "load" ? 0 : 1
     let last = performance.now()
@@ -480,15 +464,10 @@ export default function TedcoolPreloader({
       }
       paint(shown)
       const enter = intro ? clamp01((now - start) / INTRO_MS) : 1
-      const rise = (1 - Math.pow(1 - enter, 3)) * (0.5 + 0.5 * (1 - Math.pow(1 - shown, 2)))
-      root?.style.setProperty("--amr-rise", rise.toFixed(4))
       const next = Math.round(shown * 100)
       if (next !== lastPct) {
         lastPct = next
-        if (countPathRef.current) {
-          const countD = amrLine(amrCounter(next), 0, -layoutRef.current.R * 0.6, layoutRef.current.R * 0.25).d
-          countPathRef.current.setAttribute("d", countD)
-        }
+        setPct(next)
       }
       if (phase === "load" && shown >= 1 && enter >= 1) {
         setPct(100)
@@ -513,73 +492,36 @@ export default function TedcoolPreloader({
       return () => clearTimeout(t)
     }
     if (phase === "lift") {
-      const circleEl = sunCircleRef.current
-      const gradEl = gradCircleRef.current
-      const countEl = countPathRef.current
-      const logoEl = logoWrapRef.current
-      const captionEl = rootRef.current?.querySelector(".amr-caption")
-      const rings = rootRef.current?.querySelectorAll(".amr-ring")
-
-      if (circleEl) {
-        const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
-        if (still) {
-          const rafId = requestAnimationFrame(() => {
-            setPhase("done")
-            onCompleteRef.current?.()
-          })
-          return () => cancelAnimationFrame(rafId)
-        }
-
-        const lay = layoutRef.current
-        const maxDist = Math.hypot(Math.max(lay.cx, size.w - lay.cx), Math.max(lay.cy, size.h - lay.cy))
-        const targetRadius = Math.ceil(maxDist * 1.1)
-
-        const tl = gsap.timeline({
-          onComplete: () => {
-            setPhase("done")
-            onCompleteRef.current?.()
-          },
-        })
-
-        if (logoEl) {
-          tl.to(logoEl, { opacity: 0, y: -40, scale: 0.94, duration: 0.65, ease: "power2.inOut" }, 0)
-        }
-        if (rings && rings.length > 0) {
-          tl.to(rings, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0)
-        }
-        if (countEl) {
-          tl.to(countEl, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0)
-        }
-        if (captionEl) {
-          tl.to(captionEl, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0)
-        }
-        if (gradEl) {
-          tl.to(gradEl, { opacity: 0, duration: 0.7, ease: "power2.out" }, 0.05)
-        }
-
-        const growTargets = gradEl ? [circleEl, gradEl] : circleEl
-        tl.to(
-          growTargets,
-          {
-            attr: { r: targetRadius },
-            duration: 1.4,
-            ease: "power2.inOut",
-          },
-          0
-        )
-
-        return () => {
-          tl.kill()
-        }
-      } else {
-        const t = setTimeout(() => {
+      const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+      if (still) {
+        const rafId = requestAnimationFrame(() => {
           setPhase("done")
           onCompleteRef.current?.()
-        }, 1400)
-        return () => clearTimeout(t)
+        })
+        return () => cancelAnimationFrame(rafId)
+      }
+
+      const logoEl = logoWrapRef.current
+      const blushEl = rootRef.current?.querySelector(".amr-blush")
+      const tl = gsap.timeline({
+        onComplete: () => {
+          setPhase("done")
+          onCompleteRef.current?.()
+        },
+      })
+
+      if (logoEl) {
+        tl.to(logoEl, { opacity: 0, y: -24, scale: 0.96, duration: 0.38, ease: "power2.inOut" }, 0)
+      }
+      if (blushEl) {
+        tl.to(blushEl, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0)
+      }
+
+      return () => {
+        tl.kill()
       }
     }
-  }, [phase, loop, size])
+  }, [phase, loop])
 
   // ---- subtle pointer parallax + vertical reveal settle on the logo ------------------
   React.useEffect(() => {
@@ -639,7 +581,6 @@ export default function TedcoolPreloader({
   }
 
   const loading = phase === "load"
-  const count = amrLine(amrCounter(pct), 0, -R * 0.6, R * 0.25)
 
   return (
     <div
@@ -693,7 +634,6 @@ export default function TedcoolPreloader({
           <div
             ref={logoWrapRef}
             className="amr-logo-stage"
-            style={{ height: `${sunTop}px` }}
           >
             <div className="amr-logo-bloom">
               <div
@@ -727,41 +667,9 @@ export default function TedcoolPreloader({
             </div>
           </div>
 
-          <svg className="amr-stage" viewBox={"0 0 " + W + " " + H} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <radialGradient id={uid + "-sun"} ref={gradRef} cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5">
-                <stop offset="0" stopColor={colors.core} />
-                <stop offset="0.55" stopColor={colors.core} stopOpacity="0.55" />
-                <stop offset="1" stopColor={colors.core} stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            <g transform={"translate(" + layout.cx.toFixed(1) + " " + layout.cy.toFixed(1) + ")"}>
-              <g className="amr-rise">
-                <g ref={sunScaleRef} className="amr-sun-scale">
-                  <circle className="amr-ring" r={R} strokeWidth={Math.max(1.5, layout.stroke * 0.12)} />
-                  <circle className="amr-ring amr-ring-2" r={R} strokeWidth={Math.max(1.5, layout.stroke * 0.09)} />
-                  <circle className="amr-ring amr-ring-3" r={R} strokeWidth={Math.max(1, layout.stroke * 0.06)} />
-                  <g className="amr-sun">
-                    <circle ref={sunCircleRef} r={R} fill={colors.sun} />
-                    <circle ref={gradCircleRef} r={R} fill={"url(#" + uid + "-sun)"} />
-                  </g>
-                </g>
-                {counter ? (
-                  <path ref={countPathRef} className="amr-count" d={count.d} strokeWidth={Math.max(3, R * 0.25 * 0.24)} />
-                ) : null}
-                {caption ? (
-                  <text className="amr-caption" x={0} y={-R * 0.25} textAnchor="middle" fontSize={Math.max(12, R * 0.075)}>
-                    {caption}
-                  </text>
-                ) : null}
-              </g>
-            </g>
-          </svg>
-
           <div className="amr-frame" />
           <span className="amr-sr" aria-live="polite">
-            {loading ? "" : logoAlt + " — " + caption}
+            {loading ? "" : logoAlt}
           </span>
         </div>
       ) : null}

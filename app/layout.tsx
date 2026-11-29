@@ -4,7 +4,6 @@ import './globals.css';
 import Navbar from '@/app/components/common/Navbar';
 import Footer from '@/app/components/common/Footer';
 import SmoothScroll from '@/app/components/common/SmoothScroll';
-import CursorSpotlight from '@/app/components/common/CursorSpotlight';
 import Preloader from '@/app/components/common/Preloader';
 import SwirlTransition from '@/app/components/common/SwirlTransition';
 
@@ -105,7 +104,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 
         <Preloader />
         <SwirlTransition>
-          <CursorSpotlight />
           <SmoothScroll>
             <Navbar />
             <main className="flex-1">{children}</main>

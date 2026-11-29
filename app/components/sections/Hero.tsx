@@ -6,10 +6,33 @@ import { ArrowRight } from 'lucide-react';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const ctaCardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const tryPlay = () => {
+      if (video.paused) {
+        video.play().catch(() => {
+          // Ignore autoplay block if browser policy restricts un-interacted playback
+        });
+      }
+    };
+
+    tryPlay();
+    video.addEventListener('canplay', tryPlay);
+    return () => {
+      video.removeEventListener('canplay', tryPlay);
+    };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -91,38 +114,36 @@ export default function Hero() {
       className="relative w-full h-screen min-h-[600px] flex flex-col justify-end overflow-hidden"
       style={{ isolation: 'isolate' }}
     >
-      {/* Background — video placeholder (solid dark + subtle gradient for now) */}
-      <div className="absolute inset-0 z-0">
-        {/* When you have a video, replace this div with:
-            <video src="/videos/hero-reel.mp4" autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
-        */}
+      {/* Background — fallback dark gradient + looping background reel */}
+      <div className="absolute inset-0 z-0 bg-[#080808]">
         <div
           className="absolute inset-0 w-full h-full"
           style={{
             background: 'linear-gradient(135deg, #0a0a0a 0%, #1a0505 30%, #120808 60%, #080808 100%)',
           }}
         />
-        {/* Subtle ambient red glow — cinematic warmth */}
-        <div
-          className="absolute bottom-0 left-0 w-[70%] h-[60%] pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at 20% 90%, rgba(200, 0, 0, 0.12) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="absolute top-0 right-0 w-[50%] h-[50%] pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at 80% 10%, rgba(200, 0, 0, 0.06) 0%, transparent 60%)',
-          }}
+        <video
+          ref={videoRef}
+          src="/videos/hero-reel.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover transform-gpu"
         />
       </div>
 
-      {/* Dark overlay gradient — ensures text legibility over any future video */}
+      {/* Dark grading overlay — achieves moody darkness without per-frame CSS video filters */}
       <div
         ref={overlayRef}
         className="absolute inset-0 z-[1] pointer-events-none"
         style={{
-          background: 'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.05) 70%, rgba(0,0,0,0.2) 100%)',
+          background: [
+            'radial-gradient(ellipse at 20% 90%, rgba(200, 0, 0, 0.14) 0%, transparent 65%)',
+            'linear-gradient(to top, rgba(8, 8, 8, 0.90) 0%, rgba(8, 8, 8, 0.70) 40%, rgba(8, 8, 8, 0.60) 75%, rgba(8, 8, 8, 0.76) 100%)',
+          ].join(', '),
         }}
       />
 
@@ -168,7 +189,7 @@ export default function Hero() {
             {/* Tagline — subtle, above the CTA */}
             <p
               ref={taglineRef}
-              className="mb-4 text-xs md:text-sm text-white/40 font-body font-medium tracking-[0.15em] uppercase"
+              className="mb-4 text-xs md:text-sm text-white/65 font-body font-medium tracking-[0.15em] uppercase"
             >
               Social · Influencer · Talent · Video
             </p>
