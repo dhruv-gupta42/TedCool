@@ -21,11 +21,10 @@ export default function Preloader() {
   return (
     <div className="fixed inset-0 z-[10000] bg-[#080808]">
       <TedcoolPreloader
-        word="TEDCOOL"
+        logoSrc="/images/tedcool-logo-white.png"
+        logoAlt="Tedcool Media"
         caption="we create what moves the world"
         durationMs={3000}
-        fan={0.65}
-        weight={0.90}
         palette={{
           paper: '#080808',
           ink: '#F5F5F5',

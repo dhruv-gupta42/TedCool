@@ -1,34 +1,28 @@
 "use client"
 
 // Tedcool Preloader — dynamic kinetic sunrise preloader for Tedcool Media.
-// Fat, marker letters arch gracefully over a rising crimson sun. They are written
-// stroke by stroke as the load climbs, the sun climbs with them, and a count
-// rides inside it. At 100% the letters boing in a wave, the count
-// turns into a beating heart, and the crimson sun expands smoothly to flood
-// the screen before handing off to the Tedcool page reveal.
-//
-// One file, React only. The letters come from a built-in single-stroke
-// alphabet drawn with round caps, so any word works. Their lines "boil" like
-// hand-inked animation, and each one sways on its own spring away from the
-// pointer. Every rule in the scoped <style> is .amr- prefixed and nothing is
-// fetched.
+// The Tedcool Media wordmark reveals smoothly over a rising crimson sun while
+// a percentage counter climbs inside it. At 100% the sun pulses with expanding
+// rings and smoothly floods the screen in brand crimson before handing off to
+// the SwirlTransition page reveal.
 
 import * as React from "react"
+import Image from "next/image"
 import { gsap } from "@/app/lib/animations/gsapConfig"
 
 export interface PreloaderPalette {
   /** Paper behind everything. */
   paper: string
-  /** The letters. */
+  /** Foreground ink color. */
   ink: string
   /** The sun at its rim. */
   sun: string
   /** The sun at its heart, where it is darkest. */
   core: string
-  /** The count, heart and caption set inside the sun. */
+  /** The count and caption set inside the sun. */
   glow: string
 }
-export type AmourPalette = PreloaderPalette;
+export type AmourPalette = PreloaderPalette
 
 export interface TedcoolPreloaderProps {
   /** Content revealed once the sun has swallowed the screen. Ignored while `loop` is set. */
@@ -37,24 +31,20 @@ export interface TedcoolPreloaderProps {
   loop?: boolean
   /**
    * Real loading progress, 0–100. Leave undefined to run the built-in
-   * simulated load over `durationMs`. The letters hold until this hits 100.
+   * simulated load over `durationMs`.
    */
   progress?: number
   /** Length of the simulated load. Defaults to 4200ms. */
   durationMs?: number
-  /** The word arched over the sun. A–Z, 0–9 and ! ? . , ' - ♥ (accents are dropped). */
-  word?: string
+  /** Logo image source displayed above the rising sun. */
+  logoSrc?: string
+  /** Accessible alt text for the logo. */
+  logoAlt?: string
   /** Line set inside the sun. */
   caption?: string
   /** Colour overrides, merged over the defaults. */
   palette?: Partial<PreloaderPalette>
-  /** Stroke weight multiplier. 1 matches the poster; 0.6 is a fine pen, 1.4 is a fat marker. */
-  weight?: number
-  /** How far the letters fan out with the arch. 0 stands them upright. */
-  fan?: number
-  /** Line boil, the hand-inked shimmer. 0 turns it off, 2 is jittery. */
-  boil?: number
-  /** How hard the letters lean away from the pointer. 0 keeps them still. */
+  /** How strongly the logo responds to pointer movement. 0 keeps it still. */
   sway?: number
   /** Show the percentage inside the sun while loading. Defaults to true. */
   counter?: boolean
@@ -66,8 +56,16 @@ export interface TedcoolPreloaderProps {
   onComplete?: () => void
   /** Extra root class names. */
   className?: string
+  /** @deprecated Kept for backwards compatibility. */
+  word?: string
+  /** @deprecated Kept for backwards compatibility. */
+  weight?: number
+  /** @deprecated Kept for backwards compatibility. */
+  fan?: number
+  /** @deprecated Kept for backwards compatibility. */
+  boil?: number
 }
-export type AmourSunrisePreloaderProps = TedcoolPreloaderProps;
+export type AmourSunrisePreloaderProps = TedcoolPreloaderProps
 
 const DEFAULT_PALETTE: PreloaderPalette = {
   paper: "#080808",
@@ -77,44 +75,12 @@ const DEFAULT_PALETTE: PreloaderPalette = {
   glow: "#FFFFFF",
 }
 
-const SERIF_STACK = 'var(--font-inter), -apple-system, sans-serif'
-const MONO_STACK = 'var(--font-inter), -apple-system, sans-serif'
+const SERIF_STACK = "var(--font-inter), -apple-system, sans-serif"
+const MONO_STACK = "var(--font-inter), -apple-system, sans-serif"
 
-// #region geometry
-// Pure geometry & typography layout helpers.
-
-// A single-stroke marker alphabet. Each glyph is [advance width, strokes],
-// drawn in a box 100 tall: the cap line sits at y = 12, the baseline at
-// y = 88, leaving room for a round cap of up to 24 units. Strokes are drawn
-// in the order a hand would write them, which is the order they ink in.
-export const AMR_GLYPHS: { [ch: string]: [number, string[]] } = {
+// Single-stroke glyph paths for the sun's percentage counter (0-9 and %).
+const COUNTER_GLYPHS: { [ch: string]: [number, string[]] } = {
   " ": [44, []],
-  A: [86, ["M14 88 C20 62 30 30 43 12 C56 30 66 62 72 88", "M27 62 C38 60 50 60 60 62"]],
-  B: [74, ["M17 88 V12", "M17 12 H35 C51 12 57 21 57 31 C57 42 48 48 33 48 H17", "M17 48 H39 C55 48 62 58 62 68 C62 81 52 88 37 88 H17"]],
-  C: [78, ["M65 23 C58 15 50 12 42 12 C24 12 13 29 13 50 C13 72 25 88 43 88 C53 88 61 84 67 76"]],
-  D: [82, ["M17 88 V12", "M17 12 H33 C57 12 70 29 70 50 C70 72 56 88 33 88 H17"]],
-  E: [66, ["M55 12 H17 V88 H56", "M17 49 H47"]],
-  F: [62, ["M53 12 H17 V88", "M17 49 H45"]],
-  G: [84, ["M67 24 C59 15 51 12 42 12 C24 12 13 29 13 50 C13 72 25 88 44 88 C61 88 71 77 71 60 V53 H47"]],
-  H: [80, ["M15 12 V88", "M65 12 V88", "M15 50 H65"]],
-  I: [36, ["M18 12 V88"]],
-  J: [62, ["M49 12 V63 C49 79 41 88 30 88 C21 88 14 83 12 73"]],
-  K: [76, ["M17 12 V88", "M61 12 L19 55", "M31 44 L63 88"]],
-  L: [62, ["M17 12 V88 H53"]],
-  M: [100, ["M14 88 C15 62 17 34 21 13 L50 57 L79 13 C83 34 85 62 86 88"]],
-  N: [82, ["M15 88 V13 L67 87 V12"]],
-  O: [88, ["M44 12 C64 12 76 29 76 50 C76 72 63 88 44 88 C25 88 12 72 12 50 C12 29 25 12 44 12 Z"]],
-  P: [72, ["M17 88 V12 H35 C52 12 60 22 60 34 C60 47 51 56 35 56 H17"]],
-  Q: [88, ["M44 12 C64 12 76 29 76 50 C76 72 63 88 44 88 C25 88 12 72 12 50 C12 29 25 12 44 12 Z", "M53 65 L77 89"]],
-  R: [76, ["M17 88 V12 H35 C52 12 60 22 60 33 C60 46 51 54 35 54 H19", "M37 54 C46 64 56 76 63 88"]],
-  S: [70, ["M58 22 C52 15 45 12 36 12 C23 12 14 20 14 30 C14 42 24 46 36 50 C50 54 58 59 58 70 C58 82 48 88 36 88 C26 88 17 84 12 76"]],
-  T: [76, ["M12 14 C28 13 46 13 64 14", "M38 14 V88"]],
-  U: [80, ["M14 12 V57 C14 77 25 88 40 88 C56 88 66 77 66 57 V12"]],
-  V: [80, ["M12 12 C22 40 32 66 40 88 C48 66 58 40 68 12"]],
-  W: [110, ["M12 12 L30 88 L55 31 L80 88 L98 12"]],
-  X: [76, ["M14 12 L62 88", "M62 12 L14 88"]],
-  Y: [76, ["M12 12 L38 50 L64 12", "M38 50 V88"]],
-  Z: [72, ["M14 13 H58 L14 87 H59"]],
   "0": [70, ["M35 12 C50 12 58 28 58 50 C58 72 50 88 35 88 C20 88 12 72 12 50 C12 28 20 12 35 12 Z"]],
   "1": [50, ["M14 27 L31 12 V88"]],
   "2": [68, ["M14 28 C16 18 24 12 34 12 C46 12 56 20 56 32 C56 46 44 56 14 88 H58"]],
@@ -126,50 +92,20 @@ export const AMR_GLYPHS: { [ch: string]: [number, string[]] } = {
   "8": [66, ["M33 48 C20 48 14 40 14 30 C14 20 22 12 33 12 C44 12 52 20 52 30 C52 40 46 48 33 48 C18 48 12 58 12 68 C12 80 22 88 33 88 C44 88 54 80 54 68 C54 58 48 48 33 48 Z"]],
   "9": [68, ["M56 40 C54 50 46 56 34 56 C20 56 12 46 12 34 C12 20 22 12 34 12 C48 12 56 24 56 44 C56 70 46 88 30 88 C24 88 18 86 14 82"]],
   "%": [74, ["M60 14 L14 86", "M18 18 V21", "M56 79 V82"]],
-  "!": [36, ["M18 12 V60", "M18 86 V88"]],
-  "?": [64, ["M14 26 C16 16 24 12 33 12 C45 12 51 20 51 29 C51 41 33 45 33 61", "M33 86 V88"]],
-  ".": [36, ["M18 86 V88"]],
-  ",": [36, ["M19 84 L14 96"]],
-  "'": [32, ["M16 12 V30"]],
-  "-": [60, ["M14 52 H46"]],
-  "♥": [92, ["M46 86 C30 72 12 58 12 36 C12 20 22 12 33 12 C41 12 45 18 46 27 C47 18 51 12 59 12 C70 12 80 20 80 36 C80 58 62 72 46 86 Z"]],
-}
-
-// Accents are dropped (É → E), lower case is lifted, anything unknown is a space.
-export function amrGlyph(ch: string) {
-  const key = ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase()
-  return AMR_GLYPHS[key] ?? AMR_GLYPHS[ch] ?? AMR_GLYPHS[" "]
 }
 
 const clamp01 = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x)
 
-// Smooth continuous cubic ease-in-out: continuous motion with zero artificial plateaus or stalls.
 export function amrSimulated(t: number) {
   const c = clamp01(t)
   return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2
 }
 
-// How far slice i of n is inked at progress p: each owns an equal share.
-export function amrLit(p: number, i: number, n: number) {
-  return clamp01(clamp01(p) * n - i)
-}
-
-// The count read out inside the sun.
 export function amrCounter(v: number) {
   return String(Math.round(Math.min(100, Math.max(0, v)))) + "%"
 }
 
-// Deterministic noise in [0, 1).
-export function amrHash(x: number) {
-  const s = Math.sin(x * 12.9898 + 78.233) * 43758.5453
-  return s - Math.floor(s)
-}
-
-// Maps an absolute M/L/H/V/C/Z path through the affine [a, b, c, d, e, f]
-// (x' = a x + c y + e, y' = b x + d y + f). With jitter, every point is
-// nudged by up to that many output units, keyed on the point itself so a
-// closed shape's start and end move together and stay closed.
-export function amrPath(d: string, m: number[], jitter: number, seed: number) {
+function transformPath(d: string, scale: number, tx: number, ty: number) {
   const tokens = d.match(/[MLHVCZ]|-?\d*\.?\d+/g) || []
   let out = ""
   let cmd = ""
@@ -178,14 +114,7 @@ export function amrPath(d: string, m: number[], jitter: number, seed: number) {
   const put = (px: number, py: number) => {
     x = px
     y = py
-    let ox = m[0] * px + m[2] * py + m[4]
-    let oy = m[1] * px + m[3] * py + m[5]
-    if (jitter) {
-      const k = px * 7.13 + py * 3.71 + seed * 17.9
-      ox += (amrHash(k) - 0.5) * 2 * jitter
-      oy += (amrHash(k + 41.3) - 0.5) * 2 * jitter
-    }
-    return ox.toFixed(1) + " " + oy.toFixed(1)
+    return (scale * px + tx).toFixed(1) + " " + (scale * py + ty).toFixed(1)
   }
   let i = 0
   while (i < tokens.length) {
@@ -219,82 +148,28 @@ export function amrPath(d: string, m: number[], jitter: number, seed: number) {
   return out
 }
 
-// Sets a line of glyphs upright, centred on (cx, cy), cap height `size`.
-// Returns one path for the whole line, plus its width.
 export function amrLine(text: string, cx: number, cy: number, size: number) {
   const s = size / 76
-  const glyphs = Array.from(text).map(amrGlyph)
+  const glyphs = Array.from(text).map((ch) => COUNTER_GLYPHS[ch] ?? COUNTER_GLYPHS[" "])
   const width = glyphs.reduce((sum, g) => sum + g[0], 0) * s
   let x = cx - width / 2
   let d = ""
   for (const g of glyphs) {
-    for (const stroke of g[1]) d += (d ? " " : "") + amrPath(stroke, [s, 0, 0, s, x, cy - 50 * s], 0, 0)
+    for (const stroke of g[1]) d += (d ? " " : "") + transformPath(stroke, s, x, cy - 50 * s)
     x += g[0] * s
   }
   return { d, width }
 }
 
-// The poster: a sun sitting on the bottom edge, and the word arched over
-// it. Each letter stands on the sun's rim (or on the floor, past its edge),
-// leans out with the arch, and stretches up to a common cap line, so the
-// outer letters run long the way they do in a hand-lettered poster.
-export function amrLayout(widths: number[], W: number, H: number, weight: number, fan: number) {
-  const n = Math.max(1, widths.length)
-  // A tall box gets a taller poster, not a taller gap above it: the letters
-  // are allowed to stretch further the narrower the box is.
+function computeSunGeometry(W: number, H: number) {
   const F = Math.min(H * 0.90, Math.max(W * 1.35, 260))
-  const top = Math.max(50, H - F + 20)
-  // portrait boxes get a planet: wider than the screen, so its rim stays flat
   const R = Math.min(F * 0.58, W * (H > W * 1.1 ? 0.64 : 0.44))
-  const reach = Math.max(3.2, Math.min(4.2, (F / W) * 2.2))
   const cx = W / 2
   const cy = H + R * 0.02
-  const margin = Math.max(72, W * 0.12)
-  const gapU = 4
-  const units = widths.reduce((a, b) => a + b, 0) + gapU * (n - 1)
-  const sx = Math.max(0.04, Math.min((W - margin * 2) / units, F / 250))
-  const stroke = 22 * sx * weight
-  const span = units * sx
-  const rim = R + F * 0.045
-  const floor = H - F * 0.035
-
-  const letters = []
-  let cursor = cx - span / 2
-  for (let i = 0; i < n; i++) {
-    const w = widths[i] * sx
-    const want = cursor + w / 2
-    cursor += w + gapU * sx
-    const rel = (want - cx) / (W / 2)
-    const capY = top + F * (0.09 + 0.04 * rel * rel)
-    let bx = want
-    let by = floor
-    let t = 0
-    let L = 0
-    for (let k = 0; k < 4; k++) {
-      const dx = bx - cx
-      const phi = Math.asin(Math.max(-0.9, Math.min(0.9, dx / rim)))
-      t = Math.max(-0.38, Math.min(0.38, phi * 0.30 * fan))
-      // the letter's foot is as wide as the letter: lift it clear of the rim
-      const lift = (w / 2) * Math.abs(Math.sin(phi - t))
-      by = Math.min(cy - Math.sqrt(Math.max(0, rim * rim - dx * dx)) - lift, floor)
-      L = (by - capY) / Math.cos(t)
-      L = Math.max(stroke + 76 * sx * 0.6, Math.min(stroke + 76 * sx * reach, L))
-      bx += want - (bx + (Math.sin(t) * L) / 2)
-    }
-    const sy = (L - stroke) / 76
-    const mx = bx + (Math.sin(t) * L) / 2
-    const my = by - (Math.cos(t) * L) / 2
-    const cos = Math.cos(t)
-    const sin = Math.sin(t)
-    // glyph (gx, gy) → u = (gx - w/2) sx, v = (gy - 88) sy - stroke/2, rotated by t about the foot
-    const u0 = (-widths[i] / 2) * sx
-    const v0 = -88 * sy - stroke / 2
-    const m = [sx * cos, sx * sin, -sy * sin, sy * cos, bx + u0 * cos - v0 * sin, by + u0 * sin + v0 * cos]
-    letters.push({ bx, by, t, sy, L, mx, my, m })
-  }
-  return { cx, cy, R, sx, stroke, top, F, letters }
+  const stroke = Math.max(2, F * 0.03)
+  const corner = Math.hypot(Math.max(cx, W - cx), cy)
+  return { cx, cy, R, F, stroke, cover: (corner / R) * 1.04 }
 }
-// #endregion
 
 // ---- styles -------------------------------------------------------------------
 
@@ -348,6 +223,56 @@ const AMR_CSS = `
   background: radial-gradient(ellipse 80% 70% at 50% 42%, transparent 50%, rgba(229, 9, 20, 0.08) 100%);
 }
 
+/* ---- tedcool media logo ---- */
+.amr-logo-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.amr-logo-bloom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+.amr-root[data-phase="bloom"] .amr-logo-bloom {
+  animation: amr-logo-pop 0.75s cubic-bezier(0.3, 1.5, 0.4, 1) forwards;
+}
+.amr-logo-inner {
+  position: relative;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+.amr-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.amr-logo-ghost {
+  opacity: 0.14;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.35));
+}
+.amr-logo-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  filter: drop-shadow(0 8px 28px rgba(229, 9, 20, 0.18));
+  will-change: clip-path, opacity;
+}
+
 /* ---- the sun ---- */
 .amr-rise {
   transform: translateY(calc((1 - var(--amr-rise)) * var(--amr-r) * 1.04));
@@ -358,7 +283,7 @@ const AMR_CSS = `
   transform-origin: center center;
   will-change: transform;
 }
-.amr-root[data-phase="bloom"] .amr-sun-scale { animation: amr-swell 0.8s cubic-bezier(0.3, 1.6, 0.4, 1) 0.1s; }
+.amr-root[data-phase="bloom"] .amr-sun-scale { animation: amr-swell 0.75s cubic-bezier(0.3, 1.6, 0.4, 1) 0.05s; }
 .amr-sun { transition: filter 0.4s ease; }
 .amr-gate:hover .amr-sun { filter: brightness(1.04) saturate(1.05); }
 .amr-ring {
@@ -367,10 +292,10 @@ const AMR_CSS = `
   opacity: 0;
 }
 .amr-root[data-phase="bloom"] .amr-ring {
-  animation: amr-ring 1.8s cubic-bezier(0.15, 0.6, 0.3, 1) both;
+  animation: amr-ring 1.6s cubic-bezier(0.15, 0.6, 0.3, 1) both;
 }
-.amr-ring-2 { animation-delay: 0.22s !important; }
-.amr-ring-3 { animation-delay: 0.44s !important; }
+.amr-ring-2 { animation-delay: 0.18s !important; }
+.amr-ring-3 { animation-delay: 0.36s !important; }
 
 /* ---- inside the sun ---- */
 .amr-count {
@@ -380,40 +305,7 @@ const AMR_CSS = `
   stroke-linejoin: round;
   transform-box: fill-box;
   transform-origin: center;
-  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.5, 0, 0.75, 0);
 }
-.amr-root:not([data-phase="load"]) .amr-count { opacity: 0; transform: scale(0.4) rotate(-12deg); }
-.amr-heart {
-  fill: var(--amr-glow);
-  fill-opacity: 0;
-  stroke: var(--amr-glow);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 60%;
-}
-.amr-root[data-phase="bloom"] .amr-heart,
-.amr-root[data-phase="hold"] .amr-heart {
-  opacity: 1;
-  animation: amr-ink 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.25s forwards, amr-fill 0.5s ease 1s forwards;
-}
-.amr-root[data-phase="hold"] .amr-heart {
-  stroke-dashoffset: 0;
-  fill-opacity: 1;
-  animation: amr-beat 1.1s cubic-bezier(0.3, 0, 0.3, 1) infinite;
-}
-.amr-root[data-phase="lift"] .amr-heart {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.amr-root[data-phase="lift"] .amr-caption {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.amr-root[data-phase="set"] .amr-heart { opacity: 0; stroke-dashoffset: 0; fill-opacity: 1; transition: opacity 0.4s ease; }
 .amr-caption {
   fill: var(--amr-glow);
   font-family: var(--amr-serif);
@@ -423,24 +315,6 @@ const AMR_CSS = `
   font-weight: 500;
   opacity: 0.88;
 }
-.amr-hint {
-  display: none;
-}
-
-/* ---- the letters ---- */
-.amr-word path {
-  fill: none;
-  stroke: var(--amr-ink);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.amr-letter { cursor: pointer; }
-.amr-fly {
-  transition: transform 1.4s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.8s ease 0.3s;
-  will-change: transform, opacity;
-}
-.amr-root[data-phase="lift"] .amr-fly { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 0; }
-.amr-word .amr-hit { fill: none; stroke: transparent; }
 
 .amr-sr {
   position: absolute;
@@ -456,64 +330,44 @@ const AMR_CSS = `
   35% { transform: scale(1.045); }
   100% { transform: scale(1); }
 }
+@keyframes amr-logo-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
 @keyframes amr-ring {
   0% { opacity: 0; transform: scale(1); }
   12% { opacity: 0.5; }
   100% { opacity: 0; transform: scale(1.5); }
 }
-@keyframes amr-ink { to { stroke-dashoffset: 0; } }
-@keyframes amr-fill { to { fill-opacity: 1; } }
-@keyframes amr-beat {
-  0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.14); }
-  28% { transform: scale(0.98); }
-  42% { transform: scale(1.08); }
-  70% { transform: scale(1); }
-}
-@keyframes amr-blink {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 0.25; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .amr-rise { transform: none; }
-  .amr-root[data-phase="bloom"] .amr-sun-scale, .amr-root[data-phase="bloom"] .amr-ring { animation: none; }
-  .amr-sun-scale, .amr-fly, .amr-count { transition: opacity 0.4s ease; }
-  .amr-root[data-phase="lift"] .amr-fly { transform: none; }
-  .amr-root:not([data-phase="load"]) .amr-count { transform: none; }
-  .amr-root[data-phase="bloom"] .amr-heart, .amr-root[data-phase="hold"] .amr-heart {
-    animation: none;
-    stroke-dashoffset: 0;
-    fill-opacity: 1;
-    transition: opacity 0.5s ease;
-  }
+  .amr-root[data-phase="bloom"] .amr-sun-scale,
+  .amr-root[data-phase="bloom"] .amr-ring,
+  .amr-root[data-phase="bloom"] .amr-logo-bloom { animation: none; }
+  .amr-sun-scale, .amr-count, .amr-logo-stage { transition: opacity 0.4s ease; }
+  .amr-logo-fill { clip-path: inset(0 0 0 0) !important; }
 }
 `
 
 // ---- component ----------------------------------------------------------------
 
-type Phase = "load" | "bloom" | "hold" | "lift" | "set" | "done"
+type Phase = "load" | "bloom" | "lift" | "set" | "done"
 
-const BLOOM_MS = 1100
-const HOLD_MS = 0
-const LIFT_MS = 1500
-const SET_MS = 1500
+const BLOOM_MS = 750
+const SET_MS = 1200
 const INTRO_MS = 900
-const BOIL_MS = 125
-
-const deg = (r: number) => (r * 180) / Math.PI
 
 export default function TedcoolPreloader({
   children,
   loop = false,
   progress,
   durationMs = 4200,
-  word = "TEDCOOL",
+  logoSrc = "/images/tedcool-logo-white.png",
+  logoAlt = "Tedcool Media",
   caption = "we create what moves the world",
   palette,
-  weight = 1,
-  fan = 1,
-  boil = 1,
   sway = 1,
   counter = true,
   fontFamily = SERIF_STACK,
@@ -533,52 +387,32 @@ export default function TedcoolPreloader({
   const sunCircleRef = React.useRef<SVGCircleElement>(null)
   const gradCircleRef = React.useRef<SVGCircleElement>(null)
   const countPathRef = React.useRef<SVGPathElement>(null)
-  const letterRefs = React.useRef<(SVGGElement | null)[]>([])
-  const strokeRefs = React.useRef<(SVGPathElement | null)[][]>([])
-  const pointerRef = React.useRef<{ x: number; y: number; vx: number; t: number } | null>(null)
-  const springRef = React.useRef<{ a: number; va: number; s: number; vs: number }[]>([])
+  const logoWrapRef = React.useRef<HTMLDivElement>(null)
+  const logoInnerRef = React.useRef<HTMLDivElement>(null)
+  const logoFillRef = React.useRef<HTMLImageElement>(null)
+  const pointerRef = React.useRef<{ nx: number; ny: number } | null>(null)
+  const tiltRef = React.useRef({ x: 0, y: 0, vx: 0, vy: 0 })
   const shownRef = React.useRef(0)
   const rushRef = React.useRef(false)
   const progressRef = React.useRef(progress)
-  progressRef.current = progress
   const onCompleteRef = React.useRef(onComplete)
-  onCompleteRef.current = onComplete
 
   const colors = { ...DEFAULT_PALETTE, ...palette }
-  const chars = React.useMemo(() => Array.from(word.trim() || " "), [word])
   const W = size.w
   const H = size.h
 
-  // ---- the poster, laid out for this box -----------------------------------------
-  const layout = React.useMemo(() => {
-    const glyphs = chars.map(amrGlyph)
-    const lay = amrLayout(
-      glyphs.map((g) => g[0]),
-      W,
-      H,
-      Math.max(0.2, weight),
-      Math.max(0, fan),
-    )
-    const letters = lay.letters.map((l, i) => {
-      const dx = l.mx - lay.cx
-      const dy = l.my - lay.cy
-      const len = Math.hypot(dx, dy) || 1
-      const throwBy = Math.max(W, H) * 0.75
-      return {
-        ...l,
-        strokes: glyphs[i][1],
-        fx: (dx / len) * throwBy,
-        fy: (dy / len) * throwBy,
-        fr: deg(l.t) * 1.6,
-      }
-    })
-    const corner = Math.hypot(Math.max(lay.cx, W - lay.cx), lay.cy)
-    return { ...lay, letters, cover: (corner / lay.R) * 1.04 }
-  }, [chars, W, H, weight, fan])
+  const layout = React.useMemo(() => computeSunGeometry(W, H), [W, H])
   const layoutRef = React.useRef(layout)
-  layoutRef.current = layout
-  const n = layout.letters.length
   const R = layout.R
+
+  React.useEffect(() => {
+    progressRef.current = progress
+    onCompleteRef.current = onComplete
+    layoutRef.current = layout
+  }, [progress, onComplete, layout])
+
+  const sunTop = Math.max(120, layout.cy - R)
+  const logoWidth = Math.round(Math.min(W * 0.64, Math.max(200, sunTop * 1.35), 420))
 
   // ---- size off the box ------------------------------------------------------------
   React.useEffect(() => {
@@ -595,37 +429,29 @@ export default function TedcoolPreloader({
     return () => ro.disconnect()
   }, [])
 
-  // ---- ink: how much of each stroke is written at progress p ------------------------
-  const paint = React.useCallback(
-    (p: number) => {
-      shownRef.current = p
-      const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
-      const lay = layoutRef.current
-      lay.letters.forEach((l, i) => {
-        const v = amrLit(p, i, lay.letters.length)
-        const paths = strokeRefs.current[i] || []
-        const k = Math.max(1, l.strokes.length)
-        paths.forEach((el, j) => {
-          if (!el) return
-          if (still) {
-            el.style.strokeDashoffset = "0"
-            el.style.opacity = v > 0 ? (0.25 + v * 0.75).toFixed(3) : "0"
-            return
-          }
-          const s = clamp01(v * k - j)
-          el.style.strokeDashoffset = (1 - s).toFixed(4)
-          el.style.opacity = s > 0.002 ? "1" : "0"
-        })
-      })
-    },
-    [],
-  )
-  // a new word or a new box re-inks what was already written
+  // ---- paint: reveal logo cleanly from progress 0..1 -------------------------------
+  const paint = React.useCallback((p: number) => {
+    const clamped = clamp01(p)
+    shownRef.current = clamped
+    const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+    const fillEl = logoFillRef.current
+    if (fillEl) {
+      if (still) {
+        fillEl.style.clipPath = "inset(0 0 0 0)"
+        fillEl.style.opacity = (0.25 + clamped * 0.75).toFixed(3)
+      } else {
+        const rightInset = ((1 - clamped) * 100).toFixed(2)
+        fillEl.style.clipPath = `inset(0 ${rightInset}% 0 0)`
+        fillEl.style.opacity = clamped > 0.005 ? "1" : "0"
+      }
+    }
+  }, [])
+
   React.useEffect(() => {
     paint(shownRef.current)
   }, [layout, paint])
 
-  // ---- load and set: drive the pen and the sun from progress -------------------------
+  // ---- load and set: drive logo reveal and sun rise from progress -------------------
   React.useEffect(() => {
     if (phase !== "load" && phase !== "set") return
     const root = rootRef.current
@@ -648,7 +474,6 @@ export default function TedcoolPreloader({
         let target =
           external !== undefined ? clamp01(external / 100) : amrSimulated((now - start) / Math.max(400, durationMs))
         if (rushRef.current) target = 1
-        // glide toward the target so stepped real progress still writes smoothly
         const rate = rushRef.current ? 0.14 : external !== undefined ? 0.1 : 1
         shown += (target - shown) * Math.min(1, rate * (dt / 16.7))
         if (target - shown < 0.002) shown = target
@@ -687,33 +512,26 @@ export default function TedcoolPreloader({
       const t = setTimeout(() => setPhase(loop ? "set" : "lift"), BLOOM_MS)
       return () => clearTimeout(t)
     }
-    if (phase === "hold") {
-      setPhase(loop ? "set" : "lift")
-      return
-    }
     if (phase === "lift") {
       const circleEl = sunCircleRef.current
       const gradEl = gradCircleRef.current
-      const heartEl = rootRef.current?.querySelector(".amr-heart")
+      const countEl = countPathRef.current
+      const logoEl = logoWrapRef.current
       const captionEl = rootRef.current?.querySelector(".amr-caption")
       const rings = rootRef.current?.querySelectorAll(".amr-ring")
 
       if (circleEl) {
         const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
         if (still) {
-          setPhase("done")
-          onCompleteRef.current?.()
-          return
+          const rafId = requestAnimationFrame(() => {
+            setPhase("done")
+            onCompleteRef.current?.()
+          })
+          return () => cancelAnimationFrame(rafId)
         }
 
-        const W = size.w
-        const H = size.h
         const lay = layoutRef.current
-        // Calculate the maximum distance to any viewport corner
-        const maxDist = Math.hypot(
-          Math.max(lay.cx, W - lay.cx),
-          Math.max(lay.cy, H - lay.cy)
-        )
+        const maxDist = Math.hypot(Math.max(lay.cx, size.w - lay.cx), Math.max(lay.cy, size.h - lay.cy))
         const targetRadius = Math.ceil(maxDist * 1.1)
 
         const tl = gsap.timeline({
@@ -723,12 +541,14 @@ export default function TedcoolPreloader({
           },
         })
 
-        // 1. Fade out rings, heart, and caption as the circle begins expanding
+        if (logoEl) {
+          tl.to(logoEl, { opacity: 0, y: -40, scale: 0.94, duration: 0.65, ease: "power2.inOut" }, 0)
+        }
         if (rings && rings.length > 0) {
           tl.to(rings, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0)
         }
-        if (heartEl) {
-          tl.to(heartEl, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0)
+        if (countEl) {
+          tl.to(countEl, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0)
         }
         if (captionEl) {
           tl.to(captionEl, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0)
@@ -737,7 +557,6 @@ export default function TedcoolPreloader({
           tl.to(gradEl, { opacity: 0, duration: 0.7, ease: "power2.out" }, 0.05)
         }
 
-        // 2. Visibly and smoothly grow the red circle directly from t = 0 to cover the whole screen
         const growTargets = gradEl ? [circleEl, gradEl] : circleEl
         tl.to(
           growTargets,
@@ -762,22 +581,7 @@ export default function TedcoolPreloader({
     }
   }, [phase, loop, size])
 
-  // ---- springs: every letter sways on its own, boings when poked ----------------------
-  const kick = React.useCallback((i: number, strength: number) => {
-    const s = springRef.current[i]
-    if (!s) return
-    s.vs += 7 * strength
-    s.va += (amrHash(i * 3.1 + performance.now()) - 0.5) * 160 * strength
-  }, [])
-
-  // at 100% the word boings in a wave, left to right
-  React.useEffect(() => {
-    if (phase !== "bloom") return
-    const timers = layoutRef.current.letters.map((_, i) => setTimeout(() => kick(i, 1), 80 + i * 85))
-    return () => timers.forEach(clearTimeout)
-  }, [phase, kick])
-
-  // ---- the life loop: gentle letter sways on pointer light & wave ----------------------------
+  // ---- subtle pointer parallax + vertical reveal settle on the logo ------------------
   React.useEffect(() => {
     if (phase !== "load" && phase !== "bloom") return
     const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -785,79 +589,57 @@ export default function TedcoolPreloader({
 
     let raf = 0
     let last = performance.now()
-    let wind = 0
 
     const tick = (now: number) => {
       const dt = Math.min(0.033, (now - last) / 1000)
       last = now
-      const lay = layoutRef.current
-      const ptr = pointerRef.current
-      const box = rootRef.current?.getBoundingClientRect()
-      const bw = box?.width || 1
-      const bh = box?.height || 1
-
-      // wind from pointer motion
-      const vx = ptr && now - ptr.t < 120 ? ptr.vx : 0
-      wind += (Math.max(-1, Math.min(1, vx / 2400)) - wind) * 0.12
-      const sig = Math.min(bw, bh) * 0.24
       const amount = Math.max(0, sway)
-      while (springRef.current.length < lay.letters.length) springRef.current.push({ a: 0, va: 0, s: 0, vs: 0 })
+      const ptr = pointerRef.current
+      const targetX = ptr ? ptr.nx * 14 * amount : 0
+      const targetY = ptr ? ptr.ny * 8 * amount : Math.sin(now / 1100) * 3 * amount
 
-      lay.letters.forEach((l, i) => {
-        const s = springRef.current[i]
-        let target = Math.sin(now / 900 + i * 0.8) * 1.4 * amount
-        if (ptr) {
-          const dx = ptr.x - l.mx
-          const dy = ptr.y - l.my
-          target = -(dx / sig) * Math.exp(-(dx * dx + dy * dy) / (2 * sig * sig)) * 16 * amount
-        }
-        target += wind * 9 * amount
-        s.va += (-(s.a - target) * 70 - s.va * 7.5) * dt
-        s.a += s.va * dt
-        s.vs += (-s.s * 210 - s.vs * 8) * dt
-        s.s = Math.max(-0.35, Math.min(0.35, s.s + s.vs * dt))
-        const el = letterRefs.current[i]
-        if (!el) return
-        const rot = deg(l.t)
-        el.setAttribute(
-          "transform",
-          "translate(" + l.bx.toFixed(1) + " " + l.by.toFixed(1) + ") rotate(" + (rot + s.a).toFixed(2) + ") scale(" +
-            (1 + s.s * 0.5).toFixed(4) + " " + (1 - s.s).toFixed(4) + ") rotate(" + (-rot).toFixed(2) + ") translate(" +
-            (-l.bx).toFixed(1) + " " + (-l.by).toFixed(1) + ")",
-        )
-      })
+      const t = tiltRef.current
+      t.vx += (-(t.x - targetX) * 60 - t.vx * 8) * dt
+      t.vy += (-(t.y - targetY) * 60 - t.vy * 8) * dt
+      t.x += t.vx * dt
+      t.y += t.vy * dt
+
+      const el = logoInnerRef.current
+      if (el) {
+        const p = shownRef.current
+        const ease = 1 - Math.pow(1 - p, 3)
+        const liftY = (1 - ease) * 14
+        const scale = 0.96 + ease * 0.04
+        const rot = (t.x / 14) * 1.4
+        el.style.transform = `translate3d(${t.x.toFixed(2)}px, ${(t.y + liftY).toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`
+      }
 
       raf = requestAnimationFrame(tick)
     }
+
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [phase, sway])
 
   const onActivate = () => {
     if (phase === "load") rushRef.current = true
-    else if (phase === "bloom" || phase === "hold") setPhase(loop ? "set" : "lift")
+    else if (phase === "bloom") setPhase(loop ? "set" : "lift")
   }
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const root = rootRef.current
     if (!root) return
     const r = root.getBoundingClientRect()
-    const x = e.clientX - r.left
-    const y = e.clientY - r.top
-    const now = performance.now()
-    const prev = pointerRef.current
-    const vx = prev ? ((x - prev.x) / Math.max(1, now - prev.t)) * 1000 : 0
-    pointerRef.current = { x, y, vx: prev ? prev.vx * 0.5 + vx * 0.5 : 0, t: now }
+    const nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2
+    const ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2
+    pointerRef.current = { nx, ny }
   }
   const onPointerLeave = () => {
     pointerRef.current = null
   }
 
   const loading = phase === "load"
-  const jitter0 = layout.stroke * 0.05 * boil
   const count = amrLine(amrCounter(pct), 0, -R * 0.6, R * 0.25)
-  const heart = amrLine("♥", 0, -R * 0.6, R * 0.34)
-  const label = word.trim() || "Page"
 
   return (
     <div
@@ -892,7 +674,7 @@ export default function TedcoolPreloader({
         <div
           className="amr-gate"
           role="progressbar"
-          aria-label={label + " is loading"}
+          aria-label={logoAlt + " is loading"}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={pct}
@@ -907,6 +689,44 @@ export default function TedcoolPreloader({
           }}
         >
           <div className="amr-blush" />
+
+          <div
+            ref={logoWrapRef}
+            className="amr-logo-stage"
+            style={{ height: `${sunTop}px` }}
+          >
+            <div className="amr-logo-bloom">
+              <div
+                ref={logoInnerRef}
+                className="amr-logo-inner"
+                style={{ width: `${logoWidth}px` }}
+              >
+                <Image
+                  src={logoSrc}
+                  alt={logoAlt}
+                  width={684}
+                  height={244}
+                  priority
+                  unoptimized
+                  draggable={false}
+                  className="amr-logo-img amr-logo-ghost"
+                />
+                <Image
+                  ref={logoFillRef}
+                  src={logoSrc}
+                  alt=""
+                  aria-hidden="true"
+                  width={684}
+                  height={244}
+                  priority
+                  unoptimized
+                  draggable={false}
+                  className="amr-logo-img amr-logo-fill"
+                />
+              </div>
+            </div>
+          </div>
+
           <svg className="amr-stage" viewBox={"0 0 " + W + " " + H} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <radialGradient id={uid + "-sun"} ref={gradRef} cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5">
@@ -930,7 +750,6 @@ export default function TedcoolPreloader({
                 {counter ? (
                   <path ref={countPathRef} className="amr-count" d={count.d} strokeWidth={Math.max(3, R * 0.25 * 0.24)} />
                 ) : null}
-                <path className="amr-heart" d={heart.d} pathLength={1} strokeWidth={Math.max(3, R * 0.34 * 0.2)} />
                 {caption ? (
                   <text className="amr-caption" x={0} y={-R * 0.25} textAnchor="middle" fontSize={Math.max(12, R * 0.075)}>
                     {caption}
@@ -938,50 +757,11 @@ export default function TedcoolPreloader({
                 ) : null}
               </g>
             </g>
-
-            <g className="amr-word" key={cycle} strokeWidth={layout.stroke.toFixed(2)}>
-              {layout.letters.map((l, i) => (
-                <g
-                  key={i}
-                  className="amr-fly"
-                  style={{ "--fx": l.fx.toFixed(1) + "px", "--fy": l.fy.toFixed(1) + "px", "--fr": l.fr.toFixed(1) + "deg" } as React.CSSProperties}
-                >
-                  <g
-                    ref={(el) => {
-                      letterRefs.current[i] = el
-                    }}
-                    className="amr-letter"
-                    onPointerEnter={() => kick(i, 0.5)}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      kick(i, 1.1)
-                    }}
-                  >
-                    {l.strokes.map((d, j) => (
-                      <path
-                        key={j}
-                        ref={(el) => {
-                          if (!strokeRefs.current[i]) strokeRefs.current[i] = []
-                          strokeRefs.current[i][j] = el
-                        }}
-                        d={amrPath(d, l.m, jitter0, 1 + i)}
-                        pathLength={1}
-                        strokeDasharray="1 1"
-                        style={{ strokeDashoffset: 1, opacity: 0 }}
-                      />
-                    ))}
-                    {l.strokes.map((d, j) => (
-                      <path key={"hit" + j} className="amr-hit" d={amrPath(d, l.m, 0, 0)} strokeWidth={layout.stroke * 1.6} />
-                    ))}
-                  </g>
-                </g>
-              ))}
-            </g>
           </svg>
 
           <div className="amr-frame" />
           <span className="amr-sr" aria-live="polite">
-            {loading ? "" : label + " — " + caption}
+            {loading ? "" : logoAlt + " — " + caption}
           </span>
         </div>
       ) : null}
@@ -990,4 +770,3 @@ export default function TedcoolPreloader({
 }
 
 export { TedcoolPreloader as AmourSunrisePreloader }
-

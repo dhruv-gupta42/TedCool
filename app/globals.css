@@ -374,19 +374,22 @@ body::after {
 .animate-marquee-vertical {
   display: flex;
   flex-direction: column;
-  animation: marquee-vertical 42s linear infinite;
+  height: max-content;
+  animation: marquee-vertical 24s linear infinite;
 }
 
 .animate-marquee-vertical-slow {
   display: flex;
   flex-direction: column;
-  animation: marquee-vertical 48s linear infinite;
+  height: max-content;
+  animation: marquee-vertical 30s linear infinite;
 }
 
 .animate-marquee-vertical-reverse {
   display: flex;
   flex-direction: column;
-  animation: marquee-vertical-reverse 45s linear infinite;
+  height: max-content;
+  animation: marquee-vertical-reverse 26s linear infinite;
 }
 
 .animate-marquee-vertical:hover,

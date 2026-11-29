@@ -1,90 +1,35 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import { introContent } from '@/app/data/siteContent';
-import {
-  SpotifyLogo,
-  NetflixLogo,
-  NikeLogo,
-  AdidasLogo,
-  PumaLogo,
-  AppleLogo,
-  YouTubeLogo,
-  GoogleLogo,
-  PlayStationLogo,
-  OnePlusLogo,
-  BoAtLogo,
-  SwiggyLogo,
-  ZomatoLogo,
-  RedBullLogo,
-  PepsiLogo,
-  TataLogo,
-  CredLogo,
-  LevisLogo,
-  IkeaLogo,
-  PondsLogo,
-  JioHotstarLogo,
-  DotAndKeyLogo,
-  WishCareLogo,
-  LiquidIVLogo,
-  UrbanCompanyLogo,
-} from './BrandLogos';
 
 interface BrandEntry {
   name: string;
-  logo?: React.ReactNode;
-  icon?: string;
-  style?: string;
+  src: string;
 }
 
-// Column 1 Brands (Left Column — moves top to bottom)
-// Uses official brand logos when available, with styled names as fallback
+// Column 1 Brands (7 logos — moves top to bottom)
 const col1Brands: BrandEntry[] = [
-  { name: "POND'S", logo: <PondsLogo /> },
-  { name: 'JioHotstar', logo: <JioHotstarLogo /> },
-  { name: 'DOT & KEY', logo: <DotAndKeyLogo /> },
-  { name: 'WishCare', logo: <WishCareLogo /> },
-  { name: 'LIQUID I.V.', logo: <LiquidIVLogo /> },
-  { name: 'SWIGGY', logo: <SwiggyLogo /> },
-  { name: 'ZOMATO', logo: <ZomatoLogo /> },
-  { name: 'SPOTIFY', logo: <SpotifyLogo /> },
-  { name: 'NETFLIX', logo: <NetflixLogo /> },
-  { name: 'ONEPLUS', logo: <OnePlusLogo /> },
-  { name: 'NIKE', logo: <NikeLogo /> },
-  { name: 'APPLE', logo: <AppleLogo /> },
-  { name: 'YOUTUBE', logo: <YouTubeLogo /> },
-  { name: "L'ORÉAL", style: 'font-heading tracking-[0.25em] text-sm font-bold text-yellow-300/80' },
-  { name: 'MAYBELLINE', style: 'font-heading tracking-[0.2em] text-xs font-bold' },
-  { name: 'PLUM', icon: '✦', style: 'font-heading tracking-widest text-base font-semibold text-purple-400/90' },
-  { name: 'BEARDO', style: 'font-heading tracking-[0.3em] text-xs font-bold' },
-  { name: 'THE DERMA CO.', style: 'font-heading tracking-wider text-xs font-semibold' },
-  { name: 'KFC', style: 'font-heading tracking-[0.3em] text-base font-bold text-red-400/90' },
-  { name: 'DISNEY+', style: 'font-heading tracking-[0.2em] text-sm font-bold text-blue-400/90' },
+  { name: 'Maserati', src: '/images/brands/maserati.png' },
+  { name: 'StayVista', src: '/images/brands/stayvista.webp' },
+  { name: 'Beast Life', src: '/images/brands/beastlife.webp' },
+  { name: "Levi's", src: '/images/brands/levis.webp' },
+  { name: 'Fast&Up', src: '/images/brands/fast-and-up.webp' },
+  { name: 'Philips', src: '/images/brands/philips.webp' },
+  { name: 'Hyrox', src: '/images/brands/hyrox.png' },
 ];
 
-// Column 2 Brands (Right Column — moves bottom to top)
+// Column 2 Brands (7 logos — moves bottom to top)
 const col2Brands: BrandEntry[] = [
-  { name: 'URBAN COMPANY', logo: <UrbanCompanyLogo /> },
-  { name: 'IKEA', logo: <IkeaLogo /> },
-  { name: 'boAt', logo: <BoAtLogo /> },
-  { name: 'PUMA', logo: <PumaLogo /> },
-  { name: 'ADIDAS', logo: <AdidasLogo /> },
-  { name: 'RED BULL', logo: <RedBullLogo /> },
-  { name: 'PEPSI', logo: <PepsiLogo /> },
-  { name: 'TATA', logo: <TataLogo /> },
-  { name: 'CRED', logo: <CredLogo /> },
-  { name: "LEVI'S", logo: <LevisLogo /> },
-  { name: 'GOOGLE', logo: <GoogleLogo /> },
-  { name: 'PLAYSTATION', logo: <PlayStationLogo /> },
-  { name: 'ASIAN PAINTS', style: 'font-heading tracking-wider text-xs font-bold text-rose-400/90' },
-  { name: 'NYKAA', style: 'font-heading tracking-[0.25em] text-sm font-bold text-pink-400/90' },
-  { name: 'Cadbury', style: 'font-serif italic tracking-wide text-base font-bold text-purple-400/90' },
-  { name: 'MAMA EARTH', style: 'font-heading tracking-wider text-xs font-semibold text-emerald-400/90' },
-  { name: 'ZEPTO', icon: '⚡', style: 'font-heading tracking-wider text-sm font-bold text-rose-400/90' },
-  { name: 'BLINKIT', style: 'font-heading tracking-wider text-sm font-bold text-yellow-400/90' },
-  { name: 'BURGER KING', icon: '👑', style: 'font-heading tracking-wider text-xs font-bold text-amber-400/90' },
-  { name: 'SAMSUNG', style: 'font-heading tracking-[0.2em] text-sm font-bold' },
+  { name: 'Mahindra Auto', src: '/images/brands/mahindra.png' },
+  { name: 'Ultrahuman', src: '/images/brands/ultrahuman.png' },
+  { name: 'Citroën', src: '/images/brands/citroen.png' },
+  { name: 'Westside', src: '/images/brands/westside.png' },
+  { name: 'Big Flex', src: '/images/brands/bigflex.webp' },
+  { name: 'Swiss Military', src: '/images/brands/swiss-military.png' },
+  { name: 'Bharatiya Janata Party', src: '/images/brands/bjp.webp' },
 ];
 
 export default function Introduction() {
@@ -260,59 +205,28 @@ export default function Introduction() {
               <div className="intro-mask-dark pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-transparent z-10 opacity-0" />
 
               <div className="grid grid-cols-2 gap-3 sm:gap-4 h-full overflow-hidden">
-                {/* Column 1: Infinite Scroll Top to Bottom */}
-                <div className="animate-marquee-vertical-reverse flex flex-col gap-3 sm:gap-4">
-                  {[...col1Brands, ...col1Brands].map((brand, i) => (
-                    <div
-                      key={`col1-${i}`}
-                      className="intro-brand-card h-16 sm:h-20 px-4 rounded-lg bg-white border border-neutral-200/90 hover:border-brand/40 flex items-center justify-center gap-2.5 text-neutral-900 transition-all duration-300 group cursor-default shadow-sm select-none [&_svg.text-white]:text-neutral-900"
-                    >
-                      {brand.logo ? (
-                        <div className="flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                          {brand.logo}
-                        </div>
-                      ) : (
-                        <>
-                          {brand.icon && (
-                            <span className="text-brand text-xs sm:text-sm opacity-80 group-hover:scale-110 transition-transform">
-                              {brand.icon}
-                            </span>
-                          )}
-                          <span className={`${brand.style} text-neutral-700 group-hover:text-neutral-950 transition-colors`}>
-                            {brand.name}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Column 2: Infinite Scroll Bottom to Top */}
-                <div className="animate-marquee-vertical flex flex-col gap-3 sm:gap-4">
-                  {[...col2Brands, ...col2Brands].map((brand, i) => (
-                    <div
-                      key={`col2-${i}`}
-                      className="intro-brand-card h-16 sm:h-20 px-4 rounded-lg bg-white border border-neutral-200/90 hover:border-brand/40 flex items-center justify-center gap-2.5 text-neutral-900 transition-all duration-300 group cursor-default shadow-sm select-none [&_svg.text-white]:text-neutral-900"
-                    >
-                      {brand.logo ? (
-                        <div className="flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                          {brand.logo}
-                        </div>
-                      ) : (
-                        <>
-                          {brand.icon && (
-                            <span className="text-brand text-xs sm:text-sm opacity-80 group-hover:scale-110 transition-transform">
-                              {brand.icon}
-                            </span>
-                          )}
-                          <span className={`${brand.style} text-neutral-700 group-hover:text-neutral-950 transition-colors`}>
-                            {brand.name}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                {[
+                  { id: 'col1', brands: col1Brands, animClass: 'animate-marquee-vertical-reverse' },
+                  { id: 'col2', brands: col2Brands, animClass: 'animate-marquee-vertical' },
+                ].map((col) => (
+                  <div key={col.id} className={`${col.animClass} self-start flex flex-col gap-3 sm:gap-4 pb-3 sm:pb-4`}>
+                    {[...col.brands, ...col.brands].map((brand, i) => (
+                      <div
+                        key={`${col.id}-${i}`}
+                        className="intro-brand-card h-20 sm:h-24 px-5 py-3 rounded-lg bg-white border border-neutral-200/90 hover:border-brand/40 flex items-center justify-center transition-all duration-300 group cursor-default shadow-sm select-none"
+                      >
+                        <Image
+                          src={brand.src}
+                          alt={brand.name}
+                          width={200}
+                          height={80}
+                          unoptimized
+                          className="max-h-12 sm:max-h-14 w-auto max-w-[140px] sm:max-w-[170px] object-contain group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
