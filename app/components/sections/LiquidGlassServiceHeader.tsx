@@ -420,7 +420,7 @@ export default function LiquidGlassServiceHeader({
             }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
+              className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 will-change-[opacity] ${
                 isExpanded ? 'bg-brand animate-pulse' : 'bg-white/40 group-hover:bg-white/60'
               }`}
             />

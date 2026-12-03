@@ -124,7 +124,7 @@ export default function Services() {
       <div className="px-6 md:px-12 pb-8 md:pb-12">
         <div className="w-full max-w-[1600px] mx-auto">
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse will-change-[opacity]" />
             <span className="text-xs uppercase tracking-[0.3em] text-text-muted font-body font-medium">
               CAPABILITIES &amp; EXECUTION
             </span>
@@ -215,6 +215,13 @@ export default function Services() {
                               </span>
                             ))}
                           </div>
+
+                          {/* Trust line */}
+                          {service.trustLine ? (
+                            <p className="mt-5 pl-3.5 border-l-2 border-brand text-xs sm:text-sm text-white/80 font-body font-medium tracking-wide">
+                              {service.trustLine}
+                            </p>
+                          ) : null}
                         </div>
 
                         {/* RIGHT: Visual Showcase Card / Brand Network (Cols 8-12) */}

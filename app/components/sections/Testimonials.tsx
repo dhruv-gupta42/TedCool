@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import { testimonials, Testimonial } from '@/app/data/testimonials';
-import { marqueeSelectedBrands } from './BrandLogos';
 
 /**
  * Editorial Portrait Card
@@ -17,10 +17,16 @@ interface EditorialPortraitProps {
 }
 
 function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps) {
-  const initials = testimonial.author
+  const monogramSource = testimonial.company && testimonial.author === 'Brand Team'
+    ? testimonial.company
+    : testimonial.author;
+  const initials = monogramSource
     .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
     .map((n) => n[0])
-    .join('');
+    .join('')
+    .toUpperCase();
 
   return (
     <div className="relative w-full h-full bg-[#111113] border border-white/20 select-none overflow-hidden group">
@@ -32,58 +38,59 @@ function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps
         />
       ) : (
         /* Neutral Editorial Studio Placeholder */
-        <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 md:p-6 bg-gradient-to-br from-[#1a1a1e] via-[#121215] to-[#0a0a0c] relative">
+        <div className="w-full h-full flex flex-col justify-between p-2.5 sm:p-4 md:p-6 bg-gradient-to-br from-[#1a1a1e] via-[#121215] to-[#0a0a0c] relative">
           {/* Subtle Ambient Studio Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-brand/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 sm:w-48 h-32 sm:h-48 bg-brand/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Minimalist Editorial Corner Crop Marks */}
-          <span className="absolute top-2 left-2 text-[10px] font-body font-normal text-white/30 leading-none">
+          <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
-          <span className="absolute top-2 right-2 text-[10px] font-body font-normal text-white/30 leading-none">
+          <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
-          <span className="absolute bottom-2 left-2 text-[10px] font-body font-normal text-white/30 leading-none">
+          <span className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
-          <span className="absolute bottom-2 right-2 text-[10px] font-body font-normal text-white/30 leading-none">
+          <span className="absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
             +
           </span>
 
           {/* Top Metadata */}
-          <div className="relative z-10 flex items-center justify-between text-[9px] sm:text-[10px] font-body font-medium tracking-[0.25em] text-white/50 uppercase border-b border-white/10 pb-2">
-            <span>STUDIO // ARCHIVE</span>
+          <div className="relative z-10 flex items-center justify-between gap-1 text-[7px] sm:text-[9px] md:text-[10px] font-body font-medium tracking-[0.12em] sm:tracking-[0.22em] text-white/50 uppercase border-b border-white/10 pb-1.5 sm:pb-2 whitespace-nowrap">
+            <span className="hidden sm:inline">STUDIO // ARCHIVE</span>
+            <span className="sm:hidden">ARCHIVE</span>
             <span>
               0{index + 1} / 0{total}
             </span>
           </div>
 
           {/* Center Graphic: Architectural Monogram & Reticle */}
-          <div className="relative z-10 my-auto flex flex-col items-center justify-center py-4">
+          <div className="relative z-10 my-auto flex flex-col items-center justify-center py-1 sm:py-3">
             <div className="relative flex items-center justify-center">
               {/* Monoline Camera Target Circle */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full border border-white/10 flex items-center justify-center">
-                <div className="w-12 h-12 rounded-full border border-white/5" />
+              <div className="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full border border-white/10 flex items-center justify-center">
+                <div className="w-6 h-6 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full border border-white/5" />
               </div>
 
               {/* Large Editorial Monogram */}
-              <span className="absolute font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-white/90 tracking-widest">
+              <span className="absolute font-heading font-bold text-lg sm:text-3xl md:text-4xl lg:text-5xl text-white/90 tracking-widest">
                 {initials}
               </span>
             </div>
 
-            <span className="mt-3 text-[10px] font-body font-normal uppercase tracking-[0.2em] text-neutral-400">
+            <span className="hidden sm:block mt-2.5 text-[9px] md:text-[10px] font-body font-normal uppercase tracking-[0.18em] text-neutral-400 text-center px-1">
               {testimonial.service}
             </span>
           </div>
 
           {/* Bottom Metadata */}
-          <div className="relative z-10 pt-2 border-t border-white/10 flex items-end justify-between text-[9px] sm:text-[10px] font-body uppercase tracking-[0.2em] text-neutral-400">
-            <div>
-              <div className="text-white/80 font-medium">{testimonial.company}</div>
-              <div className="text-white/40 font-normal text-[8px] mt-0.5">PORTRAIT // 4:5</div>
+          <div className="relative z-10 pt-1.5 sm:pt-2 border-t border-white/10 flex items-end justify-between gap-1 text-[7px] sm:text-[9px] md:text-[10px] font-body uppercase tracking-[0.12em] sm:tracking-[0.2em] text-neutral-400">
+            <div className="min-w-0">
+              <div className="text-white/80 font-medium truncate">{testimonial.company || testimonial.author}</div>
+              <div className="hidden sm:block text-white/40 font-normal text-[8px] mt-0.5">PORTRAIT // 4:5</div>
             </div>
-            <div className="w-4 h-[2px] bg-brand" />
+            <div className="w-3 sm:w-4 h-[2px] bg-brand shrink-0" />
           </div>
         </div>
       )}
@@ -99,6 +106,7 @@ export default function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
   const quoteContainerRef = useRef<HTMLDivElement>(null);
   const portraitContainerRef = useRef<HTMLDivElement>(null);
+  const transitionTlRef = useRef<gsap.core.Timeline | null>(null);
 
   const activeTestimonial = testimonials[activeIndex];
   const total = testimonials.length;
@@ -106,7 +114,12 @@ export default function Testimonials() {
   // Change testimonial with refined GSAP transitions
   const goToTestimonial = useCallback(
     (newIndex: number) => {
-      if (newIndex === activeIndex) return;
+      const normalized = (newIndex + total) % total;
+      if (normalized === activeIndex) return;
+
+      if (transitionTlRef.current) {
+        transitionTlRef.current.kill();
+      }
 
       const quoteEl = quoteContainerRef.current;
       const portraitEl = portraitContainerRef.current;
@@ -114,7 +127,7 @@ export default function Testimonials() {
       // Animate out current content
       const tl = gsap.timeline({
         onComplete: () => {
-          setActiveIndex(newIndex);
+          setActiveIndex(normalized);
         },
       });
 
@@ -139,9 +152,19 @@ export default function Testimonials() {
           0
         );
       }
+
+      transitionTlRef.current = tl;
     },
-    [activeIndex]
+    [activeIndex, total]
   );
+
+  const handlePrev = useCallback(() => {
+    goToTestimonial(activeIndex - 1);
+  }, [activeIndex, goToTestimonial]);
+
+  const handleNext = useCallback(() => {
+    goToTestimonial(activeIndex + 1);
+  }, [activeIndex, goToTestimonial]);
 
   // Entrance animation when activeIndex updates
   useEffect(() => {
@@ -219,10 +242,10 @@ export default function Testimonials() {
       id="testimonials"
       role="region"
       aria-label="Client Voices Testimonials"
-      className="relative w-full pt-14 sm:pt-16 md:pt-20 pb-8 md:pb-12 bg-[#0a0a0c] text-white border-t border-white/10 overflow-hidden"
+      className="relative w-full py-20 sm:py-24 md:py-28 lg:py-32 bg-[#0a0a0c] text-white border-t border-white/10 overflow-hidden"
     >
       {/* Ambient background atmosphere */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-brand/[0.03] rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[560px] bg-brand/[0.04] rounded-full blur-[180px] pointer-events-none" />
 
       <div className="w-full max-w-[1720px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 relative z-10">
         {/* ==================================================================== */}
@@ -231,20 +254,20 @@ export default function Testimonials() {
         {/* ==================================================================== */}
         <div className="editorial-entrance relative w-full">
           {/* Header Row: WHAT [Tilted Portrait] THEY SAY */}
-          <div className="flex flex-row items-end justify-start gap-4 sm:gap-6 md:gap-8 lg:gap-10 pb-2 sm:pb-3 overflow-visible">
+          <div className="flex flex-row items-end justify-start gap-2.5 sm:gap-5 md:gap-6 lg:gap-8 pb-3 sm:pb-4 overflow-visible">
             {/* Left Headline: WHAT */}
             <div className="flex-shrink-0">
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
+              <h2 className="font-heading font-bold text-[26px] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
                 WHAT
               </h2>
             </div>
 
             {/* Asymmetrical Tilted Portrait Interruption */}
             {/* Positioned right beside WHAT, straddling and breaking down past the horizontal divider */}
-            <div className="relative z-20 flex-shrink-0 -mb-16 sm:-mb-24 md:-mb-32 lg:-mb-40 xl:-mb-44 rotate-[-2.5deg] hover:rotate-0 transition-transform duration-500 ease-out shadow-2xl">
+            <div className="relative z-20 flex-shrink-0 -mb-14 sm:-mb-24 md:-mb-32 lg:-mb-40 xl:-mb-44 rotate-[-2.5deg] hover:rotate-0 transition-transform duration-500 ease-out shadow-2xl">
               <div
                 ref={portraitContainerRef}
-                className="w-[105px] sm:w-[140px] md:w-[170px] lg:w-[220px] xl:w-[240px] aspect-[4/5]"
+                className="w-[88px] sm:w-[130px] md:w-[155px] lg:w-[205px] xl:w-[235px] aspect-[4/5]"
               >
                 <EditorialPortrait
                   testimonial={activeTestimonial}
@@ -256,7 +279,7 @@ export default function Testimonials() {
 
             {/* Right Headline: THEY SAY pushed to far right */}
             <div className="ml-auto flex-shrink-0 text-right">
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
+              <h2 className="font-heading font-bold text-[26px] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tighter leading-none text-white/95 select-none whitespace-nowrap">
                 THEY SAY
               </h2>
             </div>
@@ -267,156 +290,105 @@ export default function Testimonials() {
         </div>
 
         {/* ==================================================================== */}
-        {/* 2. TESTIMONIAL CONTENT ROW (BELOW DIVIDER)                            */}
-        {/* Left: CLIENT VOICES label (with portrait hanging beside it)           */}
-        {/* Right: Editorial Inter quote, author info, active brand tag          */}
+        {/* 2. SCALED TESTIMONIAL CONTENT ROW (BELOW DIVIDER)                     */}
+        {/* Left: CLIENT VOICES label + step progress indicator                  */}
+        {/* Right: Larger editorial quote, author info, Prev/Next arrow controls */}
         {/* ==================================================================== */}
-        <div className="editorial-entrance pt-20 sm:pt-26 md:pt-6 lg:pt-8 pb-4 md:pb-6 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
+        <div className="editorial-entrance pt-20 sm:pt-28 md:pt-10 lg:pt-12 pb-2 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 items-start">
           {/* Left Column: Under WHAT (Col 1-5) */}
           <div className="md:col-span-5 lg:col-span-5 flex flex-row md:flex-col items-center md:items-start justify-between gap-4">
             <div>
               <span className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-400 font-medium">
                 CLIENT VOICES
               </span>
-              <div className="hidden md:block mt-2 text-[11px] font-body font-normal text-neutral-500 tracking-widest">
-                PARTNER // 0{activeIndex + 1}
+              <div className="hidden md:block mt-2.5 text-xs font-body font-normal text-neutral-500 tracking-widest uppercase">
+                PARTNER // 0{activeIndex + 1} OF 0{total}
               </div>
             </div>
 
-            {/* Counter indicator */}
-            <div className="md:hidden font-body font-normal text-xs text-neutral-500 tracking-widest">
-              [ 0{activeIndex + 1} / 0{total} ]
+            {/* Mobile counter indicator */}
+            <div className="md:hidden font-body font-medium text-xs text-neutral-400 tracking-widest">
+              0{activeIndex + 1} / 0{total}
             </div>
           </div>
 
-          {/* Right Column: Under THEY SAY — Testimonial Quote & Metadata (Col 6-12) */}
-          <div className="md:col-span-7 lg:col-span-7 md:pl-8 lg:pl-6 flex flex-col justify-between min-h-[140px] md:min-h-[160px]">
+          {/* Right Column: Under THEY SAY — Scaled Testimonial Quote & Controls (Col 6-12) */}
+          <div className="md:col-span-7 lg:col-span-7 md:pl-14 lg:pl-12 xl:pl-16 flex flex-col justify-between">
             {/* Dynamic Quote and Author Info Container */}
-            <div ref={quoteContainerRef} aria-live="polite">
+            <div ref={quoteContainerRef} aria-live="polite" className="min-h-[190px] sm:min-h-[210px] md:min-h-[225px] flex flex-col justify-between">
               {/* Active Testimonial Quotation */}
-              <blockquote className="font-body font-medium text-sm sm:text-base md:text-sm lg:text-base xl:text-lg text-neutral-200 tracking-wide uppercase leading-relaxed max-w-3xl">
+              <blockquote className="font-body font-medium text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-[1.65rem] text-neutral-100 tracking-wide uppercase leading-[1.45] max-w-3xl">
                 &ldquo;{activeTestimonial.quote}&rdquo;
               </blockquote>
 
-              {/* Client Info Metadata */}
-              <div className="mt-4 sm:mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/10">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm font-body tracking-wider">
-                  <span className="text-white font-medium tracking-wide">
+              {/* Client Info Metadata + Navigation Controls */}
+              <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                <div className="flex flex-col gap-1 text-sm sm:text-base font-body tracking-wide">
+                  <span className="text-white font-semibold tracking-wide text-base sm:text-lg">
                     {activeTestimonial.author}
                   </span>
-                  <span className="text-neutral-500 hidden sm:inline">•</span>
-                  <span className="text-neutral-400 font-normal">
-                    {activeTestimonial.role},{' '}
-                    <span className="text-brand font-medium">{activeTestimonial.company}</span>
+                  <span className="text-neutral-400 font-normal text-xs sm:text-sm">
+                    {activeTestimonial.role && activeTestimonial.company ? (
+                      <>
+                        {activeTestimonial.role},{' '}
+                        <span className="text-brand font-medium">{activeTestimonial.company}</span>
+                      </>
+                    ) : activeTestimonial.company ? (
+                      <span className="text-brand font-medium">{activeTestimonial.company}</span>
+                    ) : (
+                      activeTestimonial.role
+                    )}
                   </span>
                 </div>
 
-                {/* Status Indicator & Counter */}
-                <div className="flex items-center gap-3">
-                  <span className="font-body font-medium text-[11px] uppercase tracking-widest text-neutral-400 hidden sm:inline">
-                    SELECT BRAND BELOW
-                  </span>
-                  <span className="px-2.5 py-1 bg-white/[0.04] border border-white/10 rounded-sm font-body text-xs text-white/90 font-medium tracking-widest">
+                {/* Left / Right Navigation + Step Progress */}
+                <div className="flex items-center gap-3 sm:gap-4 self-start sm:self-auto">
+                  {/* Subtle Slide Dots */}
+                  <div className="hidden sm:flex items-center gap-1.5 mr-1" aria-label="Testimonial slides">
+                    {testimonials.map((t, idx) => {
+                      const isActive = idx === activeIndex;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => goToTestimonial(idx)}
+                          aria-label={`View testimonial ${idx + 1}: ${t.company || t.author}`}
+                          aria-current={isActive ? 'true' : undefined}
+                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            isActive
+                              ? 'w-6 bg-brand'
+                              : 'w-1.5 bg-white/20 hover:bg-white/45'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  {/* Counter */}
+                  <span className="px-3 py-1.5 bg-white/[0.04] border border-white/10 rounded-full font-body text-xs text-white/90 font-medium tracking-widest">
                     0{activeIndex + 1} / 0{total}
                   </span>
+
+                  {/* Left / Right Arrow Buttons */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous testimonial"
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-white/[0.03] hover:bg-brand hover:border-brand text-white transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-95"
+                    >
+                      <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next testimonial"
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-white/[0.03] hover:bg-brand hover:border-brand text-white transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-95"
+                    >
+                      <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ==================================================================== */}
-        {/* 3. INTERACTIVE INFINITE BRAND LOGO MARQUEE                           */}
-        {/* Compact, positioned immediately under the quote for 1-screen UX      */}
-        {/* ==================================================================== */}
-        <div className="editorial-entrance mt-2 md:mt-4 pt-4 md:pt-6 border-t border-white/10">
-          {/* Subtle Header with instructions */}
-          <div className="flex items-center justify-between text-[11px] font-body font-medium tracking-[0.25em] text-neutral-400 uppercase mb-4 sm:mb-5">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-              <span>CLICK A BRAND TO VIEW THEIR STORY</span>
-            </div>
-            <span className="hidden sm:inline text-neutral-500">
-              ACTIVE: {activeTestimonial.company.toUpperCase()}
-            </span>
-          </div>
-
-          {/* Marquee Track with Horizontal Edge Masks */}
-          <div
-            className="w-full overflow-hidden relative select-none py-2"
-            style={{
-              maskImage:
-                'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-              WebkitMaskImage:
-                'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-            }}
-          >
-            {/* The single infinite moving strip */}
-            <div className="animate-marquee flex items-center whitespace-nowrap">
-              {/* First Set of 6 Selected Brand Logos */}
-              <div className="flex items-center gap-14 sm:gap-20 md:gap-24 lg:gap-28 shrink-0 pr-14 sm:pr-20 md:pr-24 lg:pr-28">
-                {marqueeSelectedBrands.map((brand, idx) => {
-                  const isActive = activeIndex === idx;
-                  return (
-                    <button
-                      key={`brand-1-${brand.id}`}
-                      type="button"
-                      onClick={() => goToTestimonial(idx)}
-                      aria-label={`Select ${brand.name} testimonial`}
-                      className={`group relative flex flex-col items-center justify-center py-2 px-3 transition-all duration-300 cursor-pointer focus:outline-none ${
-                        isActive
-                          ? 'grayscale-0 opacity-100 scale-110 drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]'
-                          : 'grayscale opacity-40 hover:opacity-100 hover:grayscale-0 hover:scale-105'
-                      }`}
-                    >
-                      <div className="h-10 sm:h-12 md:h-14 flex items-center justify-center">
-                        {brand.node}
-                      </div>
-
-                      {/* Active Red Indicator Underline */}
-                      <div
-                        className={`h-[2px] transition-all duration-300 rounded-full mt-2.5 ${
-                          isActive
-                            ? 'w-8 bg-brand'
-                            : 'w-0 bg-transparent group-hover:w-4 group-hover:bg-white/40'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Second Duplicate Set for Seamless Continuous Loop */}
-              <div className="flex items-center gap-14 sm:gap-20 md:gap-24 lg:gap-28 shrink-0 pr-14 sm:pr-20 md:pr-24 lg:pr-28">
-                {marqueeSelectedBrands.map((brand, idx) => {
-                  const isActive = activeIndex === idx;
-                  return (
-                    <button
-                      key={`brand-2-${brand.id}`}
-                      type="button"
-                      onClick={() => goToTestimonial(idx)}
-                      aria-label={`Select ${brand.name} testimonial`}
-                      className={`group relative flex flex-col items-center justify-center py-2 px-3 transition-all duration-300 cursor-pointer focus:outline-none ${
-                        isActive
-                          ? 'grayscale-0 opacity-100 scale-110 drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]'
-                          : 'grayscale opacity-40 hover:opacity-100 hover:grayscale-0 hover:scale-105'
-                      }`}
-                    >
-                      <div className="h-10 sm:h-12 md:h-14 flex items-center justify-center">
-                        {brand.node}
-                      </div>
-
-                      {/* Active Red Indicator Underline */}
-                      <div
-                        className={`h-[2px] transition-all duration-300 rounded-full mt-2.5 ${
-                          isActive
-                            ? 'w-8 bg-brand'
-                            : 'w-0 bg-transparent group-hover:w-4 group-hover:bg-white/40'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
               </div>
             </div>
           </div>

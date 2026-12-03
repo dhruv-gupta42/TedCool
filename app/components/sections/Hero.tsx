@@ -112,7 +112,7 @@ export default function Hero() {
       ref={sectionRef}
       id="hero"
       className="relative w-full h-screen min-h-[600px] flex flex-col justify-end overflow-hidden"
-      style={{ isolation: 'isolate' }}
+      style={{ isolation: 'isolate', contain: 'layout paint' }}
     >
       {/* Background — fallback dark gradient + looping background reel */}
       <div className="absolute inset-0 z-0 bg-[#080808]">
@@ -163,12 +163,14 @@ export default function Hero() {
               }}
             >
               {[
-                { text: 'we', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'create', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'what', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'moves', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'the', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'World', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
+                { text: 'Attention', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'is', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'Earned.', fontClass: 'font-bbh font-normal tracking-tight' },
+                //{ text: 'moves', fontClass: 'font-bbh font-normal tracking-tight' },
+                //{ text: 'the', fontClass: 'font-bbh font-normal tracking-tight' },
+                { text: 'We', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
+                { text: 'Earn', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
+                { text: 'It', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
               ].map((item, i) => (
                 <span
                   key={item.text + i}
@@ -181,7 +183,7 @@ export default function Hero() {
             </h1>
           </div>
 
-          {/* Right: CTA card — small featured card, bottom-right */}
+          {/* Right: CTA card — small featured glass card with smoothed edges, bottom-right */}
           <div
             ref={ctaCardRef}
             className="flex-shrink-0 w-full md:w-auto md:max-w-[340px]"
@@ -207,18 +209,41 @@ export default function Hero() {
                   }
                 }
               }}
-              className="group flex items-center gap-4 bg-brand hover:bg-brand-light transition-colors duration-300 p-4 md:p-5 cursor-pointer select-none"
+              className="group relative overflow-hidden flex items-center gap-4 rounded-2xl p-4 md:p-5 border border-white/20 bg-gradient-to-br from-white/[0.12] via-white/[0.05] to-brand/[0.14] backdrop-blur-md transform-gpu shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_18px_40px_rgba(0,0,0,0.48)] cursor-pointer select-none"
             >
-              <div className="flex-1 min-w-0">
+              {/* Top specular glass glint */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
+              />
+              {/* Composited hover border highlight (opacity-only, zero border-color repaint) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl border border-brand/65 opacity-0 group-hover:opacity-100 transition-opacity duration-200 will-change-[opacity]"
+              />
+              {/* Composited radial crimson ambient glow (opacity-only, zero CSS blur filter) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-50 group-hover:opacity-100 transition-opacity duration-200 will-change-[opacity]"
+                style={{
+                  background: 'radial-gradient(140px circle at 88% 85%, rgba(200, 0, 0, 0.28), transparent 70%)',
+                }}
+              />
+
+              <div className="relative z-10 flex-1 min-w-0">
                 <p className="text-white font-heading font-semibold text-sm md:text-base leading-snug tracking-wide">
-                  Open for new projects & commissions
+                  Open for new projects &amp; commissions
                 </p>
-                <span className="inline-block mt-1.5 text-xs md:text-sm text-white/80 font-body font-medium tracking-wider uppercase">
+                <span className="inline-block mt-1.5 text-xs md:text-sm text-white opacity-75 group-hover:opacity-100 font-body font-medium tracking-wider uppercase transition-opacity duration-200 will-change-[opacity]">
                   Get in touch
                 </span>
               </div>
-              <div className="flex-shrink-0 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center bg-white/15 group-hover:bg-white/25 transition-colors duration-300">
-                <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-0.5 transition-transform duration-300" />
+              <div className="relative z-10 flex-shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center border border-white/15 bg-white/10 overflow-hidden">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-brand opacity-0 group-hover:opacity-100 transition-opacity duration-200 will-change-[opacity]"
+                />
+                <ArrowRight className="relative z-10 w-5 h-5 text-white group-hover:translate-x-0.5 transition-transform duration-200 will-change-transform" />
               </div>
             </a>
           </div>

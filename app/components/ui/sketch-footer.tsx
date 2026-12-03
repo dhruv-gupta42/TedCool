@@ -783,6 +783,7 @@ export default function SketchFooter({
       (entries) => {
         for (const e of entries) {
           s.visible = e.isIntersecting
+          root.dataset.visible = e.isIntersecting ? "1" : "0"
           if (e.isIntersecting && e.intersectionRatio > 0.12) setPlay(true)
         }
       },
@@ -986,6 +987,7 @@ export default function SketchFooter({
     <footer
       ref={rootRef}
       className={"dcf" + (className ? " " + className : "")}
+      data-visible="0"
       data-play={play || reduced ? "1" : "0"}
       data-interactive={interactive ? "1" : "0"}
       style={vars}
@@ -1301,6 +1303,8 @@ const CSS =
   ".dcf-art.dcf-sway{transform-box:fill-box;transform-origin:50% 100%;animation:dcf-swing 4s ease-in-out infinite}" +
   ".dcf-art.dcf-peck{transform-box:fill-box;transform-origin:50% 100%;animation:dcf-peck 5.5s ease-in-out infinite}" +
   ".dcf-tail{transform-box:fill-box;transform-origin:0% 100%;animation:dcf-tail 2.8s ease-in-out infinite}" +
+  ".dcf[data-visible='0'] .dcf-art,.dcf[data-visible='0'] .dcf-tail{animation-play-state:paused}" +
+  ".dcf{contain:layout paint}" +
   ".dcf-hopper{transform-box:fill-box;transform-origin:50% 100%}" +
   ".dcf-hopper.is-hop{animation:dcf-hop .62s cubic-bezier(.3,.7,.4,1)}" +
   ".dcf-arrive{transform-box:fill-box;transform-origin:50% 100%}" +

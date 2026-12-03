@@ -54,6 +54,7 @@ export default function Quote() {
       className="relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2]"
       style={{
         isolation: 'isolate',
+        contain: 'layout paint',
         background: 'linear-gradient(180deg, #520505 0%, #680404 12%, #850000 28%, #a00000 48%, #850000 68%, #4a0000 84%, #180000 94%, #080808 100%)',
       }}
     >

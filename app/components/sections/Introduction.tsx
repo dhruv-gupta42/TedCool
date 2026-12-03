@@ -144,7 +144,7 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — IMPRESSIONS
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-montserrat font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     250M+
                   </div>
                   <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
@@ -156,7 +156,7 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — CAMPAIGNS
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-montserrat font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     120+
                   </div>
                   <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
@@ -168,7 +168,7 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — TALENT ROSTER
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-montserrat font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     45+
                   </div>
                   <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
@@ -180,7 +180,7 @@ export default function Introduction() {
                   <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
                     — IMPACT SCORE
                   </span>
-                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold mb-1" style={{ color: '#0a0a0a' }}>
+                  <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-montserrat font-bold mb-1" style={{ color: '#0a0a0a' }}>
                     4.9★
                   </div>
                   <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
