@@ -124,7 +124,8 @@ export default function Hero() {
         />
         <video
           ref={videoRef}
-          src="/videos/hero-reel.mp4"
+          src="/videos/projects/edit-reel.mp4"
+          poster="/images/projects/edit-reel.jpg"
           autoPlay
           muted
           loop
@@ -155,31 +156,34 @@ export default function Hero() {
           <div className="flex-1 min-w-0 w-full md:max-w-[64%]">
             <h1
               ref={headlineRef}
-              className="text-white leading-[1.04] tracking-[-0.02em] select-none"
+              className="text-white leading-[1.06] tracking-[-0.02em] select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
               style={{
-                fontSize: 'clamp(2rem, 3.8vw, 3.85rem)',
+                fontSize: 'clamp(2.15rem, 4.1vw, 4.15rem)',
                 perspective: '800px',
-                maxWidth: '18ch',
               }}
             >
-              {[
-                { text: 'Attention', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'is', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'Earned.', fontClass: 'font-bbh font-normal tracking-tight' },
-                //{ text: 'moves', fontClass: 'font-bbh font-normal tracking-tight' },
-                //{ text: 'the', fontClass: 'font-bbh font-normal tracking-tight' },
-                { text: 'We', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
-                { text: 'Earn', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
-                { text: 'It', fontClass: 'font-momo font-normal tracking-normal text-[1.14em] relative -top-[0.02em] text-brand-light' },
-              ].map((item, i) => (
-                <span
-                  key={item.text + i}
-                  className={`hero-word inline-block mr-[0.28em] last:mr-0 ${item.fontClass}`}
-                  style={{ transformOrigin: '0% 100%' }}
-                >
-                  {item.text}
-                </span>
-              ))}
+              <span className="block">
+                {['Attention', 'is', 'Earned.'].map((word, i) => (
+                  <span
+                    key={word + i}
+                    className="hero-word inline-block mr-[0.26em] last:mr-0 font-bbh font-normal tracking-tight"
+                    style={{ transformOrigin: '0% 100%' }}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
+              <span className="block mt-1.5 md:mt-2 whitespace-nowrap">
+                {['We', 'Earn', 'It'].map((word, i) => (
+                  <span
+                    key={word + i}
+                    className="hero-word inline-block mr-[0.26em] last:mr-0 font-momo font-normal tracking-normal text-[1.12em] leading-[1.15] text-brand-light"
+                    style={{ transformOrigin: '0% 100%' }}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
             </h1>
           </div>
 

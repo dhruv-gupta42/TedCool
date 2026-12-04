@@ -14,16 +14,16 @@ export default function WorkPageClient() {
     if (!hero) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 });
+      const tl = gsap.timeline({ delay: 0.25 });
 
       tl.fromTo(
         hero.querySelectorAll('.work-hero-animate'),
-        { y: 50, opacity: 0 },
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: DURATION.normal,
-          stagger: 0.12,
+          stagger: 0.1,
           ease: EASE.smooth,
         }
       );
@@ -34,30 +34,24 @@ export default function WorkPageClient() {
 
   return (
     <>
-      {/* Hero */}
-      <section ref={heroRef} className="pt-36 md:pt-48 pb-16 md:pb-20 px-6 md:px-12">
-        <div className="w-full max-w-[1600px] mx-auto">
-          <span className="work-hero-animate block text-xs uppercase tracking-[0.4em] text-brand mb-4 font-body font-medium">
-            Our Portfolio
+      {/* Editorial Hero matching Sylvain statement rhythm in Tedcool theme */}
+      <section ref={heroRef} className="pt-36 sm:pt-44 md:pt-52 pb-14 md:pb-20 px-5 sm:px-8 md:px-12">
+        <div className="w-full max-w-[1640px] mx-auto">
+          <span className="work-hero-animate block text-[11px] sm:text-xs uppercase tracking-[0.38em] text-brand font-body font-medium mb-5">
+            01 // Our Portfolio
           </span>
-          <h1 className="work-hero-animate text-display font-heading font-bold text-text-primary mb-6">
-            SELECTED WORK
+          <h1 className="work-hero-animate max-w-[1180px] text-[clamp(2rem,4.3vw,4.15rem)] leading-[1.12] tracking-[-0.025em]">
+            <span className="font-heading font-bold text-white">Work that moves.</span>{' '}
+            <span className="font-body font-normal text-text-secondary">
+              Builds culture, sparks conversation, turns scrolls into customers, and raises the bar.
+            </span>
           </h1>
-          <p className="work-hero-animate text-body-lg font-body font-normal text-text-secondary max-w-xl">
-            A curated collection of our finest projects. Each piece represents our commitment to
-            creative excellence and strategic thinking.
-          </p>
-
-          {/* Divider */}
-          <div className="work-hero-animate mt-12 h-[1px] bg-gradient-to-r from-brand via-border to-transparent" />
         </div>
       </section>
 
-      {/* Work Grid */}
-      <section className="px-6 md:px-12 pb-20 md:pb-32">
-        <div className="w-full max-w-[1600px] mx-auto">
-          <WorkGrid />
-        </div>
+      {/* Sylvain-style Asymmetric Featured Showcase + Sticky Latest Sidebar */}
+      <section className="px-5 sm:px-8 md:px-12 pb-24 md:pb-32">
+        <WorkGrid />
       </section>
 
       {/* Contact & Quote (Constant across all pages) */}

@@ -119,12 +119,14 @@ export default function Quote() {
 
         {/* Big quote statement */}
         <blockquote
-          className="quote-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white leading-[1.14] tracking-tight max-w-5xl mx-auto mb-12 md:mb-14 text-center select-none"
+          className="quote-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white uppercase leading-[1.14] tracking-tight max-w-5xl mx-auto mb-12 md:mb-14 text-center select-none"
           style={{ marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
         >
-          GREAT BRANDS DON&apos;T JUST SPEAK TO AUDIENCES —<br className="hidden md:block" />
+          A scroll lasts a second.
+          <br className="hidden sm:block" /> A feeling lasts a lifetime.
+          <br />
           <span className="text-white drop-shadow-[0_4px_35px_rgba(0,0,0,0.5)]">
-            THEY SHAPE CULTURE AND MOVE HEARTS.
+            We create for the lifetime.
           </span>
         </blockquote>
 
