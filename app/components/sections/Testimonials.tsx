@@ -17,9 +17,10 @@ interface EditorialPortraitProps {
 }
 
 function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps) {
-  const monogramSource = testimonial.company && testimonial.author === 'Brand Team'
-    ? testimonial.company
-    : testimonial.author;
+  const monogramSource =
+    testimonial.company && testimonial.author === 'Brand Team'
+      ? testimonial.company
+      : testimonial.author;
   const initials = monogramSource
     .split(' ')
     .filter(Boolean)
@@ -28,75 +29,165 @@ function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps
     .join('')
     .toUpperCase();
 
+  const slideNum = `0${index + 1} / 0${total}`;
+  const labelTitle = testimonial.company || testimonial.author;
+
   return (
     <div className="relative w-full h-full bg-[#111113] border border-white/20 select-none overflow-hidden group">
       {testimonial.portrait ? (
-        <img
-          src={testimonial.portrait}
-          alt={testimonial.author}
-          className="w-full h-full object-cover grayscale contrast-110 group-hover:scale-105 transition-transform duration-700 ease-out"
-        />
-      ) : (
-        /* Neutral Editorial Studio Placeholder */
-        <div className="w-full h-full flex flex-col justify-between p-2.5 sm:p-4 md:p-6 bg-gradient-to-br from-[#1a1a1e] via-[#121215] to-[#0a0a0c] relative">
-          {/* Subtle Ambient Studio Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 sm:w-48 h-32 sm:h-48 bg-brand/10 rounded-full blur-2xl pointer-events-none" />
+        <>
+          {/* Darkroom-graded client/creator photograph */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={testimonial.portrait}
+            alt={testimonial.author}
+            className="w-full h-full object-cover contrast-[1.08] saturate-[0.88] group-hover:saturate-105 group-hover:scale-[1.04] transition-all duration-500 ease-out transform-gpu"
+            style={{
+              objectPosition: testimonial.portraitPosition || '50% 20%',
+            }}
+          />
 
-          {/* Minimalist Editorial Corner Crop Marks */}
-          <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
-            +
-          </span>
-          <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
-            +
-          </span>
-          <span className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
-            +
-          </span>
-          <span className="absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 text-[8px] sm:text-[10px] font-body font-normal text-white/30 leading-none">
-            +
-          </span>
+          {/* Top & bottom moody vignette + crimson edge tint */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(10,10,12,0.58) 0%, rgba(10,10,12,0.04) 28%, rgba(10,10,12,0.08) 62%, rgba(10,10,12,0.88) 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-50 group-hover:opacity-20 transition-opacity duration-500"
+            style={{
+              background:
+                'radial-gradient(circle at 80% 18%, rgba(200, 0, 0, 0.22), transparent 55%)',
+            }}
+          />
 
-          {/* Top Metadata */}
-          <div className="relative z-10 flex items-center justify-between gap-1 text-[7px] sm:text-[9px] md:text-[10px] font-body font-medium tracking-[0.12em] sm:tracking-[0.22em] text-white/50 uppercase border-b border-white/10 pb-1.5 sm:pb-2 whitespace-nowrap">
-            <span className="hidden sm:inline">STUDIO // ARCHIVE</span>
-            <span className="sm:hidden">ARCHIVE</span>
-            <span>
-              0{index + 1} / 0{total}
+          {/* Inner editorial contact-sheet keyline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-1.5 sm:inset-2 border border-white/15 group-hover:border-brand/45 transition-colors duration-300"
+          />
+
+          {/* Top viewfinder bar */}
+          <div className="pointer-events-none hidden sm:flex items-center justify-between absolute top-3 inset-x-3.5 z-10 text-[8px] md:text-[9px] font-body font-medium tracking-[0.2em] text-white/75 uppercase">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+              <span>REC</span>
             </span>
+            <span>{slideNum}</span>
           </div>
 
-          {/* Center Graphic: Architectural Monogram & Reticle */}
-          <div className="relative z-10 my-auto flex flex-col items-center justify-center py-1 sm:py-3">
-            <div className="relative flex items-center justify-center">
-              {/* Monoline Camera Target Circle */}
-              <div className="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full border border-white/10 flex items-center justify-center">
-                <div className="w-6 h-6 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full border border-white/5" />
+          {/* Bottom studio nameplate */}
+          <div className="pointer-events-none hidden sm:flex items-end justify-between gap-2 absolute bottom-3.5 inset-x-3.5 z-10 pt-1.5 border-t border-white/15">
+            <div className="min-w-0">
+              <div className="text-[9px] md:text-[10px] font-body font-semibold tracking-[0.16em] text-white uppercase truncate">
+                {labelTitle}
               </div>
-
-              {/* Large Editorial Monogram */}
-              <span className="absolute font-heading font-bold text-lg sm:text-3xl md:text-4xl lg:text-5xl text-white/90 tracking-widest">
-                {initials}
-              </span>
+              <div className="text-[7px] md:text-[8px] font-body tracking-[0.11em] lg:tracking-[0.16em] text-white/60 uppercase truncate mt-0.5">
+                {testimonial.metricLabel}
+              </div>
             </div>
+            <div className="w-3.5 h-[2px] bg-brand shrink-0 mb-0.5" />
+          </div>
+        </>
+      ) : (
+        /* Studio Archive Plate shared between Brand Logo Spotlight and Editorial Monogram */
+        <div className="w-full h-full flex flex-col justify-between p-2.5 sm:p-3.5 lg:p-5 bg-gradient-to-br from-[#19191d] via-[#111114] to-[#09090b] relative">
+          {/* Subtle architectural grid & ambient spotlight for Brand Logo; soft glow for Monogram */}
+          {testimonial.brandLogo ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.08]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)',
+                backgroundSize: '28px 28px',
+              }}
+            />
+          ) : null}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: testimonial.brandLogo
+                ? 'radial-gradient(circle at 50% 48%, rgba(200, 0, 0, 0.22) 0%, transparent 65%)'
+                : 'radial-gradient(circle at 50% 50%, rgba(200, 0, 0, 0.12) 0%, transparent 62%)',
+            }}
+          />
 
-            <span className="hidden sm:block mt-2.5 text-[9px] md:text-[10px] font-body font-normal uppercase tracking-[0.18em] text-neutral-400 text-center px-1">
+          {/* Top Metadata */}
+          <div className="relative z-10 flex items-center justify-between gap-1 text-[7px] sm:text-[8px] lg:text-[10px] font-body font-medium tracking-[0.1em] lg:tracking-[0.18em] text-white/55 uppercase border-b border-white/10 pb-1.5 lg:pb-2 whitespace-nowrap">
+            <span className="hidden lg:inline">
+              {testimonial.brandLogo ? 'PARTNER // BRAND' : 'STUDIO // ARCHIVE'}
+            </span>
+            <span className="lg:hidden">{testimonial.brandLogo ? 'BRAND' : 'ARCHIVE'}</span>
+            <span>{slideNum}</span>
+          </div>
+
+          {/* Center Graphic: Brand Wordmark or Architectural Monogram */}
+          <div className="relative z-10 my-auto flex flex-col items-center justify-center px-1 lg:px-2 py-1">
+            {testimonial.brandLogo ? (
+              <div className="relative w-full py-2.5 sm:py-3.5 lg:py-6 px-2 lg:px-4 border border-white/10 bg-black/35 flex items-center justify-center group-hover:border-brand/50 transition-colors duration-300">
+                <span className="absolute -top-px -left-px w-2 h-2 border-t border-l border-brand" />
+                <span className="absolute -top-px -right-px w-2 h-2 border-t border-r border-brand" />
+                <span className="absolute -bottom-px -left-px w-2 h-2 border-b border-l border-brand" />
+                <span className="absolute -bottom-px -right-px w-2 h-2 border-b border-r border-brand" />
+
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={testimonial.brandLogo}
+                  alt={labelTitle}
+                  className="w-full max-w-[115px] lg:max-w-[155px] h-auto max-h-8 sm:max-h-10 lg:max-h-14 object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            ) : (
+              <div className="relative flex items-center justify-center">
+                <div className="w-11 h-11 sm:w-16 sm:h-16 lg:w-22 lg:h-22 rounded-full border border-white/10 flex items-center justify-center">
+                  <div className="w-6 h-6 sm:w-9 sm:h-9 lg:w-12 lg:h-12 rounded-full border border-white/5" />
+                </div>
+                <span className="absolute font-heading font-bold text-lg sm:text-2xl lg:text-4xl xl:text-5xl text-white/90 tracking-widest">
+                  {initials}
+                </span>
+              </div>
+            )}
+
+            <span className="hidden lg:block mt-2.5 text-[9px] xl:text-[10px] font-body font-normal uppercase tracking-[0.16em] text-neutral-400 text-center px-1 leading-snug">
               {testimonial.service}
             </span>
           </div>
 
           {/* Bottom Metadata */}
-          <div className="relative z-10 pt-1.5 sm:pt-2 border-t border-white/10 flex items-end justify-between gap-1 text-[7px] sm:text-[9px] md:text-[10px] font-body uppercase tracking-[0.12em] sm:tracking-[0.2em] text-neutral-400">
+          <div className="relative z-10 pt-1.5 lg:pt-2 border-t border-white/10 flex items-end justify-between gap-1.5 text-[7px] sm:text-[8px] lg:text-[10px] font-body uppercase tracking-[0.1em] lg:tracking-[0.18em] text-neutral-400">
             <div className="min-w-0">
-              <div className="text-white/80 font-medium truncate">{testimonial.company || testimonial.author}</div>
-              <div className="hidden sm:block text-white/40 font-normal text-[8px] mt-0.5">PORTRAIT // 4:5</div>
+              <div className="text-white/85 font-medium truncate">{labelTitle}</div>
+              <div className="hidden lg:block text-white/40 font-normal text-[8px] mt-0.5 truncate">
+                {testimonial.brandLogo ? testimonial.metricLabel : 'PORTRAIT // 4:5'}
+              </div>
             </div>
-            <div className="w-3 sm:w-4 h-[2px] bg-brand shrink-0" />
+            <div className="w-3 lg:w-4 h-[2px] bg-brand shrink-0 mb-0.5" />
           </div>
         </div>
       )}
 
+      {/* Minimalist Editorial Corner Crop Marks shared across all portrait/brand cards */}
+      <span className="pointer-events-none absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-20 text-[8px] sm:text-[10px] font-body font-normal text-white/35 leading-none">
+        +
+      </span>
+      <span className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-20 text-[8px] sm:text-[10px] font-body font-normal text-white/35 leading-none">
+        +
+      </span>
+      <span className="pointer-events-none absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 z-20 text-[8px] sm:text-[10px] font-body font-normal text-white/35 leading-none">
+        +
+      </span>
+      <span className="pointer-events-none absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 z-20 text-[8px] sm:text-[10px] font-body font-normal text-white/35 leading-none">
+        +
+      </span>
+
       {/* Very subtle red edge highlight on bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brand/60 to-transparent" />
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-brand/70 to-transparent" />
     </div>
   );
 }
@@ -317,7 +408,7 @@ export default function Testimonials() {
             {/* Dynamic Quote and Author Info Container */}
             <div ref={quoteContainerRef} aria-live="polite" className="min-h-[190px] sm:min-h-[210px] md:min-h-[225px] flex flex-col justify-between">
               {/* Active Testimonial Quotation */}
-              <blockquote className="font-body font-medium text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-[1.65rem] text-neutral-100 tracking-wide uppercase leading-[1.45] max-w-3xl">
+              <blockquote className="font-body font-medium text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-[1.65rem] text-neutral-100 tracking-normal leading-[1.5] max-w-3xl">
                 &ldquo;{activeTestimonial.quote}&rdquo;
               </blockquote>
 
@@ -365,7 +456,7 @@ export default function Testimonials() {
                   </div>
 
                   {/* Counter */}
-                  <span className="px-3 py-1.5 bg-white/[0.04] border border-white/10 rounded-full font-body text-xs text-white/90 font-medium tracking-widest">
+                  <span className="px-3 py-1.5 bg-white/[0.04] border border-white/10 rounded-full font-body text-xs text-white/90 font-medium tracking-widest whitespace-nowrap shrink-0">
                     0{activeIndex + 1} / 0{total}
                   </span>
 

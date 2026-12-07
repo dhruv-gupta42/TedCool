@@ -28,7 +28,7 @@ const inter = Inter({
 });
 
 const montserrat = Montserrat({
-  weight: ['700'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-montserrat',
   subsets: ['latin'],
   display: 'swap',

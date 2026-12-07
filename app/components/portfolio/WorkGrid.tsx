@@ -1,173 +1,72 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { Suspense, useEffect, useRef, useState, useCallback, type RefObject } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, Play, Maximize2, X } from 'lucide-react';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
+import {
+  type WorkVideoItem,
+  getYouTubeId,
+  FEATURED_ITEMS,
+  LATEST_REELS,
+  ALL_PLAYABLE_WORK_VIDEOS,
+  findWorkVideoById,
+} from '@/app/data/workVideos';
 
-interface FeaturedProjectItem {
-  id: string;
-  number: string;
-  title: string;
-  client: string;
-  category: string;
-  summary: string;
-  videoUrl?: string;
-  posterImage?: string;
-  objectPosition?: string;
-  isVertical?: boolean;
-  youtubeUrl?: string;
-}
+function HoverPreviewMedia({
+  item,
+  videoRef,
+  isHovered,
+}: {
+  item: WorkVideoItem;
+  videoRef: RefObject<HTMLVideoElement | null>;
+  isHovered: boolean;
+}) {
+  const [isPlaying, setIsPlaying] = useState(false);
 
-interface LatestVideoSlot {
-  id: string;
-  tag: string;
-  headline: string;
-  videoUrl?: string;
-}
-
-function getYouTubeId(url?: string): string | null {
-  if (!url) return null;
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  return (
+    <>
+      <video
+        ref={videoRef}
+        src={item.videoUrl}
+        poster={item.posterImage}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlaying={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        className="absolute inset-0 w-full h-full object-cover transform-gpu"
+        style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+      />
+      {item.posterImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={item.posterImage}
+          alt={item.title}
+          loading="lazy"
+          className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
+            isHovered && isPlaying ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+        />
+      ) : null}
+    </>
   );
-  return match ? match[1] : null;
 }
 
-const FEATURED_ITEMS: Record<string, FeaturedProjectItem> = {
-  limelight: {
-    id: 'limelight',
-    number: '01',
-    title: 'Mangalsutra — Limelight',
-    client: 'Limelight Lab Grown Diamonds',
-    category: 'Video Production',
-    summary:
-      'Cinema-grade 4K brand film spotlighting modern heirloom craftsmanship and intimate storytelling.',
-    videoUrl: '/videos/projects/mangalsutra-limelight.mp4',
-    posterImage: '/images/projects/mangalsutra-limelight.jpg',
-  },
-  concert: {
-    id: 'concert',
-    number: '02',
-    title: 'Purva Mantri — Live In Concert',
-    client: 'Purva Mantri',
-    category: 'Event Coverage',
-    summary:
-      'Multi-camera live stage production capturing electrifying performance, crowd energy and lighting.',
-    videoUrl: '/videos/projects/edit-reel.mp4',
-    posterImage: '/images/projects/edit-reel.jpg',
-  },
-  matchday: {
-    id: 'matchday',
-    number: '03',
-    title: 'Match Day 3 — World Pickleball League',
-    client: 'Mumbai Pickle Power',
-    category: 'Sports & Reels',
-    summary:
-      'Fast-turnaround courtside vertical reel capturing peak match-day intensity for social feeds.',
-    videoUrl: '/videos/projects/match-day-3.mp4',
-    posterImage: '/images/projects/match-day-3.jpg',
-    objectPosition: '50% 18%',
-    isVertical: true,
-  },
-  arham: {
-    id: 'arham',
-    number: '04',
-    title: 'Arham Always Care — Parasdham',
-    client: 'Parasdham',
-    category: 'Brand Campaign',
-    summary:
-      'Aerial architectural unveiling and purpose-driven brand storytelling produced end to end.',
-    videoUrl: '/videos/projects/arham-always-care.mp4',
-    posterImage: '/images/projects/arham-always-care.jpg',
-  },
-  showroom: {
-    id: 'showroom',
-    number: '05',
-    title: 'Curated Design & Lighting — Showroom Tour',
-    client: 'Commercial Production',
-    category: 'Brand Film',
-    summary:
-      'Steadycam architectural walkthrough showcasing bespoke lighting, sculptural decor and gallery retail spaces.',
-    videoUrl: '/videos/hero-reel.mp4',
-    posterImage: '/images/projects/hero-reel.jpg',
-  },
-  motion: {
-    id: 'motion',
-    number: '06',
-    title: 'Motion & Post-Production Series',
-    client: 'Upcoming Release',
-    category: 'Post-Production',
-    summary:
-      'Colour grading, sound design and rhythmic motion graphics built natively for modern screens.',
-  },
-  socialIdentity: {
-    id: 'socialIdentity',
-    number: '07',
-    title: 'Vader Pro Digital Identity',
-    client: 'Vader Pro',
-    category: 'Social Media Marketing',
-    summary:
-      'End-to-end visual identity, scripting and monthly short-form output shaped around the brand.',
-  },
-  youtubeFeature: {
-    id: 'youtubeFeature',
-    number: '08',
-    title: 'Featured YouTube Film',
-    client: 'YouTube Showcase',
-    category: 'YouTube Feature',
-    summary:
-      'Full-length film showcase — thumbnail preview on hover, instant theater playback or YouTube launch on click.',
-    youtubeUrl: '',
-  },
-};
+function PlayParamSync({ onPlayRequest }: { onPlayRequest: (id: string) => void }) {
+  const searchParams = useSearchParams();
+  const playId = searchParams.get('play');
 
-const PLAYABLE_ORDER: FeaturedProjectItem[] = [
-  FEATURED_ITEMS.limelight,
-  FEATURED_ITEMS.concert,
-  FEATURED_ITEMS.matchday,
-  FEATURED_ITEMS.arham,
-  FEATURED_ITEMS.showroom,
-  FEATURED_ITEMS.youtubeFeature,
-].filter((item) => Boolean(item.videoUrl || getYouTubeId(item.youtubeUrl)));
+  useEffect(() => {
+    if (playId) {
+      onPlayRequest(playId);
+    }
+  }, [playId, onPlayRequest]);
 
-// Kept intentionally empty per instruction: videos belong strictly in Featured for now
-const LATEST_REELS: LatestVideoSlot[] = [
-  {
-    id: 'latest-01',
-    tag: 'EVENT',
-    headline: 'HYROX race-day live recap cut and delivered within 24 hours',
-  },
-  {
-    id: 'latest-02',
-    tag: 'SOCIAL',
-    headline: 'How Ultrafitness Gym turned daily Reels into steady member leads',
-  },
-  {
-    id: 'latest-03',
-    tag: 'CREATOR',
-    headline: 'Ishmeet Singh × brand collaboration launch across Instagram & YouTube',
-  },
-  {
-    id: 'latest-04',
-    tag: 'ADS',
-    headline: 'Boosting top organic Reels into Meta & YouTube acquisition funnels',
-  },
-  {
-    id: 'latest-05',
-    tag: 'SHOOT',
-    headline: 'Behind the lens on our multi-camera commercial studio production',
-  },
-  {
-    id: 'latest-06',
-    tag: 'IDENTITY',
-    headline: 'Building Vader Pro from ground-zero social presence to category voice',
-  },
-  {
-    id: 'latest-07',
-    tag: 'CAMPAIGN',
-    headline: 'Bigflex launch month campaign: concept to final cut end to end',
-  },
-];
+  return null;
+}
 
 function EmptyVideoSlot({
   aspectRatio,
@@ -215,10 +114,10 @@ function FeaturedCard({
   isLightboxOpen,
   onOpenLightbox,
 }: {
-  item: FeaturedProjectItem;
+  item: WorkVideoItem;
   aspectRatio: string;
   isLightboxOpen: boolean;
-  onOpenLightbox: (item: FeaturedProjectItem) => void;
+  onOpenLightbox: (item: WorkVideoItem) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -273,17 +172,7 @@ function FeaturedCard({
           style={{ aspectRatio }}
         >
           {item.videoUrl ? (
-            <video
-              ref={videoRef}
-              src={item.videoUrl}
-              poster={item.posterImage}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="absolute inset-0 w-full h-full object-cover transform-gpu"
-              style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-            />
+            <HoverPreviewMedia item={item} videoRef={videoRef} isHovered={isHovered} />
           ) : ytId && ytThumbUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -320,7 +209,7 @@ function FeaturedCard({
               {ytId ? (
                 <>
                   <Play className="w-3 h-3 fill-current" />
-                  <span>Watch YouTube</span>
+                  <span>{isHovered ? 'Click to Play' : 'YouTube · Film'}</span>
                 </>
               ) : (
                 <>
@@ -364,20 +253,93 @@ function FeaturedCard({
 function LatestFeedRow({
   item,
   variant,
+  isLightboxOpen,
+  onOpenLightbox,
 }: {
-  item: LatestVideoSlot;
+  item: WorkVideoItem;
   variant: 'sidebar' | 'strip';
+  isLightboxOpen: boolean;
+  onOpenLightbox: (item: WorkVideoItem) => void;
 }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isLightboxOpen && videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+  }, [isLightboxOpen]);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    const vid = videoRef.current;
+    if (!vid || isLightboxOpen) return;
+    vid.muted = true;
+    vid.play().catch(() => {
+      // Ignore autoplay guard before gesture
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.pause();
+  };
+
+  const mediaBox = item.videoUrl ? (
+    <div
+      className="relative w-full overflow-hidden rounded-sm border border-white/[0.1] group-hover:border-brand/60 transition-colors duration-200 bg-[#0d0d10]"
+      style={{ aspectRatio: '4 / 5' }}
+    >
+      <HoverPreviewMedia item={item} videoRef={videoRef} isHovered={isHovered} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to top, rgba(8,8,8,0.55) 0%, transparent 55%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
+          isHovered ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <span className="w-7 h-7 rounded-full bg-black/60 border border-white/25 flex items-center justify-center text-white">
+          <Play className="w-3 h-3 fill-current ml-0.5" />
+        </span>
+      </div>
+    </div>
+  ) : (
+    <EmptyVideoSlot aspectRatio="4 / 5" />
+  );
+
   if (variant === 'strip') {
     return (
-      <article className="group shrink-0 w-[220px] sm:w-[250px] snap-start">
-        <EmptyVideoSlot aspectRatio="4 / 5" />
+      <article
+        role="button"
+        tabIndex={0}
+        onClick={() => onOpenLightbox(item)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpenLightbox(item);
+          }
+        }}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        aria-label={`Play ${item.title} in theater view`}
+        className="group shrink-0 w-[200px] sm:w-[230px] snap-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+      >
+        {mediaBox}
         <div className="mt-3">
           <span className="block text-[10px] uppercase tracking-[0.22em] text-brand-light/90 font-body font-medium mb-1">
             {item.tag}
           </span>
-          <p className="text-sm font-body font-normal text-white/90 leading-snug">
-            {item.headline}
+          <p className="text-sm font-body font-normal text-white/90 group-hover:text-white leading-snug line-clamp-2 transition-colors duration-200">
+            {item.title}
           </p>
         </div>
       </article>
@@ -385,17 +347,30 @@ function LatestFeedRow({
   }
 
   return (
-    <article className="group flex items-start gap-3">
-      <div className="w-[76px] xl:w-[84px] shrink-0">
-        <EmptyVideoSlot aspectRatio="4 / 5" />
-      </div>
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpenLightbox(item)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpenLightbox(item);
+        }
+      }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      aria-label={`Play ${item.title} in theater view`}
+      className="group flex items-start gap-3.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+    >
+      <div className="w-[76px] xl:w-[86px] shrink-0">{mediaBox}</div>
       <div className="flex-1 min-w-0 pt-0.5">
         <span className="block text-[10px] uppercase tracking-[0.2em] text-brand-light/90 font-body font-medium mb-1">
           {item.tag}
         </span>
-        <p className="text-xs xl:text-[13px] font-body font-normal text-white/85 group-hover:text-white leading-snug transition-colors duration-200 line-clamp-3">
-          {item.headline}
+        <p className="text-xs xl:text-[13px] font-body font-medium text-white/90 group-hover:text-brand-light leading-snug transition-colors duration-200 line-clamp-2">
+          {item.title}
         </p>
+        <p className="mt-0.5 text-[11px] font-body text-text-muted truncate">{item.client}</p>
       </div>
     </article>
   );
@@ -406,25 +381,40 @@ function CinemaLightbox({
   onClose,
   onSelectProject,
 }: {
-  project: FeaturedProjectItem;
+  project: WorkVideoItem;
   onClose: () => void;
-  onSelectProject: (item: FeaturedProjectItem) => void;
+  onSelectProject: (item: WorkVideoItem) => void;
 }) {
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
   const ytId = getYouTubeId(project.youtubeUrl);
-  const currentIdx = PLAYABLE_ORDER.findIndex((p) => p.id === project.id);
-  const hasMultiple = PLAYABLE_ORDER.length > 1 && currentIdx !== -1;
+  const currentIdx = ALL_PLAYABLE_WORK_VIDEOS.findIndex((p) => p.id === project.id);
+  const hasMultiple = ALL_PLAYABLE_WORK_VIDEOS.length > 1 && currentIdx !== -1;
 
   const goPrev = useCallback(() => {
     if (!hasMultiple) return;
-    const prevIdx = (currentIdx - 1 + PLAYABLE_ORDER.length) % PLAYABLE_ORDER.length;
-    onSelectProject(PLAYABLE_ORDER[prevIdx]);
+    const prevIdx =
+      (currentIdx - 1 + ALL_PLAYABLE_WORK_VIDEOS.length) % ALL_PLAYABLE_WORK_VIDEOS.length;
+    onSelectProject(ALL_PLAYABLE_WORK_VIDEOS[prevIdx]);
   }, [currentIdx, hasMultiple, onSelectProject]);
 
   const goNext = useCallback(() => {
     if (!hasMultiple) return;
-    const nextIdx = (currentIdx + 1) % PLAYABLE_ORDER.length;
-    onSelectProject(PLAYABLE_ORDER[nextIdx]);
+    const nextIdx = (currentIdx + 1) % ALL_PLAYABLE_WORK_VIDEOS.length;
+    onSelectProject(ALL_PLAYABLE_WORK_VIDEOS[nextIdx]);
   }, [currentIdx, hasMultiple, onSelectProject]);
+
+  // Ensure automatic playback even on deep-linked arrival without prior gesture
+  useEffect(() => {
+    const vid = modalVideoRef.current;
+    if (!vid) return;
+    vid.muted = false;
+    vid.play().catch(() => {
+      vid.muted = true;
+      vid.play().catch(() => {
+        // Controls remain interactive if browser blocks all autoplay
+      });
+    });
+  }, [project.id]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -545,6 +535,7 @@ function CinemaLightbox({
             />
           ) : project.videoUrl ? (
             <video
+              ref={modalVideoRef}
               key={project.id}
               src={project.videoUrl}
               poster={project.posterImage}
@@ -572,11 +563,30 @@ function CinemaLightbox({
 }
 
 export default function WorkGrid() {
+  const router = useRouter();
   const gridRef = useRef<HTMLDivElement>(null);
   const [showAllLatest, setShowAllLatest] = useState(false);
-  const [activeLightbox, setActiveLightbox] = useState<FeaturedProjectItem | null>(null);
+  const [activeLightbox, setActiveLightbox] = useState<WorkVideoItem | null>(null);
+  const lastPlayParamRef = useRef<string | null>(null);
 
-  const visibleLatest = showAllLatest ? LATEST_REELS : LATEST_REELS.slice(0, 5);
+  const visibleLatest = showAllLatest ? LATEST_REELS : LATEST_REELS.slice(0, 6);
+
+  const handlePlayRequest = useCallback((playId: string) => {
+    if (lastPlayParamRef.current === playId) return;
+    const match = findWorkVideoById(playId);
+    if (match) {
+      lastPlayParamRef.current = playId;
+      setActiveLightbox(match);
+    }
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setActiveLightbox(null);
+    if (lastPlayParamRef.current) {
+      lastPlayParamRef.current = null;
+      router.replace('/work', { scroll: false });
+    }
+  }, [router]);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -627,23 +637,27 @@ export default function WorkGrid() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <PlayParamSync onPlayRequest={handlePlayRequest} />
+      </Suspense>
+
       <div
         ref={gridRef}
         className="w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 xl:gap-14 items-start"
       >
-        {/* LEFT COLUMN (~75%): Featured Asymmetric Editorial Frames */}
+        {/* LEFT COLUMN (~75%): Featured Asymmetric Editorial Frames (Horizontals + 2 Vertical Features) */}
         <div className="lg:col-span-9 min-w-0">
           <div className="mb-6 pb-3 border-b border-white/[0.08] flex items-center justify-between">
             <h2 className="text-sm sm:text-base font-heading font-semibold tracking-wide text-white">
               Featured
             </h2>
             <span className="text-[11px] uppercase tracking-[0.25em] text-text-muted font-body font-medium">
-              Selected Reels &amp; Campaigns
+              Selected Films &amp; Campaigns
             </span>
           </div>
 
-          <div className="flex flex-col gap-20 md:gap-28">
-            {/* Row 1: 4K Flagship Brand Film (16:9) */}
+          <div className="flex flex-col gap-20 md:gap-24">
+            {/* Row 1: 4K Flagship Brand Film (16:9 Horizontal) */}
             <div className="work-row">
               <FeaturedCard
                 item={FEATURED_ITEMS.limelight}
@@ -653,7 +667,7 @@ export default function WorkGrid() {
               />
             </div>
 
-            {/* Row 2: Staggered 60 / 40 asymmetric pair — Live Concert (16:9) + Vertical Sports Reel (4:5) */}
+            {/* Row 2: 60 / 40 asymmetric split — Live Concert Horizontal + Match Day Vertical #1 */}
             <div className="work-row grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
               <div className="md:col-span-7">
                 <FeaturedCard
@@ -673,17 +687,37 @@ export default function WorkGrid() {
               </div>
             </div>
 
-            {/* Row 3: Architectural Campaign Film (16:9) */}
+            {/* Row 3: Automotive Campaign Film (16:9 Horizontal) */}
             <div className="work-row">
               <FeaturedCard
-                item={FEATURED_ITEMS.arham}
+                item={FEATURED_ITEMS.citroen}
                 aspectRatio="16 / 9"
                 isLightboxOpen={Boolean(activeLightbox)}
                 onOpenLightbox={setActiveLightbox}
               />
             </div>
 
-            {/* Row 4: Typographic editorial break */}
+            {/* Row 4: Inverted 40 / 60 asymmetric split — Vader Pro 4K Vertical #2 + Viaa Showroom Horizontal */}
+            <div className="work-row grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
+              <div className="md:col-span-5">
+                <FeaturedCard
+                  item={FEATURED_ITEMS.vaderAditya}
+                  aspectRatio="4 / 5"
+                  isLightboxOpen={Boolean(activeLightbox)}
+                  onOpenLightbox={setActiveLightbox}
+                />
+              </div>
+              <div className="md:col-span-7">
+                <FeaturedCard
+                  item={FEATURED_ITEMS.viaaShowroom}
+                  aspectRatio="16 / 9"
+                  isLightboxOpen={Boolean(activeLightbox)}
+                  onOpenLightbox={setActiveLightbox}
+                />
+              </div>
+            </div>
+
+            {/* Row 5: Typographic editorial break */}
             <div className="work-row work-animate py-2 md:py-6 max-w-4xl">
               <p className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] leading-[1.2] tracking-[-0.02em]">
                 <span className="font-heading font-semibold text-text-muted">Bigflex</span>{' '}
@@ -702,37 +736,47 @@ export default function WorkGrid() {
               </a>
             </div>
 
-            {/* Row 5: Architectural & Luxury Retail Walkthrough (16:9 — formerly hero reel) */}
+            {/* Row 6: Documentary Brand Film (16:9 Horizontal) */}
             <div className="work-row">
               <FeaturedCard
-                item={FEATURED_ITEMS.showroom}
+                item={FEATURED_ITEMS.arham}
                 aspectRatio="16 / 9"
                 isLightboxOpen={Boolean(activeLightbox)}
                 onOpenLightbox={setActiveLightbox}
               />
             </div>
 
-            {/* Row 6: Inverted 40 / 60 asymmetric pair (empty upcoming video slots) */}
+            {/* Row 7: Dual 50 / 50 Horizontal Feature Pair — Reserve + Multipolitan */}
             <div className="work-row grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
-              <div className="md:col-span-5">
+              <div className="md:col-span-6">
                 <FeaturedCard
-                  item={FEATURED_ITEMS.motion}
-                  aspectRatio="1 / 1"
+                  item={FEATURED_ITEMS.reserve}
+                  aspectRatio="16 / 9"
                   isLightboxOpen={Boolean(activeLightbox)}
                   onOpenLightbox={setActiveLightbox}
                 />
               </div>
-              <div className="md:col-span-7">
+              <div className="md:col-span-6">
                 <FeaturedCard
-                  item={FEATURED_ITEMS.socialIdentity}
-                  aspectRatio="4 / 5"
+                  item={FEATURED_ITEMS.multipolitan}
+                  aspectRatio="16 / 9"
                   isLightboxOpen={Boolean(activeLightbox)}
                   onOpenLightbox={setActiveLightbox}
                 />
               </div>
             </div>
 
-            {/* Row 6: Closing full-width 16:9 YouTube Feature Slot */}
+            {/* Row 8: Full-Length Feature Documentary (16:9 Horizontal) */}
+            <div className="work-row">
+              <FeaturedCard
+                item={FEATURED_ITEMS.jarFeature}
+                aspectRatio="16 / 9"
+                isLightboxOpen={Boolean(activeLightbox)}
+                onOpenLightbox={setActiveLightbox}
+              />
+            </div>
+
+            {/* Row 9: Closing full-width 16:9 YouTube Feature Slot */}
             <div className="work-row">
               <FeaturedCard
                 item={FEATURED_ITEMS.youtubeFeature}
@@ -744,7 +788,7 @@ export default function WorkGrid() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN (~25%): Sticky Latest Vertical Video Feed (Kept Empty for Now) */}
+        {/* RIGHT COLUMN (~25%): Sticky Latest Vertical Reels Feed */}
         <aside className="lg:col-span-3 lg:sticky lg:top-24 min-w-0">
           <div className="mb-4 pb-2.5 border-b border-white/[0.08] flex items-center justify-between">
             <h2 className="text-sm sm:text-base font-heading font-semibold tracking-wide text-white">
@@ -754,27 +798,46 @@ export default function WorkGrid() {
           </div>
 
           {/* Desktop vertical feed */}
-          <div className="hidden lg:flex flex-col gap-3.5 xl:gap-4">
+          <div
+            data-lenis-prevent={showAllLatest ? true : undefined}
+            className={`hidden lg:flex flex-col gap-3.5 xl:gap-4 ${
+              showAllLatest ? 'lg:max-h-[calc(100vh-12.5rem)] lg:overflow-y-auto pr-1.5' : ''
+            }`}
+          >
             {visibleLatest.map((item) => (
-              <LatestFeedRow key={item.id} item={item} variant="sidebar" />
+              <LatestFeedRow
+                key={item.id}
+                item={item}
+                variant="sidebar"
+                isLightboxOpen={Boolean(activeLightbox)}
+                onOpenLightbox={setActiveLightbox}
+              />
             ))}
           </div>
 
           {/* Mobile / Tablet horizontal scroll row */}
           <div className="flex lg:hidden gap-4 overflow-x-auto pb-3 snap-x">
             {LATEST_REELS.map((item) => (
-              <LatestFeedRow key={item.id} item={item} variant="strip" />
+              <LatestFeedRow
+                key={item.id}
+                item={item}
+                variant="strip"
+                isLightboxOpen={Boolean(activeLightbox)}
+                onOpenLightbox={setActiveLightbox}
+              />
             ))}
           </div>
 
           {/* View More toggle */}
-          <button
-            type="button"
-            onClick={() => setShowAllLatest((prev) => !prev)}
-            className="hidden lg:flex mt-4 w-full py-2.5 px-4 rounded-sm border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-brand/50 items-center justify-center text-xs uppercase tracking-[0.2em] text-white/85 font-body font-medium transition-colors duration-200 cursor-pointer"
-          >
-            {showAllLatest ? 'Show Less' : 'View More'}
-          </button>
+          {LATEST_REELS.length > 6 ? (
+            <button
+              type="button"
+              onClick={() => setShowAllLatest((prev) => !prev)}
+              className="hidden lg:flex mt-4 w-full py-2.5 px-4 rounded-sm border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-brand/50 items-center justify-center text-xs uppercase tracking-[0.2em] text-white/85 font-body font-medium transition-colors duration-200 cursor-pointer"
+            >
+              {showAllLatest ? 'Show Less' : `View All ${LATEST_REELS.length} Reels`}
+            </button>
+          ) : null}
         </aside>
       </div>
 
@@ -782,7 +845,7 @@ export default function WorkGrid() {
       {activeLightbox ? (
         <CinemaLightbox
           project={activeLightbox}
-          onClose={() => setActiveLightbox(null)}
+          onClose={handleCloseLightbox}
           onSelectProject={setActiveLightbox}
         />
       ) : null}

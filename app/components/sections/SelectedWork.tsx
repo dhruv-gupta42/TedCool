@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Play, Volume2, VolumeX } from 'lucide-react';
-import { getFeaturedProjects, type Project } from '@/app/data/projects';
+import { SELECTED_WORK_SHORTS, type WorkVideoItem } from '@/app/data/workVideos';
 import { gsap, ScrollTrigger } from '@/app/lib/animations/gsapConfig';
 
 interface ShortItem {
@@ -15,44 +15,20 @@ interface ShortItem {
   category: string;
   thumbnail: string;
   videoUrl: string;
+  objectPosition?: string;
 }
 
-// 9:16 portrait-cropped thumbnails for each of the 8 featured Shorts
-const SHORT_THUMBNAILS: Record<string, string> = {
-  'project-01': 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-02': 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-03': 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-04': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-05': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-06': 'https://images.unsplash.com/photo-1533750516457-a7f11a37be4d?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-07': 'https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=900&h=1600&auto=format&fit=crop',
-  'project-08': 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=900&h=1600&auto=format&fit=crop',
-};
-
-// Hover preview video clips (replace with /videos/projects/short-01..08.mp4 or project.videoUrl anytime)
-const SHORT_VIDEOS: Record<string, string> = {
-  'project-01': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-  'project-02': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-  'project-03': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-  'project-04': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-  'project-05': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
-  'project-06': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
-  'project-07': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',
-  'project-08': 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-};
-
 function buildShorts(): ShortItem[] {
-  return getFeaturedProjects()
-    .slice(0, 8)
-    .map((p: Project, index: number) => ({
-      id: p.id,
-      indexLabel: String(index + 1).padStart(2, '0'),
-      title: p.title,
-      client: p.client,
-      category: p.category,
-      thumbnail: SHORT_THUMBNAILS[p.id] || p.coverImage,
-      videoUrl: p.videoUrl && p.videoUrl.trim() !== '' ? p.videoUrl : SHORT_VIDEOS[p.id] || '',
-    }));
+  return SELECTED_WORK_SHORTS.map((item: WorkVideoItem, index: number) => ({
+    id: item.id,
+    indexLabel: String(index + 1).padStart(2, '0'),
+    title: item.title,
+    client: item.client,
+    category: item.category,
+    thumbnail: item.posterImage || '',
+    videoUrl: item.videoUrl || '',
+    objectPosition: item.objectPosition,
+  }));
 }
 
 export default function SelectedWork() {
@@ -134,7 +110,7 @@ export default function SelectedWork() {
                 className="text-xs uppercase tracking-[0.3em] font-body font-medium"
                 style={{ color: '#737373' }}
               >
-                Featured Projects · Hover to Play
+                Vertical Reels · Hover to Preview · Click to Watch
               </span>
             </div>
             <h2
@@ -158,7 +134,7 @@ export default function SelectedWork() {
         </div>
       </div>
 
-      {/* Single-line Horizontal Scroll Track of 8 Vertical Cards */}
+      {/* Single-line Horizontal Scroll Track of Vertical Shorts Cards */}
       <div
         ref={containerRef}
         className="w-full overflow-hidden flex-1 flex items-center my-4"
@@ -241,6 +217,7 @@ function ShortCard({
   };
 
   const toggleMute = (e: React.MouseEvent) => {
+    e.preventDefault();
     e.stopPropagation();
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
@@ -249,110 +226,119 @@ function ShortCard({
     }
   };
 
-  const handleCardClick = () => {
-    if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) {
-      if (isActive) {
-        handleDeactivate();
-      } else {
-        onActivate();
-      }
-    }
-  };
-
   return (
     <article
-      className="group relative h-[54svh] md:h-[60svh] min-h-[320px] max-h-[520px] aspect-[9/16] shrink-0 rounded-2xl overflow-hidden bg-[#121212] ring-1 ring-white/10 hover:ring-brand/70 shadow-[0_18px_45px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1.5 cursor-pointer select-none"
-      tabIndex={0}
-      aria-label={`${short.title} by ${short.client} — hover or focus to play video`}
+      className="group relative h-[54svh] md:h-[60svh] min-h-[320px] max-h-[520px] aspect-[9/16] shrink-0 rounded-2xl overflow-hidden bg-[#121212] ring-1 ring-white/10 hover:ring-brand/70 shadow-[0_18px_45px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1.5 select-none"
       onMouseEnter={onActivate}
       onMouseLeave={handleDeactivate}
-      onFocus={onActivate}
-      onBlur={handleDeactivate}
-      onClick={handleCardClick}
     >
-      {/* Hover-to-play vertical video layer */}
-      {short.videoUrl ? (
-        <video
-          ref={videoRef}
-          src={short.videoUrl}
-          poster={short.thumbnail}
-          playsInline
-          muted={isMuted}
-          loop
-          preload="metadata"
-          onPlaying={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          onTimeUpdate={handleTimeUpdate}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      ) : null}
-
-      {/* Thumbnail picture layer — stays visible until the hovered video frame starts playing */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-300 ${
-          isActive && isPlaying ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
+      <Link
+        href={`/work?play=${short.id}`}
+        aria-label={`Watch ${short.title} by ${short.client} on the Work page`}
+        onFocus={onActivate}
+        onBlur={handleDeactivate}
+        className="block relative w-full h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
-        <Image
-          src={short.thumbnail}
-          alt={`${short.title} thumbnail`}
-          fill
-          sizes="(max-width: 768px) 60vw, 320px"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        {/* Hover-to-play vertical video layer */}
+        {short.videoUrl ? (
+          <video
+            ref={videoRef}
+            src={short.videoUrl}
+            poster={short.thumbnail}
+            playsInline
+            muted={isMuted}
+            loop
+            preload="none"
+            onPlaying={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onTimeUpdate={handleTimeUpdate}
+            className="absolute inset-0 w-full h-full object-cover"
+            style={short.objectPosition ? { objectPosition: short.objectPosition } : undefined}
+          />
+        ) : null}
+
+        {/* Thumbnail picture layer — stays visible until the hovered video frame starts playing */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ${
+            isActive && isPlaying ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        >
+          {short.thumbnail ? (
+            <Image
+              src={short.thumbnail}
+              alt={`${short.title} thumbnail`}
+              fill
+              sizes="(max-width: 768px) 60vw, 320px"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              style={short.objectPosition ? { objectPosition: short.objectPosition } : undefined}
+            />
+          ) : null}
+        </div>
+
+        {/* Subtle bottom gradient scrim for text legibility */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.88) 100%)',
+          }}
         />
-      </div>
 
-      {/* Subtle bottom gradient scrim for text legibility */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.85) 100%)',
-        }}
-      />
+        {/* Center Play Indicator (visible on thumbnail before video plays) */}
+        <div
+          className={`absolute inset-0 z-10 flex items-center justify-center pointer-events-none transition-all duration-300 ${
+            isActive && isPlaying ? 'opacity-0 scale-90' : 'opacity-100 scale-100'
+          }`}
+        >
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand/90 group-hover:border-brand">
+            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+          </div>
+        </div>
 
-      {/* Mute/Unmute toggle shown while hovering & playing */}
+        {/* Hover action pill */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-3 left-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+        >
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-[10px] font-body font-medium uppercase tracking-[0.16em] text-white/95">
+            <span>Open &amp; Play</span>
+            <ArrowUpRight className="w-3 h-3 text-brand-light" />
+          </span>
+        </div>
+
+        {/* Clean Bottom Title & Client */}
+        <div className="absolute bottom-0 left-0 right-0 z-10 p-4 pointer-events-none">
+          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-body font-medium uppercase tracking-[0.14em] text-white/70 mb-1">
+            <span className="text-brand font-semibold">{short.indexLabel}</span>
+            <span className="truncate">{short.client}</span>
+          </div>
+          <h3 className="text-sm sm:text-base lg:text-lg font-heading font-semibold text-white leading-tight line-clamp-2">
+            {short.title}
+          </h3>
+          <p className="mt-1 text-[11px] font-body text-white/60 truncate">{short.category}</p>
+        </div>
+
+        {/* Bottom Video Progress Bar */}
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/15 z-20 pointer-events-none">
+          <div
+            className="h-full bg-brand transition-[width] duration-150 ease-linear"
+            style={{ width: `${isActive && isPlaying ? progress : 0}%` }}
+          />
+        </div>
+      </Link>
+
+      {/* Mute/Unmute toggle shown while hovering & playing (sibling of Link so HTML stays valid) */}
       {isActive && isPlaying ? (
         <button
           type="button"
           onClick={toggleMute}
           aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/65 hover:bg-brand backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition-colors"
+          className="absolute top-3 right-3 z-30 w-8 h-8 rounded-full bg-black/65 hover:bg-brand backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
         >
           {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
         </button>
       ) : null}
-
-      {/* Center Play Indicator (visible on thumbnail before video plays) */}
-      <div
-        className={`absolute inset-0 z-10 flex items-center justify-center pointer-events-none transition-all duration-300 ${
-          isActive && isPlaying ? 'opacity-0 scale-90' : 'opacity-100 scale-100'
-        }`}
-      >
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand/90 group-hover:border-brand">
-          <Play className="w-5 h-5 text-white fill-white ml-0.5" />
-        </div>
-      </div>
-
-      {/* Clean Bottom Title & Client */}
-      <div className="absolute bottom-0 left-0 right-0 z-10 p-4 pointer-events-none">
-        <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-body font-medium uppercase tracking-[0.14em] text-white/70 mb-1">
-          <span className="text-brand font-semibold">{short.indexLabel}</span>
-          <span className="truncate">{short.client}</span>
-        </div>
-        <h3 className="text-sm sm:text-base lg:text-lg font-heading font-semibold text-white leading-tight line-clamp-2">
-          {short.title}
-        </h3>
-        <p className="mt-1 text-[11px] font-body text-white/60 truncate">{short.category}</p>
-      </div>
-
-      {/* Bottom Video Progress Bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/15 z-20 pointer-events-none">
-        <div
-          className="h-full bg-brand transition-[width] duration-150 ease-linear"
-          style={{ width: `${isActive && isPlaying ? progress : 0}%` }}
-        />
-      </div>
     </article>
   );
 }

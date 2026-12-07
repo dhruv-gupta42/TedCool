@@ -8,6 +8,8 @@ export interface Testimonial {
   metric: string;
   metricLabel: string;
   portrait?: string;
+  portraitPosition?: string;
+  brandLogo?: string;
   year?: string;
 }
 
@@ -22,6 +24,8 @@ export const testimonials: Testimonial[] = [
     service: 'Social Media Marketing',
     metric: '01 / 05',
     metricLabel: 'Brand Identity',
+    portrait: '/images/testimonials/akshay.jpg',
+    portraitPosition: '50% 24%',
   },
   {
     id: 'ishmeet-singh',
@@ -33,6 +37,8 @@ export const testimonials: Testimonial[] = [
     service: 'Influencer & Talent',
     metric: '02 / 05',
     metricLabel: 'Creator Growth',
+    portrait: '/images/testimonials/ishmeet.jpg',
+    portraitPosition: '50% 20%',
   },
   {
     id: 'yash-sharma',
@@ -44,6 +50,8 @@ export const testimonials: Testimonial[] = [
     service: 'Influencer & Talent',
     metric: '03 / 05',
     metricLabel: 'Brand Collaborations',
+    portrait: '/images/testimonials/yash.jpg',
+    portraitPosition: '50% 18%',
   },
   {
     id: 'ultrafitness-gym',
@@ -66,5 +74,6 @@ export const testimonials: Testimonial[] = [
     service: 'Campaign & Video Production',
     metric: '05 / 05',
     metricLabel: 'Launch Campaign',
+    brandLogo: '/images/brands/bigflex-white.png',
   },
 ];

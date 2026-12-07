@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import { ArrowRight } from 'lucide-react';
+import { HERO_VIDEO } from '@/app/data/workVideos';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -124,8 +125,8 @@ export default function Hero() {
         />
         <video
           ref={videoRef}
-          src="/videos/projects/edit-reel.mp4"
-          poster="/images/projects/edit-reel.jpg"
+          src={HERO_VIDEO.src}
+          poster={HERO_VIDEO.poster}
           autoPlay
           muted
           loop

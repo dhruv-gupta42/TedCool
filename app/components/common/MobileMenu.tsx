@@ -26,6 +26,24 @@ export default function MobileMenu({ isOpen, onClose, onServicesClick, pathname 
   useEffect(() => {
     if (!menuRef.current || !linksRef.current) return;
 
+    const lenis = (
+      window as unknown as { __lenis?: { stop?: () => void; start?: () => void } }
+    ).__lenis;
+
+    if (isOpen) {
+      lenis?.stop?.();
+    } else {
+      lenis?.start?.();
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isOpen && e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
     const ctx = gsap.context(() => {
       const links = linksRef.current?.querySelectorAll('.menu-link');
       const contactItems = linksRef.current?.querySelectorAll('.menu-contact');
@@ -33,47 +51,50 @@ export default function MobileMenu({ isOpen, onClose, onServicesClick, pathname 
       if (isOpen) {
         gsap.to(menuRef.current, {
           opacity: 1,
-          duration: 0.4,
+          duration: 0.35,
           ease: EASE.smooth,
-          onStart: () => {
-            if (menuRef.current) menuRef.current.style.pointerEvents = 'auto';
-          },
         });
 
         if (links) {
           gsap.fromTo(
             links,
-            { y: 60, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: EASE.smooth, delay: 0.2 }
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: EASE.smooth, delay: 0.1 }
           );
         }
 
         if (contactItems) {
           gsap.fromTo(
             contactItems,
-            { y: 30, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: EASE.smooth, delay: 0.5 }
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, stagger: 0.07, ease: EASE.smooth, delay: 0.3 }
           );
         }
       } else {
         gsap.to(menuRef.current, {
           opacity: 0,
-          duration: 0.3,
+          duration: 0.25,
           ease: EASE.smooth,
-          onComplete: () => {
-            if (menuRef.current) menuRef.current.style.pointerEvents = 'none';
-          },
         });
       }
     }, menuRef.current);
 
-    return () => ctx.revert();
-  }, [isOpen]);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      ctx.revert();
+    };
+  }, [isOpen, onClose]);
 
   return (
     <div
+      id="mobile-menu"
       ref={menuRef}
-      className="fixed inset-0 z-40 bg-background flex flex-col justify-center items-center opacity-0 pointer-events-none md:hidden"
+      role="dialog"
+      aria-modal={isOpen}
+      aria-hidden={!isOpen}
+      className={`fixed inset-0 z-[45] bg-background flex flex-col justify-center items-center opacity-0 md:hidden ${
+        isOpen ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
     >
       <div ref={linksRef} className="flex flex-col items-center gap-8">
         {menuLinks.map((link) =>

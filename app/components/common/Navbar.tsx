@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -48,10 +48,22 @@ export default function Navbar() {
     gsap.set(el, { y: 0, opacity: 1 });
   }, [pathname]);
 
+  const closeMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(false);
+    document.body.classList.remove('mobile-menu-open');
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.remove('mobile-menu-open');
+    return () => {
+      document.body.classList.remove('mobile-menu-open');
+    };
+  }, [pathname]);
+
   const handleServicesClick = (e: React.MouseEvent) => {
     e.preventDefault();
     if (pathname === '/') {
-      const lenis = (window as any).__lenis;
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: string, o?: { duration?: number }) => void } }).__lenis;
       if (lenis) {
         lenis.scrollTo('#services', { duration: 1.4 });
       } else {
@@ -63,14 +75,14 @@ export default function Navbar() {
     } else {
       router.push('/#services');
     }
-    setIsMobileMenuOpen(false);
+    closeMobileMenu();
   };
 
   const handleContactClick = (e: React.MouseEvent) => {
     e.preventDefault();
     const contactSection = document.getElementById('contact');
     if (contactSection) {
-      const lenis = (window as any).__lenis;
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: string, o?: { duration?: number }) => void } }).__lenis;
       if (lenis) {
         lenis.scrollTo('#contact', { duration: 1.4 });
       } else {
@@ -79,21 +91,19 @@ export default function Navbar() {
     } else {
       router.push('/#contact');
     }
-    setIsMobileMenuOpen(false);
+    closeMobileMenu();
   };
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-    if (!isMobileMenuOpen) {
-      document.body.classList.add('mobile-menu-open');
-    } else {
-      document.body.classList.remove('mobile-menu-open');
-    }
-  };
-
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    document.body.classList.remove('mobile-menu-open');
+    setIsMobileMenuOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        document.body.classList.add('mobile-menu-open');
+      } else {
+        document.body.classList.remove('mobile-menu-open');
+      }
+      return next;
+    });
   };
 
   return (
@@ -162,12 +172,15 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={toggleMobileMenu}
-          className="relative z-50 md:hidden flex flex-col items-end gap-1.5 p-2 cursor-pointer"
-          aria-label="Toggle menu"
+          className="relative z-50 md:hidden flex flex-col items-end gap-1.5 p-2 cursor-pointer pointer-events-auto"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           <span
-            className={`block h-[2px] bg-text-primary transition-all duration-300 ${isMobileMenuOpen ? 'w-6 rotate-45 translate-y-[5px]' : 'w-6'
+            className={`block h-[2px] bg-text-primary transition-all duration-300 ${isMobileMenuOpen ? 'w-6 rotate-45 translate-y-[8px]' : 'w-6'
               }`}
           />
           <span
@@ -175,7 +188,7 @@ export default function Navbar() {
               }`}
           />
           <span
-            className={`block h-[2px] bg-text-primary transition-all duration-300 ${isMobileMenuOpen ? 'w-6 -rotate-45 -translate-y-[5px]' : 'w-6'
+            className={`block h-[2px] bg-text-primary transition-all duration-300 ${isMobileMenuOpen ? 'w-6 -rotate-45 -translate-y-[8px]' : 'w-6'
               }`}
           />
         </button>
