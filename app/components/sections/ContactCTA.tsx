@@ -11,19 +11,19 @@ interface ContactCTAProps {
 }
 
 const SHOWCASE_IMAGES = [
-  'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1200&auto=format&fit=crop', // Post-Production & Motion Design
-  'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop', // Viral Social Campaign
-  'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop', // Cinematic Cinema Camera / Video Production
-  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop', // Creator / Influencer Visual
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop', // Editorial Fashion & Brand Culture
+  '/images/showcase/vader-duffel-film.jpg',
+  '/images/showcase/fitness-club-amber.jpg',
+  '/images/showcase/concert-kinetic-blur.jpg',
+  '/images/showcase/vader-blue-shoe.jpg',
+  '/images/showcase/vader-belt-motion.jpg',
 ];
 
 const SHOWCASE_ALTS = [
-  'Post-Production & Motion Design',
-  'Viral Social Campaign',
-  'Cinematic Video Production',
-  'Influencer Creative Strategy',
-  'Editorial Fashion & Talent Campaign',
+  'Vader Pro Film Contact Sheet Campaign',
+  'Tungsten Lit Athletic Studio Production',
+  'Live Concert Stage Energy & Photography',
+  'Vader Pro Footwear Commercial Shoot',
+  'Motion Blur Action Apparel Campaign',
 ];
 
 // Optional: Add video URLs here (e.g. ['/videos/reel-1.mp4', undefined, '/videos/reel-2.mp4', undefined, undefined])
@@ -39,7 +39,7 @@ const SHOWCASE_VIDEOS: (string | undefined)[] = [
 
 export default function ContactCTA({ headline, description, videos = SHOWCASE_VIDEOS }: ContactCTAProps = {}) {
   return (
-    <div id="contact" className="w-full scroll-mt-20">
+    <div id="contact" className="w-full scroll-mt-20 font-qurova">
       <FanCardContact
         headline={headline}
         title={headline ? undefined : "HAVE A PROJECT IN MIND?"}

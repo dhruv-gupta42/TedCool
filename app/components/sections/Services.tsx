@@ -181,9 +181,9 @@ export default function Services() {
                     className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12 pt-3 pb-4"
                   >
                     <div className="rounded-2xl md:rounded-3xl border border-white/10 bg-[#0d0d12]/80 backdrop-blur-xl p-6 sm:p-8 md:p-12 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-                        {/* LEFT: Description + Bullets + Tags (Cols 1-7) */}
-                        <div className="lg:col-span-7 flex flex-col justify-between">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+                        {/* LEFT: Description + Bullets + Tags (Cols 1-6) */}
+                        <div className="lg:col-span-6 flex flex-col justify-between">
                           <div>
                             <p className="text-base md:text-lg lg:text-xl text-text-secondary leading-relaxed mb-6 md:mb-8 font-body font-normal">
                               {service.description}
@@ -224,41 +224,45 @@ export default function Services() {
                           ) : null}
                         </div>
 
-                        {/* RIGHT: Visual Showcase Card / Brand Network (Cols 8-12) */}
-                        <div className="lg:col-span-5">
-                          <div className="bg-black/80 border border-white/10 rounded-xl p-6 md:p-8 shadow-2xl flex flex-col justify-between min-h-[280px] md:min-h-[340px]">
-                            {/* Card Header */}
-                            <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                              <span className="text-xs uppercase tracking-wider text-text-primary font-body font-medium">
-                                Brand &amp; Creator Network
-                              </span>
-                              <span className="text-[10px] uppercase tracking-widest text-text-muted font-body font-normal">
-                                Verified
-                              </span>
-                            </div>
-
-                            {/* 3x3 Brand Logos Grid */}
-                            <div className="grid grid-cols-3 gap-2.5 md:gap-3 mb-5">
-                              {service.brands.map((brand, bIndex) => (
+                        {/* RIGHT: Service Campaign Visuals (Cols 7-12) */}
+                        <div className="lg:col-span-6">
+                          {service.visuals?.length ? (
+                            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                              {service.visuals.map((visual) => (
                                 <div
-                                  key={bIndex}
-                                  className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 hover:border-brand/40 rounded-md p-3 md:p-3.5 flex items-center justify-center text-center transition-all duration-300 group"
+                                  key={visual.src}
+                                  className="group relative aspect-[4/4.8] sm:aspect-[3/4] rounded-xl md:rounded-2xl overflow-hidden border border-white/10 hover:border-brand/45 bg-black shadow-2xl transition-colors duration-300"
                                 >
-                                  <span className="font-heading font-semibold tracking-wider text-xs text-text-primary group-hover:text-brand transition-colors">
-                                    {brand}
-                                  </span>
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={visual.src}
+                                    alt={visual.alt}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                    style={
+                                      visual.objectPosition
+                                        ? { objectPosition: visual.objectPosition }
+                                        : undefined
+                                    }
+                                  />
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0"
+                                    style={{
+                                      background:
+                                        'linear-gradient(to top, rgba(8,8,8,0.82) 0%, rgba(8,8,8,0.14) 42%, transparent 100%)',
+                                    }}
+                                  />
+                                  <div className="pointer-events-none absolute bottom-2.5 sm:bottom-3.5 left-2.5 right-2.5 sm:left-4 sm:right-4 flex items-center justify-between gap-1.5 sm:gap-2">
+                                    <span className="text-[8.5px] sm:text-[11px] font-body font-medium uppercase tracking-[0.09em] sm:tracking-[0.18em] text-white/95 truncate">
+                                      {visual.label}
+                                    </span>
+                                    <span className="w-2 sm:w-3 h-[2px] bg-brand shrink-0" />
+                                  </div>
                                 </div>
                               ))}
                             </div>
-
-                            {/* Card Bottom: Metric Highlight */}
-                            <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                              <span className="text-text-muted font-body font-normal">Performance Benchmark</span>
-                              <span className="font-body font-medium text-brand">
-                                {service.metric} • {service.metricLabel}
-                              </span>
-                            </div>
-                          </div>
+                          ) : null}
                         </div>
                       </div>
                     </div>

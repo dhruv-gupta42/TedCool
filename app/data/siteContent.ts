@@ -7,7 +7,7 @@ export const siteConfig = {
 
 export const contactInfo = {
   email: 'hello@tedcoolmedia.com',
-  whatsapp: '919XXXXXXXXX',
+  whatsapp: '919619554836',
   whatsappMessage: 'Hello, I would like to discuss a project with Tedcool Media.',
   instagram: 'https://instagram.com/tedcoolmedia',
   youtube: 'https://youtube.com/@tedcoolmedia',

@@ -51,7 +51,7 @@ export default function Quote() {
     <section
       ref={sectionRef}
       id="quote"
-      className="relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2]"
+      className="relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2] font-qurova"
       style={{
         isolation: 'isolate',
         contain: 'layout paint',
@@ -112,14 +112,14 @@ export default function Quote() {
       >
         {/* Decorative quote mark */}
         <div className="quote-animate mb-6 md:mb-8 inline-flex items-center justify-center">
-          <span className="text-8xl md:text-[140px] font-heading font-black text-white/30 leading-none select-none">
+          <span className="text-8xl md:text-[140px] font-qurova font-black text-white/30 leading-none select-none">
             &ldquo;
           </span>
         </div>
 
         {/* Big quote statement */}
         <blockquote
-          className="quote-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white uppercase leading-[1.14] tracking-tight max-w-5xl mx-auto mb-12 md:mb-14 text-center select-none"
+          className="quote-animate text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-qurova font-black text-white uppercase leading-[1.14] tracking-tight max-w-5xl mx-auto mb-12 md:mb-14 text-center select-none"
           style={{ marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
         >
           A scroll lasts a second.
@@ -133,7 +133,7 @@ export default function Quote() {
         {/* Attribution with decorative line */}
         <div className="quote-animate flex items-center justify-center gap-4">
           <div className="quote-line h-8 w-[2px] bg-white origin-top" />
-          <span className="text-xs sm:text-sm md:text-base uppercase tracking-[0.35em] text-white/90 font-heading font-semibold drop-shadow-sm">
+          <span className="text-xs sm:text-sm md:text-base uppercase tracking-[0.35em] text-white/90 font-qurova font-semibold drop-shadow-sm">
             Tedcool Media <span className="text-white/60">✦</span> Brand Philosophy
           </span>
         </div>

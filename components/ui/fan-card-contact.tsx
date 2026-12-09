@@ -44,8 +44,8 @@ export type FanCardContactProps = Hero10Props
 const variantStyles = {
   standard: {
     section: 'py-20 sm:py-28',
-    title: 'text-3xl sm:text-5xl md:text-6xl font-heading font-bold uppercase tracking-tight',
-    description: 'max-w-xl text-base sm:text-lg leading-relaxed font-body font-normal text-text-secondary',
+    title: 'text-3xl sm:text-5xl md:text-6xl font-qurova font-bold uppercase tracking-tight',
+    description: 'max-w-xl text-base sm:text-lg leading-relaxed font-qurova font-normal text-text-secondary',
     header: 'gap-5',
     content: 'gap-8 sm:gap-10',
     fan: 'max-w-5xl',
@@ -53,8 +53,8 @@ const variantStyles = {
   },
   compact: {
     section: 'py-14 sm:py-20',
-    title: 'text-2xl sm:text-4xl md:text-5xl font-heading font-bold uppercase tracking-tight',
-    description: 'max-w-md text-sm sm:text-base leading-relaxed font-body font-normal text-text-secondary',
+    title: 'text-2xl sm:text-4xl md:text-5xl font-qurova font-bold uppercase tracking-tight',
+    description: 'max-w-md text-sm sm:text-base leading-relaxed font-qurova font-normal text-text-secondary',
     header: 'gap-4',
     content: 'gap-6 sm:gap-8',
     fan: 'max-w-4xl',
@@ -450,11 +450,11 @@ export function FanCardContact({
   }, [images, imageAlts, videos, media])
 
   const titleElement = headline ? (
-    <h1 className={cn('text-text-primary font-heading font-bold tracking-tight leading-[0.96]', vs.title)}>
+    <h1 className={cn('text-text-primary font-qurova font-bold tracking-tight leading-[0.96]', vs.title)}>
       {headline}
     </h1>
   ) : title ? (
-    <h1 className={cn('text-text-primary font-heading font-bold tracking-tight leading-[0.96]', vs.title)}>
+    <h1 className={cn('text-text-primary font-qurova font-bold tracking-tight leading-[0.96]', vs.title)}>
       <Balancer>{title}</Balancer>
       {(titleLine2Prefix || titleHighlight) && (
         <>
@@ -473,7 +473,7 @@ export function FanCardContact({
   ) : null
 
   const descriptionElement = description && (
-    <p className={cn('text-text-secondary leading-relaxed', vs.description)}>
+    <p className={cn('text-text-secondary leading-relaxed font-qurova', vs.description)}>
       <Balancer>{description}</Balancer>
     </p>
   )
@@ -481,10 +481,10 @@ export function FanCardContact({
   const ctasElement = (primaryCTA?.ctaEnabled || secondaryCTA?.ctaEnabled) && (
     ctaMode === 'pills' ? (
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
-        {primaryCTA?.ctaEnabled && <Cta cta={primaryCTA} />}
+        {primaryCTA?.ctaEnabled && <Cta cta={{ ...primaryCTA, className: cn('font-qurova', primaryCTA.className) }} />}
         {secondaryCTA?.ctaEnabled && (
           <Cta
-            cta={{ ...secondaryCTA, variant: secondaryCTA.variant ?? 'outline' }}
+            cta={{ ...secondaryCTA, variant: secondaryCTA.variant ?? 'outline', className: cn('font-qurova', secondaryCTA.className) }}
           />
         )}
       </div>
@@ -499,7 +499,7 @@ export function FanCardContact({
             className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#25D366] text-white hover:bg-[#25D366] hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(37,211,102,0.45)] cursor-pointer select-none"
           >
             <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#25D366] group-hover:text-white transition-colors duration-300 shrink-0" />
-            <span className="font-body font-medium text-sm sm:text-base tracking-wide uppercase">
+            <span className="font-qurova font-medium text-sm sm:text-base tracking-wide uppercase">
               WhatsApp
             </span>
             <ArrowUpRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0" />
@@ -513,7 +513,7 @@ export function FanCardContact({
             className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/[0.04] border border-white/15 hover:border-brand text-white hover:bg-brand hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(200,0,0,0.55)] cursor-pointer select-none"
           >
             <Mail className="w-6 h-6 sm:w-7 sm:h-7 text-brand group-hover:text-white transition-colors duration-300 shrink-0" />
-            <span className="font-body font-medium text-sm sm:text-base tracking-wide uppercase">
+            <span className="font-qurova font-medium text-sm sm:text-base tracking-wide uppercase">
               Email
             </span>
             <ArrowUpRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0" />
@@ -524,7 +524,7 @@ export function FanCardContact({
   )
 
   const socialProofElement = socialProof && (
-    <p className="text-text-muted text-xs font-body font-medium tracking-wider uppercase flex items-center gap-2">
+    <p className="text-text-muted text-xs font-qurova font-medium tracking-wider uppercase flex items-center gap-2">
       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
       {socialProof}
     </p>

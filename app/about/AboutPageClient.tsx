@@ -7,7 +7,7 @@ import { gsap, ScrollTrigger, EASE, DURATION } from '@/app/lib/animations/gsapCo
 import { aboutContent } from '@/app/data/siteContent';
 import ContactCTA from '@/app/components/sections/ContactCTA';
 import Quote from '@/app/components/sections/Quote';
-import { Camera, Film, Flame, Users, Handshake, Clapperboard, LucideIcon } from 'lucide-react';
+import { Flame, Users, Handshake, Clapperboard, LucideIcon } from 'lucide-react';
 
 interface ServiceIconMeta {
   Icon: LucideIcon;
@@ -250,34 +250,36 @@ export default function AboutPageClient() {
             </div>
           </div>
 
-          {/* Right: IMAGE PLACEHOLDER 1 */}
+          {/* Right: IMAGE 1 — Studio Culture & On-Location Direction */}
           <div className="lg:col-span-5 narrative-animate">
-            <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface-elevated border border-white/10 group shadow-2xl">
-              {/* Backdrop layout */}
-              <div className="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-950 flex flex-col justify-between p-8">
-                {/* Top Corner Meta */}
-                <div className="flex items-center justify-between text-xs font-body font-medium text-text-muted tracking-wider">
+            <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface-elevated border border-white/15 group shadow-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/showcase/bts-chandelier-gimbal.jpg"
+                alt="Tedcool Media cinematographer operating a gimbal on location"
+                className="absolute inset-0 w-full h-full object-cover object-[50%_30%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+
+              {/* Subtle moody studio vignette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(8,8,10,0.58) 0%, rgba(8,8,10,0.05) 30%, rgba(8,8,10,0.12) 65%, rgba(8,8,10,0.86) 100%)',
+                }}
+              />
+
+              {/* Frame overlays */}
+              <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8 pointer-events-none">
+                <div className="flex items-center justify-between text-xs font-body font-medium text-white/75 tracking-wider">
                   <span>01 / ARCHIVE</span>
                   <span className="text-brand">EST. 2017</span>
                 </div>
 
-                {/* Center Visual Graphic */}
-                <div className="flex flex-col items-center justify-center text-center my-auto py-8">
-                  <div className="w-16 h-16 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center text-brand mb-4 group-hover:scale-110 group-hover:border-brand/40 transition-all duration-500">
-                    <Camera className="w-7 h-7" />
-                  </div>
-                  <span className="text-sm uppercase tracking-[0.25em] font-heading font-semibold text-text-primary mb-2">
-                    Visual Storytelling
-                  </span>
-                  <p className="text-xs font-body font-normal text-text-muted max-w-[240px] leading-relaxed">
-                    Image Slot 01 • Studio Culture &amp; Creative Direction
-                  </p>
-                </div>
-
-                {/* Bottom Frame Details */}
-                <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-body font-medium text-text-secondary">
-                  <span>TEDCOOL MEDIA</span>
-                  <span className="text-text-muted font-normal">4:5 RATIO</span>
+                <div className="border-t border-white/15 pt-4 flex items-center justify-between text-xs font-body font-medium text-white/90">
+                  <span>TEDCOOL MEDIA · ON LOCATION</span>
+                  <span className="text-white/60 font-normal">STUDIO DIRECTION</span>
                 </div>
               </div>
 
@@ -285,7 +287,7 @@ export default function AboutPageClient() {
               <div className="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             </div>
             <p className="text-xs text-text-muted font-body font-normal tracking-wider mt-3 text-right">
-              Image: Studio &amp; Culture (4:5)
+              Behind the lens: Creative Direction &amp; Location Shoots
             </p>
           </div>
         </div>
@@ -363,34 +365,36 @@ export default function AboutPageClient() {
 
           {/* Grid: Image on Left + 3 Work Steps on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left: IMAGE PLACEHOLDER 2 */}
+            {/* Left: IMAGE 2 — Behind The Scenes Set Execution */}
             <div className="lg:col-span-5 work-animate order-2 lg:order-1">
-              <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface-elevated border border-white/10 group shadow-2xl">
-                {/* Backdrop layout */}
-                <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-black to-zinc-900 flex flex-col justify-between p-8">
-                  {/* Top Corner Meta */}
-                  <div className="flex items-center justify-between text-xs font-body font-medium text-text-muted tracking-wider">
+              <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface-elevated border border-white/15 group shadow-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/showcase/bts-gym-shoot.jpg"
+                  alt="Behind the scenes studio boxing ring production set"
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+
+                {/* Subtle moody studio vignette */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(8,8,10,0.58) 0%, rgba(8,8,10,0.04) 28%, rgba(8,8,10,0.08) 65%, rgba(8,8,10,0.88) 100%)',
+                  }}
+                />
+
+                {/* Frame overlays */}
+                <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8 pointer-events-none">
+                  <div className="flex items-center justify-between text-xs font-body font-medium text-white/75 tracking-wider">
                     <span>02 / PRODUCTION</span>
                     <span className="text-brand">CRAFT</span>
                   </div>
 
-                  {/* Center Visual Graphic */}
-                  <div className="flex flex-col items-center justify-center text-center my-auto py-8">
-                    <div className="w-16 h-16 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center text-brand mb-4 group-hover:scale-110 group-hover:border-brand/40 transition-all duration-500">
-                      <Film className="w-7 h-7" />
-                    </div>
-                    <span className="text-sm uppercase tracking-[0.25em] font-heading font-semibold text-text-primary mb-2">
-                      Creative Execution
-                    </span>
-                    <p className="text-xs font-body font-normal text-text-muted max-w-[240px] leading-relaxed">
-                      Image Slot 02 • Production, Sets &amp; Campaign Execution
-                    </p>
-                  </div>
-
-                  {/* Bottom Frame Details */}
-                  <div className="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-body font-medium text-text-secondary">
+                  <div className="border-t border-white/15 pt-4 flex items-center justify-between text-xs font-body font-medium text-white/90">
                     <span>THE WORK IN MOTION</span>
-                    <span className="text-text-muted font-normal">4:5 RATIO</span>
+                    <span className="text-white/60 font-normal">ON SET</span>
                   </div>
                 </div>
 
@@ -398,7 +402,7 @@ export default function AboutPageClient() {
                 <div className="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               </div>
               <p className="text-xs text-text-muted font-body font-normal tracking-wider mt-3">
-                Image: Production &amp; Execution (4:5)
+                Production &amp; Set Execution · Vader Pro Campaign
               </p>
             </div>
 

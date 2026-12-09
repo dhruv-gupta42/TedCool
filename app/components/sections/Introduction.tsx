@@ -166,13 +166,13 @@ export default function Introduction() {
 
                 <div>
                   <span className="text-xs uppercase tracking-widest text-brand font-body font-medium block mb-1">
-                    — TALENT ROSTER
+                    — Brand Collabs
                   </span>
                   <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-montserrat font-bold mb-1" style={{ color: '#0a0a0a' }}>
-                    45+
+                    300+
                   </div>
                   <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
-                    Exclusive digital creators
+                    Exclusive digital brands
                   </p>
                 </div>
 

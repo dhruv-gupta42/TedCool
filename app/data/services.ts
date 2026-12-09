@@ -1,3 +1,10 @@
+export interface ServiceVisual {
+  src: string;
+  alt: string;
+  label: string;
+  objectPosition?: string;
+}
+
 export interface Service {
   id: string;
   number: string;
@@ -7,6 +14,7 @@ export interface Service {
   bullets: string[];
   trustLine?: string;
   brands: string[];
+  visuals: ServiceVisual[];
   metric: string;
   metricLabel: string;
 }
@@ -27,6 +35,20 @@ export const services: Service[] = [
     ],
     trustLine: 'Trusted by 150+ brands, from local gyms to HYROX.',
     brands: ['HYROX', 'SPOTIFY', 'NETFLIX', 'ONEPLUS', 'ZOMATO', 'SWIGGY', 'BOAT', 'PUMA', 'AMAZON'],
+    visuals: [
+      {
+        src: '/images/showcase/vader-duffel-portrait.jpg',
+        alt: 'Vader Pro studio social campaign portrait',
+        label: 'Brand Identity',
+        objectPosition: '50% 18%',
+      },
+      {
+        src: '/images/showcase/promo-video-production.jpg',
+        alt: 'Tedcool Media camera viewfinder production visual',
+        label: 'Social Creative',
+        objectPosition: '50% 45%',
+      },
+    ],
     metric: '150+',
     metricLabel: 'Brands Trusted Worldwide',
   },
@@ -45,6 +67,20 @@ export const services: Service[] = [
     ],
     trustLine: 'Brands, creators and events: one team, end to end.',
     brands: ['HYROX', 'BMW', 'HEINEKEN', 'TATA', 'SONY MUSIC', "LEVI'S", 'PEPSI', 'MAHINDRA', 'AIRTEL'],
+    visuals: [
+      {
+        src: '/images/showcase/bts-chandelier-gimbal.jpg',
+        alt: 'Cinema gimbal operator filming luxury chandelier interior',
+        label: 'On Location',
+        objectPosition: '50% 30%',
+      },
+      {
+        src: '/images/showcase/vader-belt-clean.jpg',
+        alt: 'High-shutter commercial motion photography frame',
+        label: 'Studio Frame',
+        objectPosition: '50% 14%',
+      },
+    ],
     metric: '4K/6K',
     metricLabel: 'Master Commercial & Event Deliveries',
   },
@@ -62,6 +98,20 @@ export const services: Service[] = [
       "Clear monthly reports. You'll see what you spent, what came back and what we're improving next.",
     ],
     brands: ['HYROX', 'BEASTLIFE', 'FAST&UP', 'STAYVISTA', 'ULTRAHUMAN', 'PHILIPS', 'SWISS MILITARY', 'WESTSIDE', 'CRED'],
+    visuals: [
+      {
+        src: '/images/showcase/wpbl-bigflex-ad.jpg',
+        alt: 'BigFlex performance sports campaign creative',
+        label: 'Paid Social',
+        objectPosition: '50% 25%',
+      },
+      {
+        src: '/images/showcase/vader-blue-shoe.jpg',
+        alt: 'Vader Pro footwear conversion ad visual',
+        label: 'Product Hero',
+        objectPosition: '50% 6%',
+      },
+    ],
     metric: '3.8x',
     metricLabel: 'Average Campaign ROAS',
   },
@@ -80,6 +130,20 @@ export const services: Service[] = [
     ],
     trustLine: '45+ exclusive creators. 150+ brands. One team connecting them.',
     brands: ['AJIO', 'MTN DEW', 'URBAN CO.', 'LICIOUS', 'BBNOW', 'ASIAN PAINTS', 'ONEPLUS', 'IKEA', 'CENTRUM'],
+    visuals: [
+      {
+        src: '/images/showcase/fitness-club-amber.jpg',
+        alt: 'Athlete creator collaboration under warm studio tungsten lighting',
+        label: 'Creator Shoot',
+        objectPosition: '50% 20%',
+      },
+      {
+        src: '/images/showcase/vader-hood-profile.jpg',
+        alt: 'Talent lookbook campaign profile frame',
+        label: 'Talent Roster',
+        objectPosition: '50% 22%',
+      },
+    ],
     metric: '45+',
     metricLabel: 'Exclusive Creators & 150+ Brands',
   },
