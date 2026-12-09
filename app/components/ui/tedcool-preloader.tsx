@@ -1,14 +1,13 @@
 "use client"
 
-// Tedcool Preloader — dynamic kinetic sunrise preloader for Tedcool Media.
-// The Tedcool Media wordmark reveals smoothly over a rising crimson sun while
-// a percentage counter climbs inside it. At 100% the sun pulses with expanding
-// rings and smoothly floods the screen in brand crimson before handing off to
-// the SwirlTransition page reveal.
+// Tedcool Preloader — GSAP SVG handwriting preloader for Tedcool Media.
+// Every letter of the "tedcool media" wordmark is written onto the crimson canvas
+// via GSAP strokeDashoffset path animations over exact glyph vector contours,
+// before smoothly lifting out to hand off to the SwirlTransition reveal.
 
 import * as React from "react"
-import Image from "next/image"
 import { gsap } from "@/app/lib/animations/gsapConfig"
+import { LOGO_VIEWBOX, TEDCOOL_LOGO_GLYPHS } from "@/app/components/ui/tedcoolLogoPaths"
 
 export interface PreloaderPalette {
   /** Paper behind everything. */
@@ -25,7 +24,7 @@ export interface PreloaderPalette {
 export type AmourPalette = PreloaderPalette
 
 export interface TedcoolPreloaderProps {
-  /** Content revealed once the sun has swallowed the screen. Ignored while `loop` is set. */
+  /** Content revealed once the preloader lifts. Ignored while `loop` is set. */
   children?: React.ReactNode
   /** Run forever as a showcase: children are never revealed, onComplete never fires. */
   loop?: boolean
@@ -34,21 +33,21 @@ export interface TedcoolPreloaderProps {
    * simulated load over `durationMs`.
    */
   progress?: number
-  /** Length of the simulated load. Defaults to 4200ms. */
+  /** Length of the SVG letter-writing animation in ms. Defaults to 2000ms. */
   durationMs?: number
-  /** Logo image source displayed above the rising sun. */
+  /** @deprecated Kept for backwards compatibility; preloader now renders inline vector paths. */
   logoSrc?: string
-  /** Accessible alt text for the logo. */
+  /** Accessible label for the logo. */
   logoAlt?: string
-  /** Line set inside the sun. */
+  /** @deprecated Kept for backwards compatibility. */
   caption?: string
   /** Colour overrides, merged over the defaults. */
   palette?: Partial<PreloaderPalette>
   /** How strongly the logo responds to pointer movement. 0 keeps it still. */
   sway?: number
-  /** Show the percentage inside the sun while loading. Defaults to true. */
+  /** @deprecated Kept for backwards compatibility. */
   counter?: boolean
-  /** Face for the caption. The default stack never fetches anything. */
+  /** Face for captions. */
   fontFamily?: string
   /** Root height. A definite length, never a percentage. */
   height?: string
@@ -78,22 +77,6 @@ const DEFAULT_PALETTE: PreloaderPalette = {
 const SERIF_STACK = "var(--font-inter), -apple-system, sans-serif"
 const MONO_STACK = "var(--font-inter), -apple-system, sans-serif"
 
-// Single-stroke glyph paths for the sun's percentage counter (0-9 and %).
-const COUNTER_GLYPHS: { [ch: string]: [number, string[]] } = {
-  " ": [44, []],
-  "0": [70, ["M35 12 C50 12 58 28 58 50 C58 72 50 88 35 88 C20 88 12 72 12 50 C12 28 20 12 35 12 Z"]],
-  "1": [50, ["M14 27 L31 12 V88"]],
-  "2": [68, ["M14 28 C16 18 24 12 34 12 C46 12 56 20 56 32 C56 46 44 56 14 88 H58"]],
-  "3": [66, ["M14 20 C20 14 27 12 34 12 C46 12 54 20 54 30 C54 42 44 48 30 48 C46 48 56 56 56 68 C56 80 46 88 32 88 C24 88 16 84 12 78"]],
-  "4": [70, ["M45 88 V12 L12 64 H60"]],
-  "5": [66, ["M54 12 H21 L17 46 C22 42 28 40 34 40 C48 40 56 50 56 64 C56 78 46 88 32 88 C24 88 16 84 12 78"]],
-  "6": [68, ["M52 16 C46 13 41 12 36 12 C20 12 12 30 12 54 C12 76 22 88 36 88 C48 88 56 80 56 66 C56 52 48 44 36 44 C24 44 14 52 12 60"]],
-  "7": [66, ["M12 12 H56 L26 88"]],
-  "8": [66, ["M33 48 C20 48 14 40 14 30 C14 20 22 12 33 12 C44 12 52 20 52 30 C52 40 46 48 33 48 C18 48 12 58 12 68 C12 80 22 88 33 88 C44 88 54 80 54 68 C54 58 48 48 33 48 Z"]],
-  "9": [68, ["M56 40 C54 50 46 56 34 56 C20 56 12 46 12 34 C12 20 22 12 34 12 C48 12 56 24 56 44 C56 70 46 88 30 88 C24 88 18 86 14 82"]],
-  "%": [74, ["M60 14 L14 86", "M18 18 V21", "M56 79 V82"]],
-}
-
 const clamp01 = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x)
 
 export function amrSimulated(t: number) {
@@ -103,72 +86,6 @@ export function amrSimulated(t: number) {
 
 export function amrCounter(v: number) {
   return String(Math.round(Math.min(100, Math.max(0, v)))) + "%"
-}
-
-function transformPath(d: string, scale: number, tx: number, ty: number) {
-  const tokens = d.match(/[MLHVCZ]|-?\d*\.?\d+/g) || []
-  let out = ""
-  let cmd = ""
-  let x = 0
-  let y = 0
-  const put = (px: number, py: number) => {
-    x = px
-    y = py
-    return (scale * px + tx).toFixed(1) + " " + (scale * py + ty).toFixed(1)
-  }
-  let i = 0
-  while (i < tokens.length) {
-    const t = tokens[i]
-    if (/[MLHVCZ]/.test(t)) {
-      cmd = t
-      i++
-      if (t === "Z") out += "Z"
-      continue
-    }
-    const num = (k: number) => parseFloat(tokens[i + k])
-    if (cmd === "M" || cmd === "L") {
-      out += (out ? " " : "") + (cmd === "M" ? "M" : "L") + put(num(0), num(1))
-      if (cmd === "M") cmd = "L"
-      i += 2
-    } else if (cmd === "H") {
-      out += " L" + put(num(0), y)
-      i += 1
-    } else if (cmd === "V") {
-      out += " L" + put(x, num(0))
-      i += 1
-    } else if (cmd === "C") {
-      const a = put(num(0), num(1))
-      const b = put(num(2), num(3))
-      out += " C" + a + " " + b + " " + put(num(4), num(5))
-      i += 6
-    } else {
-      i++
-    }
-  }
-  return out
-}
-
-export function amrLine(text: string, cx: number, cy: number, size: number) {
-  const s = size / 76
-  const glyphs = Array.from(text).map((ch) => COUNTER_GLYPHS[ch] ?? COUNTER_GLYPHS[" "])
-  const width = glyphs.reduce((sum, g) => sum + g[0], 0) * s
-  let x = cx - width / 2
-  let d = ""
-  for (const g of glyphs) {
-    for (const stroke of g[1]) d += (d ? " " : "") + transformPath(stroke, s, x, cy - 50 * s)
-    x += g[0] * s
-  }
-  return { d, width }
-}
-
-function computeSunGeometry(W: number, H: number) {
-  const F = Math.min(H * 0.90, Math.max(W * 1.35, 260))
-  const R = Math.min(F * 0.58, W * (H > W * 1.1 ? 0.64 : 0.44))
-  const cx = W / 2
-  const cy = H + R * 0.02
-  const stroke = Math.max(2, F * 0.03)
-  const corner = Math.hypot(Math.max(cx, W - cx), cy)
-  return { cx, cy, R, F, stroke, cover: (corner / R) * 1.04 }
 }
 
 // ---- styles -------------------------------------------------------------------
@@ -206,16 +123,6 @@ const AMR_CSS = `
 .amr-gate:focus-visible .amr-frame { box-shadow: inset 0 0 0 2px var(--amr-ink); }
 .amr-frame { position: absolute; inset: 0; pointer-events: none; }
 
-.amr-stage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  display: block;
-  overflow: visible;
-  will-change: transform;
-}
 .amr-blush {
   position: absolute;
   inset: 0;
@@ -223,7 +130,7 @@ const AMR_CSS = `
   background: transparent;
 }
 
-/* ---- tedcool media logo ---- */
+/* ---- tedcool media vector wordmark ---- */
 .amr-logo-stage {
   position: absolute;
   inset: 0;
@@ -251,65 +158,12 @@ const AMR_CSS = `
   transform-origin: center center;
   will-change: transform;
 }
-.amr-logo-img {
+.amr-logo-svg {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
+  overflow: visible;
   user-select: none;
-  -webkit-user-drag: none;
-}
-.amr-logo-ghost {
-  opacity: 0.24;
-}
-.amr-logo-fill {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 100% 0 0);
-  will-change: clip-path, opacity;
-}
-
-/* ---- the sun ---- */
-.amr-rise {
-  transform: translateY(calc((1 - var(--amr-rise)) * var(--amr-r) * 1.04));
-  will-change: transform;
-}
-.amr-sun-scale {
-  transform: scale(1);
-  transform-origin: center center;
-  will-change: transform;
-}
-.amr-root[data-phase="bloom"] .amr-sun-scale { animation: amr-swell 0.75s cubic-bezier(0.3, 1.6, 0.4, 1) 0.05s; }
-.amr-sun { transition: filter 0.4s ease; }
-.amr-gate:hover .amr-sun { filter: brightness(1.04) saturate(1.05); }
-.amr-ring {
-  fill: none;
-  stroke: var(--amr-sun);
-  opacity: 0;
-}
-.amr-root[data-phase="bloom"] .amr-ring {
-  animation: amr-ring 1.6s cubic-bezier(0.15, 0.6, 0.3, 1) both;
-}
-.amr-ring-2 { animation-delay: 0.18s !important; }
-.amr-ring-3 { animation-delay: 0.36s !important; }
-
-/* ---- inside the sun ---- */
-.amr-count {
-  fill: none;
-  stroke: var(--amr-glow);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.amr-caption {
-  fill: var(--amr-glow);
-  font-family: var(--amr-serif);
-  font-style: normal;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 500;
-  opacity: 0.88;
 }
 
 .amr-sr {
@@ -321,29 +175,19 @@ const AMR_CSS = `
   white-space: nowrap;
 }
 
-@keyframes amr-swell {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.045); }
-  100% { transform: scale(1); }
-}
 @keyframes amr-logo-pop {
   0% { transform: scale(1); }
   40% { transform: scale(1.045); }
   100% { transform: scale(1); }
 }
-@keyframes amr-ring {
-  0% { opacity: 0; transform: scale(1); }
-  12% { opacity: 0.5; }
-  100% { opacity: 0; transform: scale(1.5); }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .amr-rise { transform: none; }
-  .amr-root[data-phase="bloom"] .amr-sun-scale,
-  .amr-root[data-phase="bloom"] .amr-ring,
   .amr-root[data-phase="bloom"] .amr-logo-bloom { animation: none; }
-  .amr-sun-scale, .amr-count, .amr-logo-stage { transition: opacity 0.4s ease; }
-  .amr-logo-fill { clip-path: inset(0 0 0 0) !important; }
+  .amr-logo-stage { transition: opacity 0.4s ease; }
+  .amr-mask-stroke {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
 `
 
@@ -352,15 +196,12 @@ const AMR_CSS = `
 type Phase = "load" | "bloom" | "lift" | "set" | "done"
 
 const BLOOM_MS = 380
-const SET_MS = 900
-const INTRO_MS = 500
 
 export default function TedcoolPreloader({
   children,
   loop = false,
   progress,
-  durationMs = 1500,
-  logoSrc = "/images/tedcool-logo-white.png",
+  durationMs = 2000,
   logoAlt = "Tedcool Media",
   palette,
   sway = 1,
@@ -374,23 +215,21 @@ export default function TedcoolPreloader({
   const [cycle, setCycle] = React.useState(0)
   const [size, setSize] = React.useState({ w: 1280, h: 800 })
 
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
   const rootRef = React.useRef<HTMLDivElement>(null)
   const logoWrapRef = React.useRef<HTMLDivElement>(null)
   const logoInnerRef = React.useRef<HTMLDivElement>(null)
-  const logoFillRef = React.useRef<HTMLImageElement>(null)
+  const strokeRefs = React.useRef<(SVGPathElement | null)[][]>([])
+  const writeTlRef = React.useRef<gsap.core.Timeline | null>(null)
+
   const pointerRef = React.useRef<{ nx: number; ny: number } | null>(null)
   const tiltRef = React.useRef({ x: 0, y: 0, vx: 0, vy: 0 })
   const shownRef = React.useRef(0)
-  const rushRef = React.useRef(false)
   const progressRef = React.useRef(progress)
   const onCompleteRef = React.useRef(onComplete)
 
   const colors = { ...DEFAULT_PALETTE, ...palette }
   const W = size.w
-  const H = size.h
-
-  const layout = React.useMemo(() => computeSunGeometry(W, H), [W, H])
-  const R = layout.R
 
   React.useEffect(() => {
     progressRef.current = progress
@@ -399,7 +238,7 @@ export default function TedcoolPreloader({
 
   const logoWidth = Math.round(Math.min(W * 0.72, 520))
 
-  // ---- size off the box ------------------------------------------------------------
+  // ---- measure viewport root ------------------------------------------------------
   React.useEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -414,85 +253,172 @@ export default function TedcoolPreloader({
     return () => ro.disconnect()
   }, [])
 
-  // ---- paint: reveal logo cleanly from progress 0..1 -------------------------------
-  const paint = React.useCallback((p: number) => {
-    const clamped = clamp01(p)
-    shownRef.current = clamped
-    const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
-    const fillEl = logoFillRef.current
-    if (fillEl) {
-      if (still) {
-        fillEl.style.clipPath = "inset(0 0 0 0)"
-        fillEl.style.opacity = (0.25 + clamped * 0.75).toFixed(3)
-      } else {
-        const rightInset = ((1 - clamped) * 100).toFixed(2)
-        fillEl.style.clipPath = `inset(0 ${rightInset}% 0 0)`
-        fillEl.style.opacity = clamped > 0.005 ? "1" : "0"
+  // ---- GSAP SVG path letter-writing animation -------------------------------------
+  React.useEffect(() => {
+    if (phase !== "load") return
+
+    const still =
+      typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    const allStrokes: { el: SVGPathElement; at: number; dur: number; len: number }[] = []
+    TEDCOOL_LOGO_GLYPHS.forEach((glyph, gi) => {
+      glyph.strokes.forEach((stroke, si) => {
+        const el = strokeRefs.current[gi]?.[si]
+        if (!el) return
+        let len = 100
+        try {
+          len = Math.max(1, el.getTotalLength())
+        } catch {
+          len = 100
+        }
+        allStrokes.push({ el, at: stroke.at, dur: stroke.dur, len })
+      })
+    })
+
+    if (still) {
+      for (const s of allStrokes) {
+        gsap.set(s.el, { opacity: 1, strokeDasharray: `${s.len} ${s.len}`, strokeDashoffset: 0 })
       }
+      shownRef.current = 1
+      const raf = requestAnimationFrame(() => {
+        setPct(100)
+        setPhase("bloom")
+      })
+      return () => cancelAnimationFrame(raf)
     }
-  }, [])
 
-  React.useEffect(() => {
-    paint(shownRef.current)
-  }, [layout, paint])
-
-  // ---- load and set: drive logo reveal from progress -------------------
-  React.useEffect(() => {
-    if (phase !== "load" && phase !== "set") return
-    let raf = 0
-    let shown = phase === "load" ? 0 : 1
-    let last = performance.now()
-    const start = last
-    const intro = cycle === 0 && phase === "load"
+    const totalSec = Math.max(0.5, durationMs / 1000)
+    const controlled = progressRef.current !== undefined
     let lastPct = -1
-    rushRef.current = false
 
-    const tick = (now: number) => {
-      const dt = Math.min(64, now - last)
-      last = now
-      if (phase === "set") {
-        shown = 1 - clamp01((now - start) / SET_MS)
-        shown = shown * shown * (3 - 2 * shown)
-      } else {
-        const external = progressRef.current
-        let target =
-          external !== undefined ? clamp01(external / 100) : amrSimulated((now - start) / Math.max(400, durationMs))
-        if (rushRef.current) target = 1
-        const rate = rushRef.current ? 0.14 : external !== undefined ? 0.1 : 1
-        shown += (target - shown) * Math.min(1, rate * (dt / 16.7))
-        if (target - shown < 0.002) shown = target
-      }
-      paint(shown)
-      const enter = intro ? clamp01((now - start) / INTRO_MS) : 1
-      const next = Math.round(shown * 100)
+    // Reset container transforms in case we are starting a new showcase loop cycle
+    if (logoWrapRef.current) {
+      gsap.set(logoWrapRef.current, { opacity: 1, y: 0, scale: 1 })
+    }
+
+    for (const s of allStrokes) {
+      gsap.set(s.el, {
+        opacity: 0,
+        strokeDasharray: `${s.len} ${s.len}`,
+        strokeDashoffset: s.len,
+      })
+    }
+
+    const syncProgress = (p: number) => {
+      const clamped = clamp01(p)
+      shownRef.current = clamped
+      const next = Math.round(clamped * 100)
       if (next !== lastPct) {
         lastPct = next
         setPct(next)
       }
-      if (phase === "load" && shown >= 1 && enter >= 1) {
-        setPct(100)
-        setPhase("bloom")
-        return
-      }
-      if (phase === "set" && shown <= 0) {
-        setCycle((c) => c + 1)
-        setPhase("load")
-        return
-      }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [phase, cycle, durationMs, paint])
 
-  // ---- automatic flow between phases --------------------------------------------------
+    const tl = gsap.timeline({
+      paused: controlled,
+      onUpdate: () => {
+        if (!controlled) syncProgress(tl.progress())
+      },
+      onComplete: () => {
+        if (!controlled) {
+          syncProgress(1)
+          setPhase("bloom")
+        }
+      },
+    })
+
+    for (const s of allStrokes) {
+      const startAt = s.at * totalSec
+      const dur = s.dur * totalSec
+      tl.set(s.el, { opacity: 1 }, startAt)
+      tl.to(
+        s.el,
+        {
+          strokeDashoffset: 0,
+          duration: dur,
+          ease: "power2.inOut",
+        },
+        startAt
+      )
+    }
+
+    writeTlRef.current = tl
+
+    if (controlled && progressRef.current !== undefined) {
+      const target = clamp01(progressRef.current / 100)
+      tl.progress(target)
+      syncProgress(target)
+      if (target >= 1) setPhase("bloom")
+    }
+
+    return () => {
+      tl.kill()
+      if (writeTlRef.current === tl) writeTlRef.current = null
+    }
+  }, [phase, cycle, durationMs])
+
+  // ---- sync controlled progress prop onto the GSAP timeline -----------------------
+  React.useEffect(() => {
+    if (phase !== "load" || progress === undefined) return
+    const tl = writeTlRef.current
+    if (!tl) return
+
+    const target = clamp01(progress / 100)
+    const tween = gsap.to(tl, {
+      progress: target,
+      duration: 0.24,
+      ease: "power2.out",
+      overwrite: true,
+      onUpdate: () => {
+        const p = tl.progress()
+        shownRef.current = p
+        setPct(Math.round(p * 100))
+      },
+      onComplete: () => {
+        if (target >= 1) {
+          shownRef.current = 1
+          setPct(100)
+          setPhase("bloom")
+        }
+      },
+    })
+
+    return () => {
+      tween.kill()
+    }
+  }, [progress, phase])
+
+  // ---- bloom, reset (loop), and lift handoff phases -------------------------------
   React.useEffect(() => {
     if (phase === "bloom") {
       const t = setTimeout(() => setPhase(loop ? "set" : "lift"), BLOOM_MS)
       return () => clearTimeout(t)
     }
+
+    if (phase === "set") {
+      const logoEl = logoWrapRef.current
+      if (!logoEl) {
+        setCycle((c) => c + 1)
+        setPhase("load")
+        return
+      }
+      const tl = gsap.timeline({
+        onComplete: () => {
+          shownRef.current = 0
+          setPct(0)
+          setCycle((c) => c + 1)
+          setPhase("load")
+        },
+      })
+      tl.to(logoEl, { opacity: 0, scale: 0.96, duration: 0.45, ease: "power2.inOut" })
+      return () => {
+        tl.kill()
+      }
+    }
+
     if (phase === "lift") {
-      const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+      const still =
+        typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
       if (still) {
         const rafId = requestAnimationFrame(() => {
           setPhase("done")
@@ -523,10 +449,11 @@ export default function TedcoolPreloader({
     }
   }, [phase, loop])
 
-  // ---- subtle pointer parallax + vertical reveal settle on the logo ------------------
+  // ---- subtle pointer parallax on the wordmark ------------------------------------
   React.useEffect(() => {
     if (phase !== "load" && phase !== "bloom") return
-    const still = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+    const still =
+      typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
     if (still) return
 
     let raf = 0
@@ -550,9 +477,9 @@ export default function TedcoolPreloader({
       if (el) {
         const p = shownRef.current
         const ease = 1 - Math.pow(1 - p, 3)
-        const liftY = (1 - ease) * 14
-        const scale = 0.96 + ease * 0.04
-        const rot = (t.x / 14) * 1.4
+        const liftY = (1 - ease) * 10
+        const scale = 0.97 + ease * 0.03
+        const rot = (t.x / 14) * 1.2
         el.style.transform = `translate3d(${t.x.toFixed(2)}px, ${(t.y + liftY).toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`
       }
 
@@ -564,8 +491,11 @@ export default function TedcoolPreloader({
   }, [phase, sway])
 
   const onActivate = () => {
-    if (phase === "load") rushRef.current = true
-    else if (phase === "bloom") setPhase(loop ? "set" : "lift")
+    if (phase === "load") {
+      writeTlRef.current?.timeScale(3.5)
+    } else if (phase === "bloom") {
+      setPhase(loop ? "set" : "lift")
+    }
   }
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -590,9 +520,6 @@ export default function TedcoolPreloader({
       style={
         {
           height,
-          "--amr-rise": 0,
-          "--amr-r": R.toFixed(1) + "px",
-          "--amr-cover": layout.cover.toFixed(3),
           "--amr-paper": colors.paper,
           "--amr-ink": colors.ink,
           "--amr-glow": colors.glow,
@@ -631,38 +558,59 @@ export default function TedcoolPreloader({
         >
           <div className="amr-blush" />
 
-          <div
-            ref={logoWrapRef}
-            className="amr-logo-stage"
-          >
+          <div ref={logoWrapRef} className="amr-logo-stage">
             <div className="amr-logo-bloom">
-              <div
-                ref={logoInnerRef}
-                className="amr-logo-inner"
-                style={{ width: `${logoWidth}px` }}
-              >
-                <Image
-                  src={logoSrc}
-                  alt={logoAlt}
-                  width={684}
-                  height={244}
-                  priority
-                  unoptimized
-                  draggable={false}
-                  className="amr-logo-img amr-logo-ghost"
-                />
-                <Image
-                  ref={logoFillRef}
-                  src={logoSrc}
-                  alt=""
-                  aria-hidden="true"
-                  width={684}
-                  height={244}
-                  priority
-                  unoptimized
-                  draggable={false}
-                  className="amr-logo-img amr-logo-fill"
-                />
+              <div ref={logoInnerRef} className="amr-logo-inner" style={{ width: `${logoWidth}px` }}>
+                <svg
+                  viewBox={LOGO_VIEWBOX}
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label={logoAlt}
+                  className="amr-logo-svg"
+                >
+                  <defs>
+                    {TEDCOOL_LOGO_GLYPHS.map((glyph, gi) => (
+                      <mask
+                        key={glyph.id}
+                        id={`${uid}-mask-${glyph.id}`}
+                        maskUnits="userSpaceOnUse"
+                        x="-10"
+                        y="-10"
+                        width="704"
+                        height="264"
+                      >
+                        {glyph.strokes.map((stroke, si) => (
+                          <path
+                            key={si}
+                            ref={(el) => {
+                              if (!strokeRefs.current[gi]) strokeRefs.current[gi] = []
+                              strokeRefs.current[gi][si] = el
+                            }}
+                            d={stroke.d}
+                            fill="none"
+                            stroke="#FFFFFF"
+                            strokeWidth={stroke.width}
+                            strokeLinecap={stroke.cap}
+                            strokeLinejoin="round"
+                            className="amr-mask-stroke"
+                            style={{ opacity: 0 }}
+                          />
+                        ))}
+                      </mask>
+                    ))}
+                  </defs>
+
+                  {TEDCOOL_LOGO_GLYPHS.map((glyph) => (
+                    <path
+                      key={glyph.id}
+                      d={glyph.outline}
+                      fill={colors.ink}
+                      fillRule="evenodd"
+                      mask={`url(#${uid}-mask-${glyph.id})`}
+                    />
+                  ))}
+                </svg>
               </div>
             </div>
           </div>
