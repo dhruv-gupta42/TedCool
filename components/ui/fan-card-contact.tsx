@@ -48,7 +48,7 @@ const variantStyles = {
     description: 'max-w-xl text-base sm:text-lg leading-relaxed font-qurova font-normal text-text-secondary',
     header: 'gap-5',
     content: 'gap-8 sm:gap-10',
-    fan: 'max-w-5xl',
+    fan: 'max-w-6xl',
     fanCard: 'aspect-4/5',
   },
   compact: {
@@ -57,7 +57,7 @@ const variantStyles = {
     description: 'max-w-md text-sm sm:text-base leading-relaxed font-qurova font-normal text-text-secondary',
     header: 'gap-4',
     content: 'gap-6 sm:gap-8',
-    fan: 'max-w-4xl',
+    fan: 'max-w-5xl',
     fanCard: 'aspect-4/5',
   },
 } as const
@@ -75,15 +75,15 @@ export interface FanSlotConfig {
 
 const FAN_5_SLOTS: FanSlotConfig[] = [
   // 0: Outer Left (2nd left)
-  { id: 'outer-left', baseX: -300, baseY: 22, rotate: -9, zIndex: 10, width: 'w-[28%] sm:w-[22%] md:w-[18%] max-w-[210px]', scale: 0.95 },
+  { id: 'outer-left', baseX: -365, baseY: 22, rotate: -9, zIndex: 10, width: 'w-[35%] sm:w-[26%] md:w-[23%] max-w-[270px]', scale: 0.95 },
   // 1: Inner Left (1st left)
-  { id: 'inner-left', baseX: -150, baseY: 8, rotate: -4.5, zIndex: 20, width: 'w-[30%] sm:w-[23%] md:w-[19%] max-w-[220px]', scale: 0.98 },
+  { id: 'inner-left', baseX: -185, baseY: 8, rotate: -4.5, zIndex: 20, width: 'w-[37%] sm:w-[27.5%] md:w-[24.5%] max-w-[285px]', scale: 0.98 },
   // 2: Middle (Center)
-  { id: 'center', baseX: 0, baseY: -8, rotate: 0, zIndex: 30, width: 'w-[32%] sm:w-[24%] md:w-[20%] max-w-[230px]', scale: 1.0 },
+  { id: 'center', baseX: 0, baseY: -8, rotate: 0, zIndex: 30, width: 'w-[39%] sm:w-[29%] md:w-[26%] max-w-[300px]', scale: 1.0 },
   // 3: Inner Right (1st right)
-  { id: 'inner-right', baseX: 150, baseY: 8, rotate: 4.5, zIndex: 20, width: 'w-[30%] sm:w-[23%] md:w-[19%] max-w-[220px]', scale: 0.98 },
+  { id: 'inner-right', baseX: 185, baseY: 8, rotate: 4.5, zIndex: 20, width: 'w-[37%] sm:w-[27.5%] md:w-[24.5%] max-w-[285px]', scale: 0.98 },
   // 4: Outer Right (2nd right)
-  { id: 'outer-right', baseX: 300, baseY: 22, rotate: 9, zIndex: 10, width: 'w-[28%] sm:w-[22%] md:w-[18%] max-w-[210px]', scale: 0.95 },
+  { id: 'outer-right', baseX: 365, baseY: 22, rotate: 9, zIndex: 10, width: 'w-[35%] sm:w-[26%] md:w-[23%] max-w-[270px]', scale: 0.95 },
 ]
 
 const container: Variants = {
@@ -173,7 +173,7 @@ function Gsap5CardFan({
     const getSpread = () => {
       if (typeof window === 'undefined') return 1.0
       const w = window.innerWidth
-      if (w < 640) return 0.44   // mobile: tight spread to fit screen safely
+      if (w < 640) return 0.29   // mobile: tight spread to fit larger cards safely
       if (w < 1024) return 0.72  // tablet
       return 1.0                 // desktop: spacious, uncrowded layout
     }
@@ -336,7 +336,7 @@ function Gsap5CardFan({
   return (
     <div
       ref={containerRef}
-      className="relative flex w-full items-center justify-center my-6 min-h-[360px] sm:min-h-[440px] md:min-h-[500px]"
+      className="relative flex w-full items-center justify-center my-6 min-h-[280px] sm:min-h-[410px] md:min-h-[510px]"
     >
       {items.slice(0, 5).map((item, i) => {
         const slot = FAN_5_SLOTS[i] ?? FAN_5_SLOTS[2]
@@ -560,7 +560,7 @@ export function FanCardContact({
 
       <motion.div
         className={cn(
-          'relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 text-center',
+          'relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 text-center',
           vs.section,
           vs.content,
         )}

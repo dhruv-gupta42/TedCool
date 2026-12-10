@@ -37,8 +37,12 @@
   font-family: var(--font-montserrat), system-ui, sans-serif;
 }
 
-.font-qurova {
-  font-family: 'Qurova', var(--font-montserrat), system-ui, sans-serif;
+@utility font-qurova {
+  font-family: var(--font-qurova), 'Qurova', var(--font-montserrat), system-ui, sans-serif;
+}
+
+@utility font-grift {
+  font-family: var(--font-grift), var(--font-montserrat), system-ui, sans-serif;
 }
 
 @theme inline {
@@ -74,7 +78,7 @@
 /* Quote section typography (Qurova) */
 #quote,
 #quote .font-heading {
-  font-family: 'Qurova', var(--font-montserrat), system-ui, sans-serif;
+  font-family: var(--font-qurova), 'Qurova', var(--font-montserrat), system-ui, sans-serif;
 }
 
 :root {

@@ -355,10 +355,10 @@ export default function Testimonials() {
 
             {/* Asymmetrical Tilted Portrait Interruption */}
             {/* Positioned right beside WHAT, straddling and breaking down past the horizontal divider */}
-            <div className="relative z-20 flex-shrink-0 -mb-14 sm:-mb-24 md:-mb-32 lg:-mb-40 xl:-mb-44 rotate-[-2.5deg] hover:rotate-0 transition-transform duration-500 ease-out shadow-2xl">
+            <div className="relative z-20 flex-shrink-0 -mb-16 sm:-mb-28 md:-mb-36 lg:-mb-44 xl:-mb-52 rotate-[-2.5deg] hover:rotate-0 transition-transform duration-500 ease-out shadow-2xl">
               <div
                 ref={portraitContainerRef}
-                className="w-[88px] sm:w-[130px] md:w-[155px] lg:w-[205px] xl:w-[235px] aspect-[4/5]"
+                className="w-[104px] sm:w-[156px] md:w-[184px] lg:w-[245px] xl:w-[285px] aspect-[4/5]"
               >
                 <EditorialPortrait
                   testimonial={activeTestimonial}
@@ -385,7 +385,7 @@ export default function Testimonials() {
         {/* Left: CLIENT VOICES label + step progress indicator                  */}
         {/* Right: Larger editorial quote, author info, Prev/Next arrow controls */}
         {/* ==================================================================== */}
-        <div className="editorial-entrance pt-20 sm:pt-28 md:pt-10 lg:pt-12 pb-2 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 items-start">
+        <div className="editorial-entrance pt-20 sm:pt-32 md:pt-12 lg:pt-14 pb-2 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 items-start">
           {/* Left Column: Under WHAT (Col 1-5) */}
           <div className="md:col-span-5 lg:col-span-5 flex flex-row md:flex-col items-center md:items-start justify-between gap-4">
             <div>
@@ -404,7 +404,7 @@ export default function Testimonials() {
           </div>
 
           {/* Right Column: Under THEY SAY — Scaled Testimonial Quote & Controls (Col 6-12) */}
-          <div className="md:col-span-7 lg:col-span-7 md:pl-14 lg:pl-12 xl:pl-16 flex flex-col justify-between">
+          <div className="md:col-span-7 lg:col-span-7 md:pl-20 lg:pl-24 xl:pl-20 flex flex-col justify-between">
             {/* Dynamic Quote and Author Info Container */}
             <div ref={quoteContainerRef} aria-live="polite" className="min-h-[190px] sm:min-h-[210px] md:min-h-[225px] flex flex-col justify-between">
               {/* Active Testimonial Quotation */}

@@ -167,7 +167,7 @@ export default function Hero() {
                 {['Attention', 'is', 'Earned.'].map((word, i) => (
                   <span
                     key={word + i}
-                    className="hero-word inline-block mr-[0.26em] last:mr-0 font-bbh font-normal tracking-tight"
+                    className="hero-word inline-block mr-[0.26em] last:mr-0 font-qurova font-bold tracking-tight"
                     style={{ transformOrigin: '0% 100%' }}
                   >
                     {word}
@@ -178,7 +178,7 @@ export default function Hero() {
                 {['We', 'Earn', 'It'].map((word, i) => (
                   <span
                     key={word + i}
-                    className="hero-word inline-block mr-[0.26em] last:mr-0 font-momo font-normal tracking-normal text-[1.12em] leading-[1.15] text-brand-light"
+                    className="hero-word inline-block mr-[0.26em] last:mr-0 font-grift font-bold tracking-tight leading-[1.1] text-brand-light"
                     style={{ transformOrigin: '0% 100%' }}
                   >
                     {word}

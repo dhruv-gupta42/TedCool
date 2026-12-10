@@ -145,7 +145,7 @@ export default function Introduction() {
                     — IMPRESSIONS
                   </span>
                   <div className="intro-heading-dark text-3xl sm:text-4xl lg:text-5xl font-montserrat font-bold mb-1" style={{ color: '#0a0a0a' }}>
-                    250M+
+                    255M+
                   </div>
                   <p className="intro-text-muted text-xs sm:text-sm font-body font-normal leading-relaxed" style={{ color: '#525252' }}>
                     Organic audience reach

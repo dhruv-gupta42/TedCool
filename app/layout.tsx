@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Syne, Inter, Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Navbar from '@/app/components/common/Navbar';
 import Footer from '@/app/components/common/Footer';
@@ -34,6 +35,33 @@ const montserrat = Montserrat({
   display: 'swap',
 });
 
+const qurova = localFont({
+  src: [
+    { path: '../fonts/qurova-font-family/QurovaDEMO-Light-BF67a5c6380ebd4.otf', weight: '300', style: 'normal' },
+    { path: '../fonts/qurova-font-family/QurovaDEMO-Regular-BF67a5c637a5dc9.otf', weight: '400', style: 'normal' },
+    { path: '../fonts/qurova-font-family/QurovaDEMO-Medium-BF67a5c6382651c.otf', weight: '500', style: 'normal' },
+    { path: '../fonts/qurova-font-family/QurovaDEMO-SemiBold-BF67a5c637bcd0b.otf', weight: '600', style: 'normal' },
+    { path: '../fonts/qurova-font-family/QurovaDEMO-Bold-BF67a5c637eed62.otf', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-qurova',
+  display: 'swap',
+});
+
+const grift = localFont({
+  src: [
+    { path: '../fonts/grift/Web-TT/Grift-Light.woff2', weight: '300', style: 'normal' },
+    { path: '../fonts/grift/Web-TT/Grift-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/grift/Web-TT/Grift-Medium.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/grift/Web-TT/Grift-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/grift/Web-TT/Grift-Bold.woff2', weight: '700', style: 'normal' },
+    { path: '../fonts/grift/Web-TT/Grift-BoldItalic.woff2', weight: '700', style: 'italic' },
+    { path: '../fonts/grift/Web-TT/Grift-ExtraBold.woff2', weight: '800', style: 'normal' },
+    { path: '../fonts/grift/Web-TT/Grift-Black.woff2', weight: '900', style: 'normal' },
+  ],
+  variable: '--font-grift',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: {
     default: 'Tedcool Media — Creative Agency',
@@ -65,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${inter.variable} ${spaceGrotesk.variable} ${montserrat.variable} antialiased`}
+      className={`${syne.variable} ${inter.variable} ${spaceGrotesk.variable} ${montserrat.variable} ${qurova.variable} ${grift.variable} antialiased`}
     >
       <head>
         <script
