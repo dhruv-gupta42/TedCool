@@ -17,7 +17,11 @@ const col1Brands: BrandEntry[] = [
   { name: 'StayVista', src: '/images/brands/stayvista.webp' },
   { name: 'Beast Life', src: '/images/brands/beastlife.webp' },
   { name: "Levi's", src: '/images/brands/levis.webp' },
-  { name: 'Fast&Up', src: '/images/brands/fast-and-up.webp' },
+  {
+    name: 'Fast&Up',
+    src: '/images/brands/fast-and-up.webp',
+    imgClass: 'max-h-12 sm:max-h-14 max-w-[165px] sm:max-w-[205px]',
+  },
   { name: 'Philips', src: '/images/brands/philips.webp' },
   { name: 'Hyrox', src: '/images/brands/hyrox.png' },
 ];
