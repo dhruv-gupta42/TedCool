@@ -660,18 +660,18 @@ export default function WorkGrid() {
             {/* Row 1: 4K Flagship Brand Film (16:9 Horizontal) */}
             <div className="work-row">
               <FeaturedCard
-                item={FEATURED_ITEMS.limelight}
+                item={FEATURED_ITEMS.reserve}
                 aspectRatio="16 / 9"
                 isLightboxOpen={Boolean(activeLightbox)}
                 onOpenLightbox={setActiveLightbox}
               />
             </div>
 
-            {/* Row 2: 60 / 40 asymmetric split — Live Concert Horizontal + Match Day Vertical #1 */}
+            {/* Row 2: 60 / 40 asymmetric split — Citroën Horizontal + Match Day Vertical #1 */}
             <div className="work-row grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
               <div className="md:col-span-7">
                 <FeaturedCard
-                  item={FEATURED_ITEMS.concert}
+                  item={FEATURED_ITEMS.citroen}
                   aspectRatio="16 / 9"
                   isLightboxOpen={Boolean(activeLightbox)}
                   onOpenLightbox={setActiveLightbox}
@@ -687,10 +687,10 @@ export default function WorkGrid() {
               </div>
             </div>
 
-            {/* Row 3: Automotive Campaign Film (16:9 Horizontal) */}
+            {/* Row 3: Live Concert Film (16:9 Horizontal) */}
             <div className="work-row">
               <FeaturedCard
-                item={FEATURED_ITEMS.citroen}
+                item={FEATURED_ITEMS.concert}
                 aspectRatio="16 / 9"
                 isLightboxOpen={Boolean(activeLightbox)}
                 onOpenLightbox={setActiveLightbox}
@@ -746,11 +746,11 @@ export default function WorkGrid() {
               />
             </div>
 
-            {/* Row 7: Dual 50 / 50 Horizontal Feature Pair — Reserve + Multipolitan */}
+            {/* Row 7: Dual 50 / 50 Horizontal Feature Pair — Mangalsutra + Multipolitan */}
             <div className="work-row grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
               <div className="md:col-span-6">
                 <FeaturedCard
-                  item={FEATURED_ITEMS.reserve}
+                  item={FEATURED_ITEMS.limelight}
                   aspectRatio="16 / 9"
                   isLightboxOpen={Boolean(activeLightbox)}
                   onOpenLightbox={setActiveLightbox}

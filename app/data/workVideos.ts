@@ -29,7 +29,7 @@ export const HERO_VIDEO = {
 export const FEATURED_ITEMS: Record<string, WorkVideoItem> = {
   limelight: {
     id: 'limelight',
-    number: '01',
+    number: '08',
     tag: 'FILM',
     title: 'Mangalsutra — Limelight',
     client: 'Limelight Lab Grown Diamonds',
@@ -41,7 +41,7 @@ export const FEATURED_ITEMS: Record<string, WorkVideoItem> = {
   },
   concert: {
     id: 'concert',
-    number: '02',
+    number: '04',
     tag: 'EVENT',
     title: 'Purva Mantri — Live In Concert',
     client: 'Purva Mantri',
@@ -67,7 +67,7 @@ export const FEATURED_ITEMS: Record<string, WorkVideoItem> = {
   },
   citroen: {
     id: 'citroen',
-    number: '04',
+    number: '02',
     tag: 'AUTO',
     title: 'Citroën — Gudi Padwa Edition Drive',
     client: 'Citroën India',
@@ -117,7 +117,7 @@ export const FEATURED_ITEMS: Record<string, WorkVideoItem> = {
   },
   reserve: {
     id: 'reserve-onchain-campaign',
-    number: '08',
+    number: '01',
     tag: 'DIGITAL',
     title: 'Reserve — Onchain Nessa Campaign',
     client: 'Reserve Protocol',
@@ -334,7 +334,7 @@ export const LATEST_REELS: WorkVideoItem[] = [
 
 // 8 curated strictly-vertical videos for the landing page "Selected Work" Shorts carousel
 export const SELECTED_WORK_SHORTS: WorkVideoItem[] = [
-  FEATURED_ITEMS.vaderAditya,
+  LATEST_REELS[7], // ishmeet-singh-scent (C9146)
   FEATURED_ITEMS.matchday,
   LATEST_REELS[0], // ultrafitness-first-day
   LATEST_REELS[1], // bigflex-eaa
@@ -345,14 +345,14 @@ export const SELECTED_WORK_SHORTS: WorkVideoItem[] = [
 ];
 
 const FEATURED_LIST: WorkVideoItem[] = [
-  FEATURED_ITEMS.limelight,
-  FEATURED_ITEMS.concert,
-  FEATURED_ITEMS.matchday,
+  FEATURED_ITEMS.reserve,
   FEATURED_ITEMS.citroen,
+  FEATURED_ITEMS.matchday,
+  FEATURED_ITEMS.concert,
   FEATURED_ITEMS.vaderAditya,
   FEATURED_ITEMS.viaaShowroom,
   FEATURED_ITEMS.arham,
-  FEATURED_ITEMS.reserve,
+  FEATURED_ITEMS.limelight,
   FEATURED_ITEMS.multipolitan,
   FEATURED_ITEMS.jarFeature,
   FEATURED_ITEMS.youtubeFeature,

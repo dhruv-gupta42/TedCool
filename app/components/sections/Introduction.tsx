@@ -8,6 +8,7 @@ import { introContent } from '@/app/data/siteContent';
 interface BrandEntry {
   name: string;
   src: string;
+  imgClass?: string;
 }
 
 // Column 1 Brands (7 logos — moves top to bottom)
@@ -28,7 +29,11 @@ const col2Brands: BrandEntry[] = [
   { name: 'Citroën', src: '/images/brands/citroen.png' },
   { name: 'Westside', src: '/images/brands/westside.png' },
   { name: 'Big Flex', src: '/images/brands/bigflex.webp' },
-  { name: 'Swiss Military', src: '/images/brands/swiss-military.png' },
+  {
+    name: 'Swiss Military',
+    src: '/images/brands/swiss-military.png',
+    imgClass: 'max-h-14 sm:max-h-16 max-w-[180px] sm:max-w-[220px]',
+  },
   { name: 'Bharatiya Janata Party', src: '/images/brands/bjp.webp' },
 ];
 
@@ -218,10 +223,13 @@ export default function Introduction() {
                         <Image
                           src={brand.src}
                           alt={brand.name}
-                          width={200}
+                          width={220}
                           height={80}
                           unoptimized
-                          className="max-h-12 sm:max-h-14 w-auto max-w-[140px] sm:max-w-[170px] object-contain group-hover:scale-105 transition-transform duration-300"
+                          className={`${
+                            brand.imgClass ??
+                            'max-h-12 sm:max-h-14 max-w-[140px] sm:max-w-[170px]'
+                          } w-auto object-contain group-hover:scale-105 transition-transform duration-300`}
                         />
                       </div>
                     ))}

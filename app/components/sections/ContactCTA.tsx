@@ -11,19 +11,19 @@ interface ContactCTAProps {
 }
 
 const SHOWCASE_IMAGES = [
-  '/images/showcase/vader-duffel-film.jpg',
+  '/images/showcase/bts-boxing-ring-collage.jpg',
   '/images/showcase/fitness-club-amber.jpg',
   '/images/showcase/concert-kinetic-blur.jpg',
   '/images/showcase/vader-blue-shoe.jpg',
-  '/images/showcase/vader-belt-motion.jpg',
+  '/images/showcase/bts-chandelier-gimbal.jpg',
 ];
 
 const SHOWCASE_ALTS = [
-  'Vader Pro Film Contact Sheet Campaign',
+  'Behind The Scenes Boxing Ring Footwear Campaign',
   'Tungsten Lit Athletic Studio Production',
   'Live Concert Stage Energy & Photography',
   'Vader Pro Footwear Commercial Shoot',
-  'Motion Blur Action Apparel Campaign',
+  'On-Location Gimbal Production Beneath Chandelier',
 ];
 
 // Optional: Add video URLs here (e.g. ['/videos/reel-1.mp4', undefined, '/videos/reel-2.mp4', undefined, undefined])
