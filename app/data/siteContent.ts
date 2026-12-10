@@ -6,10 +6,10 @@ export const siteConfig = {
 };
 
 export const contactInfo = {
-  email: 'hello@tedcoolmedia.com',
+  email: 'info@tedcoolmedia.in',
   whatsapp: '919619554836',
   whatsappMessage: 'Hello, I would like to discuss a project with Tedcool Media.',
-  instagram: 'https://instagram.com/tedcoolmedia',
+  instagram: 'https://instagram.com/tedcoolmediaa',
   youtube: 'https://youtube.com/@tedcoolmedia',
   linkedin: 'https://linkedin.com/company/tedcoolmedia',
 };

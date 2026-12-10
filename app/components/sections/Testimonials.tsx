@@ -130,7 +130,13 @@ function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps
           {/* Center Graphic: Brand Wordmark or Architectural Monogram */}
           <div className="relative z-10 my-auto flex flex-col items-center justify-center px-1 lg:px-2 py-1">
             {testimonial.brandLogo ? (
-              <div className="relative w-full py-2.5 sm:py-3.5 lg:py-6 px-2 lg:px-4 border border-white/10 bg-black/35 flex items-center justify-center group-hover:border-brand/50 transition-colors duration-300">
+              <div
+                className={`relative w-full ${
+                  testimonial.brandLogoLightBg
+                    ? 'py-2 sm:py-3 lg:py-4 px-2.5 lg:px-3.5 border border-white/80 bg-white'
+                    : 'py-2.5 sm:py-3.5 lg:py-6 px-2 lg:px-4 border border-white/10 bg-black/35'
+                } flex items-center justify-center group-hover:border-brand/50 transition-colors duration-300`}
+              >
                 <span className="absolute -top-px -left-px w-2 h-2 border-t border-l border-brand" />
                 <span className="absolute -top-px -right-px w-2 h-2 border-t border-r border-brand" />
                 <span className="absolute -bottom-px -left-px w-2 h-2 border-b border-l border-brand" />
@@ -140,7 +146,11 @@ function EditorialPortrait({ testimonial, index, total }: EditorialPortraitProps
                 <img
                   src={testimonial.brandLogo}
                   alt={labelTitle}
-                  className="w-full max-w-[115px] lg:max-w-[155px] h-auto max-h-8 sm:max-h-10 lg:max-h-14 object-contain group-hover:scale-105 transition-transform duration-300"
+                  className={`w-full ${
+                    testimonial.brandLogoLightBg
+                      ? 'max-w-[130px] lg:max-w-[175px] max-h-10 sm:max-h-12 lg:max-h-16'
+                      : 'max-w-[115px] lg:max-w-[155px] max-h-8 sm:max-h-10 lg:max-h-14'
+                  } h-auto object-contain group-hover:scale-105 transition-transform duration-300`}
                 />
               </div>
             ) : (

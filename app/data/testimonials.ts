@@ -10,6 +10,7 @@ export interface Testimonial {
   portrait?: string;
   portraitPosition?: string;
   brandLogo?: string;
+  brandLogoLightBg?: boolean;
   year?: string;
 }
 
@@ -63,6 +64,8 @@ export const testimonials: Testimonial[] = [
     service: 'Social Media Marketing',
     metric: '04 / 05',
     metricLabel: 'Inbound Members',
+    brandLogo: '/images/brands/ultrafitness.png',
+    brandLogoLightBg: true,
   },
   {
     id: 'bigflex',
