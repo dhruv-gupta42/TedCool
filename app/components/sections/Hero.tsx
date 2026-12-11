@@ -15,22 +15,40 @@ export default function Hero() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const section = sectionRef.current;
+    if (!video || !section) return;
 
     video.muted = true;
     video.defaultMuted = true;
+    let isVisible = true;
 
     const tryPlay = () => {
-      if (video.paused) {
+      if (isVisible && video.paused) {
         video.play().catch(() => {
           // Ignore autoplay block if browser policy restricts un-interacted playback
         });
       }
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          tryPlay();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(section);
     tryPlay();
     video.addEventListener('canplay', tryPlay);
     return () => {
+      observer.disconnect();
       video.removeEventListener('canplay', tryPlay);
     };
   }, []);

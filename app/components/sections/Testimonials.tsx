@@ -346,7 +346,13 @@ export default function Testimonials() {
       className="relative w-full py-20 sm:py-24 md:py-28 lg:py-32 bg-[#0a0a0c] text-white border-t border-white/10 overflow-hidden"
     >
       {/* Ambient background atmosphere */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[560px] bg-brand/[0.04] rounded-full blur-[180px] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[560px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(200, 0, 0, 0.06) 0%, transparent 68%)',
+        }}
+      />
 
       <div className="w-full max-w-[1720px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 relative z-10">
         {/* ==================================================================== */}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface LiquidGlassServiceHeaderProps {
   title: string;
@@ -14,15 +14,12 @@ interface LiquidGlassServiceHeaderProps {
 export default function LiquidGlassServiceHeader({
   title,
   index,
-  totalServices,
   isExpanded,
   onClick,
   innerRef,
 }: LiquidGlassServiceHeaderProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const animFrameRef = useRef<number | null>(null);
 
   // WebGL Context and Uniform references
   const glRefs = useRef<{
@@ -30,7 +27,6 @@ export default function LiquidGlassServiceHeader({
     program: WebGLProgram | null;
     resolutionLoc: WebGLUniformLocation | null;
     borderRadiusLoc: WebGLUniformLocation | null;
-    timeLoc: WebGLUniformLocation | null;
     isActiveLoc: WebGLUniformLocation | null;
     edgeIntensityLoc: WebGLUniformLocation | null;
     rimIntensityLoc: WebGLUniformLocation | null;
@@ -46,7 +42,6 @@ export default function LiquidGlassServiceHeader({
     program: null,
     resolutionLoc: null,
     borderRadiusLoc: null,
-    timeLoc: null,
     isActiveLoc: null,
     edgeIntensityLoc: null,
     rimIntensityLoc: null,
@@ -58,14 +53,6 @@ export default function LiquidGlassServiceHeader({
     rippleEffectLoc: null,
     tintOpacityLoc: null,
   });
-
-  const handlePointerEnter = useCallback(() => {
-    setIsHovered(true);
-  }, []);
-
-  const handlePointerLeave = useCallback(() => {
-    setIsHovered(false);
-  }, []);
 
   // WebGL Initialization adhering to liquid-glass-js architecture
   useEffect(() => {
@@ -106,7 +93,6 @@ export default function LiquidGlassServiceHeader({
       precision mediump float;
       uniform vec2 u_resolution;
       uniform float u_borderRadius;
-      uniform float u_time;
       uniform float u_isActive;
       uniform float u_edgeIntensity;
       uniform float u_rimIntensity;
@@ -240,7 +226,6 @@ export default function LiquidGlassServiceHeader({
       program,
       resolutionLoc: gl.getUniformLocation(program, 'u_resolution'),
       borderRadiusLoc: gl.getUniformLocation(program, 'u_borderRadius'),
-      timeLoc: gl.getUniformLocation(program, 'u_time'),
       isActiveLoc: gl.getUniformLocation(program, 'u_isActive'),
       edgeIntensityLoc: gl.getUniformLocation(program, 'u_edgeIntensity'),
       rimIntensityLoc: gl.getUniformLocation(program, 'u_rimIntensity'),
@@ -263,12 +248,14 @@ export default function LiquidGlassServiceHeader({
     gl.uniform1f(glRefs.current.cornerBoostLoc, 0.06);
     gl.uniform1f(glRefs.current.rippleEffectLoc, 0.08);
     gl.uniform1f(glRefs.current.tintOpacityLoc, 0.35);
+    gl.uniform1f(glRefs.current.isActiveLoc, 0.0);
 
-    // Resize Handler
-    const updateDimensions = () => {
+    // Resize & Draw on demand (shader output depends strictly on dimensions & isExpanded)
+    let rafId = 0;
+    const updateDimensionsAndDraw = () => {
       if (!container || !canvas || !gl) return;
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = Math.max(Math.floor(rect.width * dpr), 10);
       const height = Math.max(Math.floor(rect.height * dpr), 10);
 
@@ -282,36 +269,20 @@ export default function LiquidGlassServiceHeader({
       const radius = (window.innerWidth < 640 ? 18 : 24) * dpr;
       gl.uniform2f(glRefs.current.resolutionLoc, width, height);
       gl.uniform1f(glRefs.current.borderRadiusLoc, radius);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
-    updateDimensions();
+    updateDimensionsAndDraw();
 
     const resizeObserver = new ResizeObserver(() => {
-      updateDimensions();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateDimensionsAndDraw);
     });
     resizeObserver.observe(container);
 
-    // Continuous Render Loop for Dynamic Glass Lighting
-    let startTime = performance.now();
-
-    const render = (time: number) => {
-      if (!gl || !glRefs.current.program) return;
-
-      const elapsed = (time - startTime) * 0.001;
-      gl.uniform1f(glRefs.current.timeLoc, elapsed);
-
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-      animFrameRef.current = requestAnimationFrame(render);
-    };
-
-    animFrameRef.current = requestAnimationFrame(render);
-
     // Cleanup on Unmount
     return () => {
-      if (animFrameRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
-      }
+      cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       if (gl) {
         gl.deleteBuffer(posBuffer);
@@ -320,14 +291,17 @@ export default function LiquidGlassServiceHeader({
         gl.deleteShader(fragShader);
         gl.deleteProgram(program);
       }
+      glRefs.current.gl = null;
+      glRefs.current.program = null;
     };
   }, []);
 
-  // Update dynamic state uniforms (isExpanded)
+  // Update dynamic state uniforms (isExpanded) and redraw once
   useEffect(() => {
-    const { gl, isActiveLoc } = glRefs.current;
-    if (!gl) return;
+    const { gl, program, isActiveLoc } = glRefs.current;
+    if (!gl || !program) return;
     gl.uniform1f(isActiveLoc, isExpanded ? 1.0 : 0.0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
   }, [isExpanded]);
 
   return (
@@ -337,8 +311,6 @@ export default function LiquidGlassServiceHeader({
         if (innerRef) innerRef(el);
       }}
       onClick={onClick}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
       data-service-index={index}
       data-expanded={isExpanded ? 'true' : 'false'}
       role="button"
@@ -355,8 +327,8 @@ export default function LiquidGlassServiceHeader({
           : 'border border-white/10 hover:border-white/20 bg-[#0a0a0e]/65 hover:bg-[#0c0c10]/75 shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
       }`}
       style={{
-        backdropFilter: 'blur(24px) saturate(140%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(140%)',
+        backdropFilter: 'blur(16px) saturate(130%)',
+        WebkitBackdropFilter: 'blur(16px) saturate(130%)',
       }}
     >
       {/* WebGL Refractive Liquid Glass Canvas */}
@@ -400,7 +372,7 @@ export default function LiquidGlassServiceHeader({
               isExpanded ? 'text-brand' : 'text-text-muted group-hover:text-text-secondary'
             }`}
           >
-            0{index + 1} //
+            0{index + 1} {'//'}
           </span>
 
           {/* Service Title */}

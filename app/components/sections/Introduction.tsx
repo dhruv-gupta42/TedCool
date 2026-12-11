@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 import { introContent } from '@/app/data/siteContent';
@@ -43,6 +43,24 @@ const col2Brands: BrandEntry[] = [
 
 export default function Introduction() {
   const sectionRef = useRef<HTMLElement>(null);
+  const marqueeBoxRef = useRef<HTMLDivElement>(null);
+  const [isMarqueeInView, setIsMarqueeInView] = useState(true);
+
+  useEffect(() => {
+    const box = marqueeBoxRef.current;
+    if (!box) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setIsMarqueeInView(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -201,6 +219,7 @@ export default function Introduction() {
 
             {/* Right side: Infinite Looping Brand Marquee (2 Vertical Columns with Logos) */}
             <div
+              ref={marqueeBoxRef}
               className="intro-brand-box lg:col-span-6 relative h-[360px] sm:h-[400px] md:h-[440px] overflow-hidden rounded-xl border p-4 sm:p-6"
               style={{
                 backgroundColor: 'rgba(245, 245, 245, 0.8)',
@@ -218,7 +237,11 @@ export default function Introduction() {
                   { id: 'col1', brands: col1Brands, animClass: 'animate-marquee-vertical-reverse' },
                   { id: 'col2', brands: col2Brands, animClass: 'animate-marquee-vertical' },
                 ].map((col) => (
-                  <div key={col.id} className={`${col.animClass} self-start flex flex-col gap-3 sm:gap-4 pb-3 sm:pb-4`}>
+                  <div
+                    key={col.id}
+                    className={`${col.animClass} self-start flex flex-col gap-3 sm:gap-4 pb-3 sm:pb-4`}
+                    style={{ animationPlayState: isMarqueeInView ? undefined : 'paused' }}
+                  >
                     {[...col.brands, ...col.brands].map((brand, i) => (
                       <div
                         key={`${col.id}-${i}`}

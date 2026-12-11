@@ -1,14 +1,24 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, EASE, DURATION } from '@/app/lib/animations/gsapConfig';
 
 export default function Quote() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(section);
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -44,13 +54,17 @@ export default function Quote() {
       );
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      observer.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="quote"
+      data-inview={inView ? 'true' : 'false'}
       className="relative w-full h-[calc(100vh+200px)] min-h-[720px] flex flex-col items-center justify-center pb-[200px] -mb-[200px] overflow-hidden select-none z-[2] font-qurova"
       style={{
         isolation: 'isolate',

@@ -180,7 +180,7 @@ export default function Services() {
                     }}
                     className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 md:px-12 pt-3 pb-4"
                   >
-                    <div className="rounded-2xl md:rounded-3xl border border-white/10 bg-[#0d0d12]/80 backdrop-blur-xl p-6 sm:p-8 md:p-12 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
+                    <div className="rounded-2xl md:rounded-3xl border border-white/10 bg-[#0d0d12]/90 backdrop-blur-md p-6 sm:p-8 md:p-12 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
                         {/* LEFT: Description + Bullets + Tags (Cols 1-6) */}
                         <div className="lg:col-span-6 flex flex-col justify-between">

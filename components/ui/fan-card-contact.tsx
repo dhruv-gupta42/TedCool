@@ -542,8 +542,20 @@ export function FanCardContact({
       }}
     >
       {/* Ambient background crimson glow */}
-      <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-brand/[0.08] rounded-full blur-[200px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand/[0.15] rounded-full blur-[180px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px]"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(200, 0, 0, 0.11) 0%, transparent 68%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px]"
+        style={{
+          background: 'radial-gradient(ellipse at center bottom, rgba(200, 0, 0, 0.18) 0%, transparent 68%)',
+        }}
+      />
 
       {/* Smooth bottom fade into Quote section */}
       <div

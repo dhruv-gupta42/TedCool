@@ -1,21 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Momo+Signature&display=swap');
 @import "tailwindcss";
-
-@font-face {
-  font-family: 'BBH Bogle';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/bbhbogle/v1/GFDoWA58rVDJf-fOV9ALqw.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Momo Signature';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/momosignature/v2/RrQJbop99C51b06IDAuFoM0yCqco.ttf') format('truetype');
-}
 
 @font-face {
   font-family: 'Qurova';
@@ -25,24 +8,12 @@
   src: url('/fonts/Qurova.woff2') format('woff2');
 }
 
-.font-momo {
-  font-family: 'Momo Signature', cursive, sans-serif !important;
-}
-
-.font-bbh {
-  font-family: 'BBH Bogle', sans-serif !important;
-}
-
 .font-montserrat {
   font-family: var(--font-montserrat), system-ui, sans-serif;
 }
 
 @utility font-qurova {
   font-family: var(--font-qurova), 'Qurova', var(--font-montserrat), system-ui, sans-serif;
-}
-
-@utility font-grift {
-  font-family: var(--font-grift), var(--font-montserrat), system-ui, sans-serif;
 }
 
 @theme inline {
@@ -168,6 +139,8 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 /* ===== SELECTION ===== */
@@ -467,51 +440,6 @@ body::after {
   animation: skyGradientWave 28s ease-in-out infinite;
 }
 
-/* ------------------------------------------------------------------
-   GLOW TYPE  (two stacked copies of the same text:
-   dark red base + a masked pale-pink glow copy on top)
-   Put the same string in data-text. Swap the font for your own.
-   ------------------------------------------------------------------ */
-.glow-title {
-  position: absolute;
-  top: 5vh;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  font-family: 'BBH Bogle', var(--font-heading), system-ui, sans-serif;
-  font-weight: 900;
-  font-size: min(25vw, 38vh);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--type-base);
-  pointer-events: none;
-  user-select: none;
-}
-.glow-title::after {
-  content: attr(data-text) / "";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  color: rgb(var(--type-glow));
-  -webkit-mask-image: var(--m-v), var(--m-h), var(--m-grain);
-          mask-image: var(--m-v), var(--m-h), var(--m-grain);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
-}
-
-/* ------------------------------------------------------------------
-   BLOBS  (tight pixelated dither edge, animated in slow liquid waves)
-   ------------------------------------------------------------------ */
-/* The wrapper is 20% bigger than the hero on every side, so the blur
-   never fades at the viewport border. Polygon percentages are in that
-   bigger box. */
 .blob { position: absolute; inset: -10%; z-index: 2; pointer-events: none; }
 .blob > i { position: absolute; inset: 0; }
 
@@ -521,6 +449,9 @@ body::after {
   backface-visibility: hidden;
   transform: translateZ(0);
   animation: heroWaveMain 30s ease-in-out infinite;
+}
+#quote[data-inview="false"] .blob--ink {
+  animation-play-state: paused;
 }
 .blob--ink > i {
   background: var(--ink);
